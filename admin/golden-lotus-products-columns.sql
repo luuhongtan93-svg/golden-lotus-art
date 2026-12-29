@@ -1,0 +1,22 @@
+-- Golden Lotus Art: bổ sung các cột còn thiếu
+alter table public.products
+ add column if not exists stock integer default 0,
+ add column if not exists status text default 'draft',
+ add column if not exists image_url text,
+ add column if not exists images text[] default '{}',
+ add column if not exists material text,
+ add column if not exists length numeric,
+ add column if not exists width numeric,
+ add column if not exists height numeric,
+ add column if not exists weight numeric,
+ add column if not exists sku text,
+ add column if not exists variants jsonb default '[]'::jsonb,
+ add column if not exists package_length numeric,
+ add column if not exists package_width numeric,
+ add column if not exists package_height numeric,
+ add column if not exists package_weight numeric,
+ add column if not exists shipping_price numeric,
+ add column if not exists processing_time text,
+ add column if not exists seo_title text,
+ add column if not exists seo_description text,
+ add column if not exists keywords text;

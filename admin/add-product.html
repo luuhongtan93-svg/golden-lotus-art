@@ -271,7 +271,8 @@
         </button>
     </div>
 
-    <form id="productForm">
+    <div id="saveNotice" role="status" aria-live="polite" style="padding:14px 18px;margin:0 0 20px;border-radius:8px;background:#eee8dc;color:#40331e">Đang kết nối Supabase...</div>
+    <form id="productForm" novalidate>
 
         <!-- HÌNH ẢNH -->
 
@@ -562,372 +563,155 @@
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-
-    let photos = [];
-
-    function getValue(id) {
-        return document.getElementById(id).value.trim();
-    }
-
-    function getNumber(id) {
-        return Number(getValue(id)) || 0;
-    }
-
-    // Nén ảnh trước khi lưu
-
-    function resizeImage(file) {
-
-        return new Promise((resolve, reject) => {
-
-            const reader = new FileReader();
-
-            reader.onerror = reject;
-
-            reader.onload = function(event) {
-
-                const image = new Image();
-
-                image.onerror = reject;
-
-                image.onload = function() {
-
-                    const canvas = document.createElement("canvas");
-
-                    const maxSize = 800;
-
-                    const scale = Math.min(
-                        maxSize / image.width,
-                        maxSize / image.height,
-                        1
-                    );
-
-                    canvas.width = Math.max(1, Math.round(image.width * scale));
-                    canvas.height = Math.max(1, Math.round(image.height * scale));
-
-                    const ctx = canvas.getContext("2d");
-
-                    ctx.fillStyle = "#ffffff";
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                    ctx.drawImage(
-                        image,
-                        0,
-                        0,
-                        canvas.width,
-                        canvas.height
-                    );
-
-                    resolve(canvas.toDataURL("image/jpeg", 0.72));
-
-                };
-
-                image.src = event.target.result;
-
-            };
-
-            reader.readAsDataURL(file);
-
-        });
-
-    }
-
-    // Thêm nhiều ảnh
-
-    document.getElementById("imageInput")
-        .addEventListener("change", async function() {
-
-            const files = Array.from(this.files);
-            pendingImages++;
-
-            if (photos.length + files.length > 10) {
-                alert("Chỉ được thêm tối đa 10 ảnh.");
-                pendingImages--;
-            this.value = "";
-                return;
-            }
-
-            try {
-
-                for (const file of files) {
-
-                    const image = await resizeImage(file);
-
-                    photos.push(image);
-
-                }
-
-                renderPhotos();
-
-            } catch (error) {
-
-                alert("Không thể đọc hình ảnh. Vui lòng thử lại.");
-
-            }
-
-            pendingImages--;
-            this.value = "";
-
-        });
-
-    // Hiển thị ảnh
-
-    function renderPhotos() {
-
-        const grid = document.getElementById("photoGrid");
-
-        grid.innerHTML = "";
-
-        photos.forEach((photo, index) => {
-
-            const item = document.createElement("div");
-
-            item.className = "photo-item";
-
-            item.innerHTML = `
-                <img src="${photo}">
-                <button type="button"
-                        class="remove-photo"
-                        onclick="removePhoto(${index})">
-                    ×
-                </button>
-                ${
-                    index === 0
-                    ? '<span class="photo-main">Ảnh đại diện</span>'
-                    : `<button type="button"
-                               class="set-main"
-                               onclick="setMain(${index})">
-                               Chọn làm ảnh chính
-                       </button>`
-                }
-            `;
-
-            grid.appendChild(item);
-
-        });
-
-    }
-
-    function removePhoto(index) {
-
-        photos.splice(index, 1);
-
-        renderPhotos();
-
-    }
-
-    function setMain(index) {
-
-        const selected = photos.splice(index, 1)[0];
-
-        photos.unshift(selected);
-
-        renderPhotos();
-
-    }
-
-    // Phân loại
-
-    function addVariant() {
-
-        const row = document.createElement("div");
-
-        row.className = "variant-row";
-
-        row.innerHTML = `
-            <input class="variant-name"
-                   placeholder="Ví dụ: Màu sắc">
-            <input class="variant-value"
-                   placeholder="Đỏ, Xanh, Vàng">
-            <button type="button"
-                    class="danger"
-                    onclick="this.parentElement.remove()">
-                ×
-            </button>
-        `;
-
-        document.getElementById("variants").appendChild(row);
-
-    }
-
-    function getVariants() {
-
-        return Array.from(
-            document.querySelectorAll(".variant-row")
-        ).map(row => ({
-
-            name: row.querySelector(".variant-name").value.trim(),
-
-            value: row.querySelector(".variant-value").value
-                .split(",")
-                .map(item => item.trim())
-                .filter(Boolean)
-
-        })).filter(item => item.name && item.value.length);
-
-    }
-
-    // Xem trước SEO
-
-    function updateSEO() {
-
-        const title =
-            getValue("seoTitle") ||
-            getValue("productName") ||
-            "Product Title";
-
-        const description =
-            getValue("seoDescription") ||
-            getValue("description") ||
-            "Product description...";
-
-        document.getElementById("previewTitle").textContent =
-            title + " | Golden Lotus Art";
-
-        document.getElementById("previewDescription").textContent =
-            description;
-
-    }
-
-    document.getElementById("productName")
-        .addEventListener("input", updateSEO);
-
-    document.getElementById("description")
-        .addEventListener("input", updateSEO);
-
-    // Lưu hoặc cập nhật sản phẩm
-    const editId = new URLSearchParams(window.location.search).get("id");
-    let editingProduct = null;
-    let saving = false;
-    let pendingImages = 0;
-
-    function loadEditingProduct() {
-        if (!editId) return;
-        try {
-            const products = JSON.parse(localStorage.getItem("goldenProducts") || "[]");
-            editingProduct = products.find(p => String(p.id) === editId);
-            if (!editingProduct) {
-                alert("Không tìm thấy sản phẩm cần sửa.");
-                window.location.href = "products.html";
-                return;
-            }
-            document.getElementById("pageTitle").textContent = "Chỉnh sửa sản phẩm";
-            document.getElementById("submitButton").textContent = "Lưu thay đổi";
-            const fields = ["productName","category","description","material","length","width","height","weight","price","stock","sku","packageLength","packageWidth","packageHeight","packageWeight","shippingPrice","processingTime","seoTitle","seoDescription","keywords","status"];
-            fields.forEach(id => {
-                const key = id === "productName" ? "name" : id;
-                const value = id === "stock" ? (editingProduct.stock ?? editingProduct.quantity) : editingProduct[key];
-                if (value != null) {
-                    const el = document.getElementById(id);
-                    if (el.tagName === "SELECT" && !Array.from(el.options).some(o => o.value === String(value))) {
-                        el.add(new Option(String(value), String(value)));
-                    }
-                    el.value = value;
-                }
-            });
-            photos = Array.isArray(editingProduct.images) && editingProduct.images.length ? [...editingProduct.images] : (editingProduct.image ? [editingProduct.image] : []);
-            renderPhotos();
-            (editingProduct.variants || []).forEach(v => {
-                addVariant();
-                const row = document.getElementById("variants").lastElementChild;
-                row.querySelector(".variant-name").value = v.name || "";
-                row.querySelector(".variant-value").value = Array.isArray(v.value) ? v.value.join(", ") : (v.value || "");
-            });
-            updateSEO();
-        } catch (error) {
-            alert("Không thể đọc sản phẩm cần sửa: " + error.message);
-        }
-    }
-
-    function saveProduct(forcedStatus = null) {
-        if (saving) return;
-        const form = document.getElementById("productForm");
-        if (forcedStatus !== "draft" && !form.reportValidity()) return;
-        if (!getValue("productName")) {
-            alert("Vui lòng nhập tên sản phẩm.");
-            document.getElementById("productName").focus();
-            return;
-        }
-        if (pendingImages > 0) {
-            alert("Hình ảnh đang được xử lý. Vui lòng chờ rồi bấm lưu lại.");
-            return;
-        }
-        const status = forcedStatus || getValue("status");
-        if (status === "active" && photos.length === 0) {
-            alert("Vui lòng thêm ít nhất một hình ảnh.");
-            return;
-        }
-        let products;
-        try {
-            products = JSON.parse(localStorage.getItem("goldenProducts") || "[]");
-            if (!Array.isArray(products)) throw new Error("Dữ liệu không hợp lệ");
-        } catch (error) {
-            alert("Không thể đọc dữ liệu sản phẩm: " + error.message);
-            return;
-        }
-        const now = new Date().toISOString();
-        const product = {
-            ...(editingProduct || {}),
-            id: editingProduct ? editingProduct.id : Date.now(),
-            name: getValue("productName"),
-            category: getValue("category"),
-            description: getValue("description"),
-            price: getNumber("price"),
-            stock: getNumber("stock"),
-            quantity: getNumber("stock"),
-            sku: getValue("sku"),
-            image: photos[0] || "",
-            images: photos,
-            material: getValue("material"),
-            length: getNumber("length"),
-            width: getNumber("width"),
-            height: getNumber("height"),
-            weight: getNumber("weight"),
-            variants: getVariants(),
-            packageLength: getNumber("packageLength"),
-            packageWidth: getNumber("packageWidth"),
-            packageHeight: getNumber("packageHeight"),
-            packageWeight: getNumber("packageWeight"),
-            shippingPrice: getNumber("shippingPrice"),
-            processingTime: getValue("processingTime"),
-            seoTitle: getValue("seoTitle"),
-            seoDescription: getValue("seoDescription"),
-            keywords: getValue("keywords"),
-            status,
-            createdAt: editingProduct?.createdAt || now,
-            updatedAt: now
-        };
-        if (editingProduct) {
-            const index = products.findIndex(p => String(p.id) === editId);
-            if (index < 0) {
-                alert("Sản phẩm không còn trong danh sách.");
-                return;
-            }
-            products[index] = product;
-        } else {
-            products.push(product);
-        }
-        saving = true;
-        try {
-            localStorage.setItem("goldenProducts", JSON.stringify(products));
-            const saved = JSON.parse(localStorage.getItem("goldenProducts") || "[]");
-            if (!saved.some(p => String(p.id) === String(product.id))) throw new Error("Không xác nhận được dữ liệu đã lưu");
-        } catch (error) {
-            saving = false;
-            alert("Không thể lưu sản phẩm: " + error.message + ". Hãy giảm số lượng ảnh hoặc dùng Live Server.");
-            return;
-        }
-        alert(editingProduct ? "Đã cập nhật sản phẩm thành công!" : status === "draft" ? "Đã lưu bản nháp thành công!" : "Đã đăng sản phẩm thành công!");
-        window.location.href = "products.html";
-    }
-
-    document.getElementById("productForm").addEventListener("submit", function(event) {
-        event.preventDefault();
-        saveProduct();
-    });
-    loadEditingProduct();
-
+const SUPABASE_URL = "https://qpxvxblpchxcwdqrpgvs.supabase.co";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_Fmd96fZfqU8O_0ZPPXjrQw_Wanm18ZL";
+const configured = !SUPABASE_URL.includes("YOUR_PROJECT") && !SUPABASE_PUBLIC_KEY.startsWith("YOUR_");
+let db;
+try { if (configured) db = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY); } catch(e) { console.error(e); }
+const bucket = "product-images";
+const editId = new URLSearchParams(location.search).get("id");
+let editingProduct = null, photos = [], saving = false, adminReady = false;
+function notice(message, type="info") {
+ const el=document.getElementById("saveNotice");
+ el.textContent=message;
+ el.style.background=type==="error"?"#fbe5e5":type==="success"?"#e3f2e8":"#eee8dc";
+ el.style.color=type==="error"?"#9b2525":type==="success"?"#24633b":"#40331e";
+ if(type==="error") el.scrollIntoView({block:"center",behavior:"smooth"});
+}
+function setSaving(on) {
+ document.querySelectorAll("#productForm button").forEach(b=>b.disabled=on);
+ document.getElementById("submitButton").textContent=on?"Đang lưu...":editingProduct?"Lưu thay đổi":"Đăng sản phẩm";
+}
+const getValue = id => document.getElementById(id).value.trim();
+const getNumber = id => getValue(id) === "" ? null : Number(getValue(id));
+const fields = {
+ productName:"name", category:"category", description:"description", material:"material",
+ length:"length", width:"width", height:"height", weight:"weight", price:"price",
+ stock:"stock", sku:"sku", packageLength:"package_length", packageWidth:"package_width",
+ packageHeight:"package_height", packageWeight:"package_weight", shippingPrice:"shipping_price",
+ processingTime:"processing_time", seoTitle:"seo_title", seoDescription:"seo_description",
+ keywords:"keywords", status:"status"
+};
+function addVariant(v = {}) {
+ const row = document.createElement("div");
+ row.className = "variant-row";
+ const name = document.createElement("input"), value = document.createElement("input"), del = document.createElement("button");
+ name.className="variant-name"; name.placeholder="Ví dụ: Màu sắc"; name.value=v.name || "";
+ value.className="variant-value"; value.placeholder="Đỏ, Xanh, Vàng"; value.value=Array.isArray(v.value) ? v.value.join(", ") : (v.value || "");
+ del.type="button"; del.className="danger"; del.textContent="×"; del.onclick=()=>row.remove();
+ row.append(name,value,del); document.getElementById("variants").append(row);
+}
+function getVariants() {
+ return [...document.querySelectorAll(".variant-row")].map(r=>({
+  name:r.querySelector(".variant-name").value.trim(),
+  value:r.querySelector(".variant-value").value.split(",").map(x=>x.trim()).filter(Boolean)
+ })).filter(v=>v.name && v.value.length);
+}
+function updateSEO() {
+ document.getElementById("previewTitle").textContent=(getValue("seoTitle") || getValue("productName") || "Product Title")+" | Golden Lotus Art";
+ document.getElementById("previewDescription").textContent=getValue("seoDescription") || getValue("description") || "Product description...";
+}
+["productName","description","seoTitle","seoDescription"].forEach(id=>document.getElementById(id).addEventListener("input",updateSEO));
+document.getElementById("imageInput").addEventListener("change",function(){
+ const files=[...this.files];
+ if(photos.length+files.length>10){alert("Chỉ được thêm tối đa 10 ảnh.");this.value="";return;}
+ for(const file of files){
+  if(!file.type.startsWith("image/")){alert("Chỉ chọn tệp hình ảnh.");continue;}
+  photos.push({file,url:URL.createObjectURL(file)});
+ }
+ renderPhotos(); this.value="";
+});
+function renderPhotos(){
+ const grid=document.getElementById("photoGrid"); grid.replaceChildren();
+ photos.forEach((p,i)=>{
+  const item=document.createElement("div"); item.className="photo-item";
+  const img=document.createElement("img"); img.src=p.url; img.alt="Ảnh sản phẩm "+(i+1);
+  const remove=document.createElement("button"); remove.type="button"; remove.className="remove-photo"; remove.textContent="×";
+  remove.onclick=()=>{const [old]=photos.splice(i,1); if(old.file) URL.revokeObjectURL(old.url); renderPhotos();};
+  item.append(img,remove);
+  if(i===0){const label=document.createElement("span");label.className="photo-main";label.textContent="Ảnh đại diện";item.append(label);}
+  else {const main=document.createElement("button");main.type="button";main.className="set-main";main.textContent="Chọn làm ảnh chính";main.onclick=()=>{photos.unshift(photos.splice(i,1)[0]);renderPhotos();};item.append(main);}
+  grid.append(item);
+ });
+}
+async function init(){
+ if(!db){notice("Không kết nối được Supabase. Kiểm tra URL, khóa public và kết nối mạng.","error");disableForm();return;}
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError || !user){notice("Bạn cần đăng nhập tài khoản Admin trước khi thêm hoặc sửa sản phẩm. Hãy đăng nhập rồi mở lại trang này.","error");disableForm();return;}
+ adminReady=true;
+ notice("Đã đăng nhập. Bạn có thể thêm sản phẩm.");
+ if(!editId)return;
+ try{
+  const {data,error}=await db.from("products").select("*").eq("id",editId).single();
+  if(error)throw error;
+  editingProduct=data;
+  document.getElementById("pageTitle").textContent="Chỉnh sửa sản phẩm";
+  document.getElementById("submitButton").textContent="Lưu thay đổi";
+  for(const [id,key] of Object.entries(fields)){
+   const el=document.getElementById(id), val=data[key];
+   if(val==null)continue;
+   if(el.tagName==="SELECT" && ![...el.options].some(o=>o.value===String(val)))el.add(new Option(String(val),String(val)));
+   el.value=val;
+  }
+  const urls=Array.isArray(data.images)&&data.images.length ? data.images : data.image_url ? [data.image_url] : [];
+  photos=urls.map(url=>({url})); renderPhotos();
+  (data.variants||[]).forEach(addVariant); updateSEO();
+ }catch(e){notice("Không tải được sản phẩm: "+e.message,"error");disableForm();}
+}
+function disableForm(){document.querySelectorAll("#productForm button").forEach(b=>b.disabled=true);}
+async function uploadPhoto(p){
+ if(!p.file)return p.url;
+ const ext=(p.file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"") || "jpg";
+ const path=crypto.randomUUID()+"."+ext;
+ const {error}=await db.storage.from(bucket).upload(path,p.file,{contentType:p.file.type});
+ if(error)throw error;
+ const {data}=db.storage.from(bucket).getPublicUrl(path);
+ return data.publicUrl;
+}
+async function saveProduct(forcedStatus=null){
+ if(saving)return;
+ if(!adminReady){notice("Chưa sẵn sàng lưu. Hãy đăng nhập Admin và tải lại trang.","error");return;}
+ const form=document.getElementById("productForm");
+ if(forcedStatus!=="draft" && !form.checkValidity()){
+  const invalid=form.querySelector(":invalid");
+  notice("Thiếu hoặc sai thông tin: "+(invalid?.previousElementSibling?.textContent || invalid?.validationMessage || "Vui lòng kiểm tra lại."),"error");
+  form.reportValidity(); return;
+ }
+ if(!getValue("productName")){notice("Vui lòng nhập tên sản phẩm.","error");return;}
+ const status=forcedStatus || getValue("status");
+ if(status==="active" && !photos.length){notice("Vui lòng thêm ít nhất một hình ảnh.","error");return;}
+ saving=true; setSaving(true); notice("Đang lưu sản phẩm...");
+ const uploaded=[];
+ try{
+  const urls=[];
+  for(const p of photos){
+   if(p.file && p.uploadedUrl){urls.push(p.uploadedUrl);continue;}
+   notice("Đang tải ảnh sản phẩm...");
+   const url=await uploadPhoto(p);
+   if(p.file){p.uploadedUrl=url;uploaded.push(url);}
+   urls.push(url);
+  }
+  const payload={};
+  for(const [id,key] of Object.entries(fields)){
+   const el=document.getElementById(id);
+   payload[key]=el.type==="number" ? getNumber(id) : getValue(id);
+  }
+  payload.status=status; payload.images=urls; payload.image_url=urls[0]||null; payload.variants=getVariants();
+  const query=editingProduct ? db.from("products").update(payload).eq("id",editId) : db.from("products").insert(payload);
+  notice("Đang lưu thông tin vào database...");
+  const {data,error}=await query.select("id");
+  if(error)throw error;
+  if(!data?.length)throw new Error("Không có quyền lưu sản phẩm hoặc sản phẩm không tồn tại.");
+  editingProduct={id:data[0].id};
+  document.getElementById("pageTitle").textContent="Chỉnh sửa sản phẩm";
+  notice(status==="draft"?"Đã lưu bản nháp thành công!":"Đã lưu sản phẩm thành công!","success");
+ }catch(e){console.error(e);notice("Không thể lưu sản phẩm: "+(e.message || "Lỗi kết nối. Vui lòng thử lại."),"error");}
+ finally{saving=false;setSaving(false);}
+}
+document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();saveProduct();});
+init().catch(e=>{notice("Lỗi kết nối Supabase: "+(e.message || "Vui lòng kiểm tra mạng."),"error");disableForm();});
 </script>
-
 </body>
 </html>

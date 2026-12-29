@@ -153,9 +153,13 @@
         }
 
     </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>[hidden]{display:none!important}.auth-status{padding:24px}.logout{background:none;border:1px solid #ddd;cursor:pointer;margin-top:12px}</style>
 </head>
 
 <body>
+    <div id="authStatus" class="auth-status">Đang kiểm tra đăng nhập...</div>
+    <div id="dashboard" hidden>
 
     <!-- MENU QUẢN TRỊ -->
 
@@ -195,6 +199,7 @@
                 Xem trang bán hàng
             </a>
 
+            <button type="button" class="menu a logout" id="logoutBtn">Đăng xuất</button>
         </nav>
 
     </aside>
@@ -217,7 +222,7 @@
                 </p>
             </div>
 
-            <a href="products.html" class="button">
+            <a href="add-product.html" class="button">
                 + Thêm sản phẩm
             </a>
 
@@ -232,7 +237,7 @@
 
                 <p>Tổng doanh thu</p>
 
-                <h2>$0.00</h2>
+                <h2>—</h2>
 
             </div>
 
@@ -240,7 +245,7 @@
 
                 <p>Tổng đơn hàng</p>
 
-                <h2>0</h2>
+                <h2>—</h2>
 
             </div>
 
@@ -248,7 +253,7 @@
 
                 <p>Tổng sản phẩm</p>
 
-                <h2>0</h2>
+                <h2>—</h2>
 
             </div>
 
@@ -256,7 +261,7 @@
 
                 <p>Tổng khách hàng</p>
 
-                <h2>0</h2>
+                <h2>—</h2>
 
             </div>
 
@@ -287,7 +292,7 @@
                     <tr>
 
                         <td colspan="4">
-                            Chưa có đơn hàng nào.
+                            Chưa kết nối dữ liệu đơn hàng.
                         </td>
 
                     </tr>
@@ -300,6 +305,38 @@
 
     </main>
 
+</div>
+<script>
+(async () => {
+  const status = document.getElementById("authStatus");
+  const dashboard = document.getElementById("dashboard");
+  try {
+    if (!window.supabase) throw new Error("Không tải được thư viện Supabase. Kiểm tra kết nối mạng.");
+    const db = window.supabase.createClient('https://qpxvxblpchxcwdqrpgvs.supabase.co', 'sb_publishable_Fmd96fZfqU8O_0ZPPXjrQw_Wanm18ZL');
+    const { data, error } = await db.auth.getUser();
+    if (error && !["AuthSessionMissingError", "session_not_found"].includes(error.name) && error.code !== "session_not_found") throw error;
+    if (!data.user) {
+      window.location.replace("login.html");
+      return;
+    }
+    status.hidden = true;
+    dashboard.hidden = false;
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      try {
+        const { error } = await db.auth.signOut();
+        if (error) throw error;
+        window.location.replace("login.html");
+      } catch (err) { alert("Không đăng xuất được: " + err.message); }
+    });
+  } catch (err) {
+    status.textContent = "Không kiểm tra được phiên đăng nhập: " + err.message;
+    const link = document.createElement("a");
+    link.href = "login.html";
+    link.textContent = " Mở trang đăng nhập";
+    status.appendChild(link);
+  }
+})();
+</script>
 </body>
 
 </html>
