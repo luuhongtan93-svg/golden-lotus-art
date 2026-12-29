@@ -477,13 +477,15 @@
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
 
-        const storageKey = "goldenProducts";
-
+        const SUPABASE_URL = "https://qpxvxblpchxcwdqrpgvs.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_Fmd96fZfqU8O_0ZPPXjrQw_Wanm18ZL";
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         let products = [];
         let storageError = false;
-
+        let loadError = "";
         const categoryNames = {
             "Lacquer Paintings": "Tranh sơn mài",
             "Lacquer Statues": "Tượng sơn mài",
@@ -518,7 +520,7 @@
 
         function getImage(product) {
 
-            return product.image ||
+            return product.image_url || product.image ||
                    product.images?.[0] ||
                    "";
         }
@@ -530,67 +532,17 @@
 
         // ĐỌC DỮ LIỆU
 
-        function loadProducts() {
-
+        async function loadProducts() {
             storageError = false;
+            loadError = "";
             try {
-
-                const data = JSON.parse(
-                    localStorage.getItem(storageKey) || "[]"
-                );
-
-                if (!Array.isArray(data)) {
-                    throw new Error();
-                }
-
-                products = data.filter(product => product && typeof product === "object" && !Array.isArray(product));
-
-                let changed = false;
-
-                products.forEach(product => {
-
-                    if (
-                        product.id === undefined ||
-                        product.id === null
-                    ) {
-
-                        product.id =
-                            globalThis.crypto?.randomUUID?.() ||
-                            Date.now() + Math.random();
-
-                        changed = true;
-                    }
-
-                });
-
-                if (changed) {
-                    saveData();
-                }
-
+                const {data, error} = await db.from("products").select("*").order("created_at", {ascending:true});
+                if (error) throw error;
+                products = data || [];
             } catch (error) {
-
-                console.error("Không thể đọc dữ liệu sản phẩm:", error);
+                console.error("Không thể đọc Supabase:", error);
                 storageError = true;
-                products = [];
-            }
-        }
-
-        function saveData() {
-
-            try {
-
-                localStorage.setItem(
-                    storageKey,
-                    JSON.stringify(products)
-                );
-
-                return true;
-
-            } catch (error) {
-
-                alert("Không thể lưu dữ liệu sản phẩm.");
-
-                return false;
+                loadError = error.message || "Không thể kết nối Supabase";
             }
         }
 
@@ -678,12 +630,11 @@
             });
 
             document.getElementById("emptyState").style.display =
-                filtered.length === 0 ? "block" : "none";
+                filtered.length === 0 && !storageError ? "block" : "none";
 
             document.getElementById("resultCount").textContent =
-                storageError ? "Không thể đọc dữ liệu. Hãy mở cả hai trang bằng cùng địa chỉ Live Server." :
-                `Hiển thị ${filtered.length} / ${products.length} sản phẩm` +
-                (products.length === 0 ? " — Hãy mở cả hai trang bằng cùng địa chỉ Live Server (127.0.0.1:5500)." : "");
+                storageError ? "Không thể tải Supabase: " + loadError :
+                `Hiển thị ${filtered.length} / ${products.length} sản phẩm`;
 
             filtered.slice().reverse().forEach(product => {
 
@@ -868,52 +819,22 @@
 
         // ĐỔI TRẠNG THÁI
 
-        function changeStatus(id, status) {
-
-            const product = products.find(
-                p => getId(p) === id
-            );
-
-            if (!product) return;
-
-            const oldStatus = product.status;
-
-            product.status = status;
-
-            if (!saveData()) {
-                product.status = oldStatus;
+        async function changeStatus(id, status) {
+            const {error, data} = await db.from("products").update({status}).eq("id",id).select("id");
+            if (error || !data?.length) {
+                alert("Không thể đổi trạng thái: " + (error?.message || "Không có quyền hoặc không tìm thấy sản phẩm."));
             }
-
-            renderProducts();
+            await refreshProducts();
         }
 
-        // XÓA SẢN PHẨM
-
-        function deleteProduct(id) {
-
-            const product = products.find(
-                p => getId(p) === id
-            );
-
-            if (!product) return;
-
-            const confirmDelete = confirm(
-                `Bạn có chắc muốn xóa "${product.name}" không?`
-            );
-
-            if (!confirmDelete) return;
-
-            const oldProducts = products;
-
-            products = products.filter(
-                p => getId(p) !== id
-            );
-
-            if (!saveData()) {
-                products = oldProducts;
+        async function deleteProduct(id) {
+            const product = products.find(p => getId(p) === id);
+            if (!product || !confirm(`Bạn có chắc muốn xóa "${product.name}" không?`)) return;
+            const {error, data} = await db.from("products").delete().eq("id",id).select("id");
+            if (error || !data?.length) {
+                alert("Không thể xóa: " + (error?.message || "Không có quyền hoặc không tìm thấy sản phẩm."));
             }
-
-            renderProducts();
+            await refreshProducts();
         }
 
         // TÌM KIẾM VÀ LỌC
@@ -929,15 +850,14 @@
 
         // KHỞI CHẠY VÀ TẢI LẠI DỮ LIỆU KHI QUAY LẠI TRANG
 
-        function refreshProducts() {
-            loadProducts();
+        async function refreshProducts() {
+            await loadProducts();
             renderProducts();
         }
 
         refreshProducts();
-        window.addEventListener("pageshow", refreshProducts);
-        window.addEventListener("storage", function(event) {
-            if (event.key === storageKey || event.key === null) refreshProducts();
+        window.addEventListener("pageshow", event => {
+            if (event.persisted) refreshProducts();
         });
 
     </script>
