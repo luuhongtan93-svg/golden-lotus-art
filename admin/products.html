@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quản lý sản phẩm | Golden Lotus Art</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f6f2;
+            color: #282828;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #222;
+            color: white;
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4af6a;
+            margin-bottom: 8px;
+        }
+
+        .brand-subtitle {
+            color: #aaa;
+            font-size: 13px;
+            margin-bottom: 35px;
+        }
+
+        .menu-link {
+            display: block;
+            color: #ddd;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .menu-link:hover,
+        .menu-link.active {
+            background: #98743d;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            font-size: 14px;
+        }
+
+        .primary {
+            background: #98743d;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #7c5c2e;
+        }
+
+        .secondary {
+            background: white;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+
+        .danger {
+            background: #fff0f0;
+            color: #b42318;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e1d8;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e1d8;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        input,
+        select {
+            padding: 11px 13px;
+            border: 1px solid #d8d8d8;
+            border-radius: 7px;
+            font-size: 14px;
+            background: white;
+            color: #333;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #98743d;
+        }
+
+        #searchInput {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            background: #faf9f6;
+            color: #555;
+            font-size: 13px;
+            text-align: left;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
+            background: #fdfbf7;
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 270px;
+        }
+
+        .product-image {
+            width: 65px;
+            height: 65px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #eee;
+            flex-shrink: 0;
+        }
+
+        .product-name {
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .product-sku {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .price {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .status-select {
+            font-size: 13px;
+            padding: 7px 10px;
+        }
+
+        .status-active {
+            background: #e7f5eb;
+            color: #267443;
+            border-color: #c8e6d0;
+        }
+
+        .status-draft {
+            background: #fff4da;
+            color: #8a6216;
+            border-color: #f0dfae;
+        }
+
+        .status-hidden {
+            background: #eee;
+            color: #666;
+        }
+
+        .stock-low {
+            color: #b42318;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 7px;
+        }
+
+        .action-buttons button {
+            padding: 8px 12px;
+            white-space: nowrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 70px 20px;
+            color: #777;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .table-footer {
+            padding: 15px 18px;
+            font-size: 13px;
+            color: #777;
+        }
+
+        @media (max-width: 900px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand-subtitle {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                padding: 15px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="brand">Golden Lotus Art</div>
+
+            <div class="brand-subtitle">
+                Trang quản trị
+            </div>
+
+            <a class="menu-link" href="index.html">
+                📊 Tổng quan
+            </a>
+
+            <a class="menu-link active" href="products.html">
+                📦 Sản phẩm
+            </a>
+
+            <a class="menu-link" href="../index.html" target="_blank">
+                🌐 Xem website
+            </a>
+
+        </aside>
+
+        <main class="main">
+
+            <div class="page-header">
+
+                <div>
+                    <h1>Quản lý sản phẩm</h1>
+
+                    <div class="subtitle">
+                        Quản lý danh sách sản phẩm Golden Lotus Art
+                    </div>
+                </div>
+
+                <button class="primary" onclick="addProduct()">
+                    + Thêm sản phẩm
+                </button>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-label">Tổng sản phẩm</div>
+                    <div class="stat-number" id="totalProducts">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Đang bán</div>
+                    <div class="stat-number" id="activeProducts"
+                         style="color:#267443">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Bản nháp</div>
+                    <div class="stat-number" id="draftProducts"
+                         style="color:#98743d">0</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Hết hàng</div>
+                    <div class="stat-number" id="outOfStock"
+                         style="color:#b42318">0</div>
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="toolbar">
+
+                    <input type="text"
+                           id="searchInput"
+                           placeholder="Tìm tên sản phẩm hoặc SKU...">
+
+                    <select id="statusFilter">
+                        <option value="all">Tất cả trạng thái</option>
+                        <option value="active">Đang bán</option>
+                        <option value="draft">Bản nháp</option>
+                        <option value="hidden">Đã ẩn</option>
+                    </select>
+
+                    <select id="categoryFilter">
+                        <option value="all">Tất cả danh mục</option>
+                        <option value="Lacquer Paintings">Tranh sơn mài</option>
+                        <option value="Lacquer Statues">Tượng sơn mài</option>
+                        <option value="Lacquer Plates">Đĩa sơn mài</option>
+                        <option value="Lacquer Coasters">Lót ly sơn mài</option>
+                        <option value="Wooden Art">Đồ mỹ nghệ bằng gỗ</option>
+                        <option value="Handmade Gifts">Quà tặng thủ công</option>
+                        <option value="Home Decor">Trang trí nội thất</option>
+                        <option value="Other">Khác</option>
+                    </select>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Trạng thái</th>
+                                <th>Giá bán</th>
+                                <th>Tồn kho</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTable"></tbody>
+
+                    </table>
+
+                </div>
+
+                <div id="emptyState"
+                     class="empty-state"
+                     style="display:none">
+
+                    <div class="empty-icon">📦</div>
+
+                    <h3>Không tìm thấy sản phẩm</h3>
+
+                    <p>
+                        Hãy thêm sản phẩm mới hoặc thay đổi bộ lọc.
+                    </p>
+
+                    <button class="primary" onclick="addProduct()">
+                        + Thêm sản phẩm
+                    </button>
+
+                </div>
+
+                <div class="table-footer" id="resultCount">
+                    Hiển thị 0 sản phẩm
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+
+        const storageKey = "goldenProducts";
+
+        let products = [];
+        let storageError = false;
+
+        const categoryNames = {
+            "Lacquer Paintings": "Tranh sơn mài",
+            "Lacquer Statues": "Tượng sơn mài",
+            "Lacquer Plates": "Đĩa sơn mài",
+            "Lacquer Coasters": "Lót ly sơn mài",
+            "Wooden Art": "Đồ mỹ nghệ bằng gỗ",
+            "Handmade Gifts": "Quà tặng thủ công",
+            "Home Decor": "Trang trí nội thất",
+            "Other": "Khác"
+        };
+
+        function getStatus(product) {
+
+            if (
+                product.status === "draft" ||
+                product.status === "hidden"
+            ) {
+                return product.status;
+            }
+
+            return "active";
+        }
+
+        function getStock(product) {
+
+            return Number(
+                product.stock ??
+                product.quantity ??
+                0
+            );
+        }
+
+        function getImage(product) {
+
+            return product.image ||
+                   product.images?.[0] ||
+                   "";
+        }
+
+        function getId(product) {
+
+            return String(product.id);
+        }
+
+        // ĐỌC DỮ LIỆU
+
+        function loadProducts() {
+
+            storageError = false;
+            try {
+
+                const data = JSON.parse(
+                    localStorage.getItem(storageKey) || "[]"
+                );
+
+                if (!Array.isArray(data)) {
+                    throw new Error();
+                }
+
+                products = data.filter(product => product && typeof product === "object" && !Array.isArray(product));
+
+                let changed = false;
+
+                products.forEach(product => {
+
+                    if (
+                        product.id === undefined ||
+                        product.id === null
+                    ) {
+
+                        product.id =
+                            globalThis.crypto?.randomUUID?.() ||
+                            Date.now() + Math.random();
+
+                        changed = true;
+                    }
+
+                });
+
+                if (changed) {
+                    saveData();
+                }
+
+            } catch (error) {
+
+                console.error("Không thể đọc dữ liệu sản phẩm:", error);
+                storageError = true;
+                products = [];
+            }
+        }
+
+        function saveData() {
+
+            try {
+
+                localStorage.setItem(
+                    storageKey,
+                    JSON.stringify(products)
+                );
+
+                return true;
+
+            } catch (error) {
+
+                alert("Không thể lưu dữ liệu sản phẩm.");
+
+                return false;
+            }
+        }
+
+        // THỐNG KÊ
+
+        function updateStats() {
+
+            document.getElementById("totalProducts")
+                .textContent = products.length;
+
+            document.getElementById("activeProducts")
+                .textContent = products.filter(
+                    p => getStatus(p) === "active"
+                ).length;
+
+            document.getElementById("draftProducts")
+                .textContent = products.filter(
+                    p => getStatus(p) === "draft"
+                ).length;
+
+            document.getElementById("outOfStock")
+                .textContent = products.filter(
+                    p => getStock(p) === 0
+                ).length;
+        }
+
+        // THÊM SẢN PHẨM
+
+        function addProduct() {
+
+            window.location.href = "add-product.html";
+        }
+
+        // SỬA SẢN PHẨM BẰNG TRANG ADD-PRODUCT
+
+        function editProduct(id) {
+
+            window.location.href =
+                "add-product.html?id=" +
+                encodeURIComponent(id);
+        }
+
+        // HIỂN THỊ DANH SÁCH SẢN PHẨM
+
+        function renderProducts() {
+
+            const table =
+                document.getElementById("productTable");
+
+            const search =
+                document.getElementById("searchInput")
+                    .value.toLowerCase().trim();
+
+            const statusFilter =
+                document.getElementById("statusFilter").value;
+
+            const categoryFilter =
+                document.getElementById("categoryFilter").value;
+
+            table.innerHTML = "";
+
+            const filtered = products.filter(product => {
+
+                const name = String(product.name || "")
+                    .toLowerCase();
+
+                const sku = String(product.sku || "")
+                    .toLowerCase();
+
+                const matchSearch =
+                    name.includes(search) ||
+                    sku.includes(search);
+
+                const matchStatus =
+                    statusFilter === "all" ||
+                    getStatus(product) === statusFilter;
+
+                const matchCategory =
+                    categoryFilter === "all" ||
+                    product.category === categoryFilter;
+
+                return matchSearch &&
+                       matchStatus &&
+                       matchCategory;
+            });
+
+            document.getElementById("emptyState").style.display =
+                filtered.length === 0 ? "block" : "none";
+
+            document.getElementById("resultCount").textContent =
+                storageError ? "Không thể đọc dữ liệu. Hãy mở cả hai trang bằng cùng địa chỉ Live Server." :
+                `Hiển thị ${filtered.length} / ${products.length} sản phẩm` +
+                (products.length === 0 ? " — Hãy mở cả hai trang bằng cùng địa chỉ Live Server (127.0.0.1:5500)." : "");
+
+            filtered.slice().reverse().forEach(product => {
+
+                const tr = document.createElement("tr");
+
+                const stock = getStock(product);
+
+                const status = getStatus(product);
+
+                const image = getImage(product);
+
+                const id = getId(product);
+
+                const category =
+                    categoryNames[product.category] ||
+                    product.category ||
+                    "Chưa phân loại";
+
+                const price = Number(product.price || 0)
+                    .toLocaleString("en-US", {
+                        style: "currency",
+                        currency: "USD"
+                    });
+
+                // THÔNG TIN SẢN PHẨM
+
+                const productCell = document.createElement("td");
+
+                const info = document.createElement("div");
+
+                info.className = "product-info";
+
+                const img = document.createElement("img");
+
+                img.className = "product-image";
+
+                if (image) {
+                    img.src = image;
+                }
+
+                img.alt = product.name || "Sản phẩm";
+
+                const textBox = document.createElement("div");
+
+                const name = document.createElement("div");
+
+                name.className = "product-name";
+
+                name.textContent =
+                    product.name || "Chưa có tên";
+
+                const sku = document.createElement("div");
+
+                sku.className = "product-sku";
+
+                sku.textContent = product.sku
+                    ? `SKU: ${product.sku}`
+                    : "Chưa có SKU";
+
+                textBox.append(name, sku);
+
+                info.append(img, textBox);
+
+                productCell.appendChild(info);
+
+                // DANH MỤC
+
+                const categoryCell =
+                    document.createElement("td");
+
+                categoryCell.textContent = category;
+
+                // TRẠNG THÁI
+
+                const statusCell =
+                    document.createElement("td");
+
+                const statusSelect =
+                    document.createElement("select");
+
+                statusSelect.className =
+                    `status-select status-${status}`;
+
+                [
+                    ["active", "Đang bán"],
+                    ["draft", "Bản nháp"],
+                    ["hidden", "Đã ẩn"]
+                ].forEach(([value, label]) => {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = value;
+
+                    option.textContent = label;
+
+                    statusSelect.appendChild(option);
+                });
+
+                statusSelect.value = status;
+
+                statusSelect.addEventListener(
+                    "change",
+                    () => changeStatus(id, statusSelect.value)
+                );
+
+                statusCell.appendChild(statusSelect);
+
+                // GIÁ BÁN
+
+                const priceCell =
+                    document.createElement("td");
+
+                priceCell.className = "price";
+
+                priceCell.textContent = price;
+
+                // TỒN KHO
+
+                const stockCell =
+                    document.createElement("td");
+
+                stockCell.textContent =
+                    stock === 0 ? "Hết hàng" : stock;
+
+                if (stock === 0) {
+                    stockCell.className = "stock-low";
+                }
+
+                // THAO TÁC
+
+                const actionCell =
+                    document.createElement("td");
+
+                const actions =
+                    document.createElement("div");
+
+                actions.className = "action-buttons";
+
+                const editButton =
+                    document.createElement("button");
+
+                editButton.className = "secondary";
+
+                editButton.textContent = "Sửa";
+
+                editButton.addEventListener(
+                    "click",
+                    () => editProduct(id)
+                );
+
+                const deleteButton =
+                    document.createElement("button");
+
+                deleteButton.className = "danger";
+
+                deleteButton.textContent = "Xóa";
+
+                deleteButton.addEventListener(
+                    "click",
+                    () => deleteProduct(id)
+                );
+
+                actions.append(editButton, deleteButton);
+
+                actionCell.appendChild(actions);
+
+                tr.append(
+                    productCell,
+                    categoryCell,
+                    statusCell,
+                    priceCell,
+                    stockCell,
+                    actionCell
+                );
+
+                table.appendChild(tr);
+            });
+
+            updateStats();
+        }
+
+        // ĐỔI TRẠNG THÁI
+
+        function changeStatus(id, status) {
+
+            const product = products.find(
+                p => getId(p) === id
+            );
+
+            if (!product) return;
+
+            const oldStatus = product.status;
+
+            product.status = status;
+
+            if (!saveData()) {
+                product.status = oldStatus;
+            }
+
+            renderProducts();
+        }
+
+        // XÓA SẢN PHẨM
+
+        function deleteProduct(id) {
+
+            const product = products.find(
+                p => getId(p) === id
+            );
+
+            if (!product) return;
+
+            const confirmDelete = confirm(
+                `Bạn có chắc muốn xóa "${product.name}" không?`
+            );
+
+            if (!confirmDelete) return;
+
+            const oldProducts = products;
+
+            products = products.filter(
+                p => getId(p) !== id
+            );
+
+            if (!saveData()) {
+                products = oldProducts;
+            }
+
+            renderProducts();
+        }
+
+        // TÌM KIẾM VÀ LỌC
+
+        document.getElementById("searchInput")
+            .addEventListener("input", renderProducts);
+
+        document.getElementById("statusFilter")
+            .addEventListener("change", renderProducts);
+
+        document.getElementById("categoryFilter")
+            .addEventListener("change", renderProducts);
+
+        // KHỞI CHẠY VÀ TẢI LẠI DỮ LIỆU KHI QUAY LẠI TRANG
+
+        function refreshProducts() {
+            loadProducts();
+            renderProducts();
+        }
+
+        refreshProducts();
+        window.addEventListener("pageshow", refreshProducts);
+        window.addEventListener("storage", function(event) {
+            if (event.key === storageKey || event.key === null) refreshProducts();
+        });
+
+    </script>
+
+</body>
+
+</html>
