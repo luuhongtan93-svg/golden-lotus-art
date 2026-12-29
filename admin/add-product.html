@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thêm sản phẩm | Golden Lotus Art</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f6f2;
+            color: #282828;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e1d8;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 15px 0 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid #d7d3ca;
+            border-radius: 7px;
+            padding: 12px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #98743d;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+            font-family: Arial, sans-serif;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 20px;
+            font-size: 14px;
+        }
+
+        .primary {
+            background: #98743d;
+            color: white;
+        }
+
+        .primary:hover {
+            background: #7c5c2e;
+        }
+
+        .secondary {
+            background: white;
+            border: 1px solid #d7d3ca;
+            color: #333;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .upload-box {
+            border: 2px dashed #c9b99b;
+            border-radius: 10px;
+            padding: 35px;
+            text-align: center;
+            cursor: pointer;
+            background: #fcfaf6;
+        }
+
+        .upload-box:hover {
+            background: #f5efe3;
+        }
+
+        .upload-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .hint {
+            font-size: 13px;
+            color: #777;
+            margin-top: 8px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .photo-item {
+            position: relative;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .photo-item img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-main {
+            display: block;
+            text-align: center;
+            background: #98743d;
+            color: white;
+            padding: 6px;
+            font-size: 12px;
+        }
+
+        .remove-photo {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: #b83b3b;
+            color: white;
+            padding: 5px 9px;
+        }
+
+        .set-main {
+            width: 100%;
+            border-radius: 0;
+            background: #eee;
+            padding: 8px;
+        }
+
+        .grid-2, .grid-3 {
+            display: grid;
+            gap: 15px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .variant-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .danger {
+            background: #b83b3b;
+            color: white;
+        }
+
+        .seo-preview {
+            background: #fafafa;
+            border: 1px solid #eee;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .seo-title {
+            color: #1a0dab;
+            font-size: 20px;
+            margin-bottom: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .seo-description {
+            color: #555;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 20px 0;
+        }
+
+        @media(max-width: 700px) {
+            .container {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .variant-row {
+                grid-template-columns: 1fr 1fr auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topbar">
+        <div>
+            <h1 id="pageTitle">Thêm sản phẩm mới</h1>
+            <div class="subtitle">Golden Lotus Art — Quản trị sản phẩm</div>
+        </div>
+
+        <button class="secondary" type="button" onclick="window.location.href='products.html'">
+            ← Quay lại
+        </button>
+    </div>
+
+    <div id="saveNotice" role="status" aria-live="polite" style="padding:14px 18px;margin:0 0 20px;border-radius:8px;background:#eee8dc;color:#40331e">Đang kết nối Supabase...</div>
+    <form id="productForm" novalidate>
+
+        <!-- HÌNH ẢNH -->
+
+        <div class="card">
+
+            <h2>📷 Hình ảnh sản phẩm</h2>
+
+            <div class="upload-box"
+                 onclick="document.getElementById('imageInput').click()">
+
+                <div class="upload-icon">＋</div>
+                <strong>Thêm hình ảnh sản phẩm</strong>
+
+                <div class="hint">
+                    Tối đa 10 ảnh. Ảnh đầu tiên sẽ là ảnh đại diện.
+                </div>
+
+            </div>
+
+            <input type="file"
+                   id="imageInput"
+                   accept="image/*"
+                   multiple
+                   hidden>
+
+            <div id="photoGrid" class="photo-grid"></div>
+
+        </div>
+
+        <!-- THÔNG TIN CƠ BẢN -->
+
+        <div class="card">
+
+            <h2>Thông tin sản phẩm</h2>
+
+            <label>Tên sản phẩm *</label>
+            <input id="productName"
+                   required
+                   placeholder="Ví dụ: Handmade Vietnamese Lacquer Painting">
+
+            <label>Danh mục *</label>
+
+            <select id="category" required>
+                <option value="">Chọn danh mục</option>
+                <option value="Lacquer Paintings">Tranh sơn mài</option>
+                <option value="Lacquer Statues">Tượng sơn mài</option>
+                <option value="Lacquer Plates">Đĩa sơn mài</option>
+                <option value="Lacquer Coasters">Lót ly sơn mài</option>
+                <option value="Wooden Art">Đồ mỹ nghệ bằng gỗ</option>
+                <option value="Handmade Gifts">Quà tặng thủ công</option>
+                <option value="Home Decor">Trang trí nội thất</option>
+                <option value="Other">Khác</option>
+            </select>
+
+            <label>Mô tả sản phẩm *</label>
+
+            <textarea id="description"
+                      required
+                      placeholder="Nhập mô tả sản phẩm bằng tiếng Anh để bán quốc tế..."></textarea>
+
+        </div>
+
+        <!-- CHI TIẾT -->
+
+        <div class="card">
+
+            <h2>Chi tiết sản phẩm</h2>
+
+            <label>Chất liệu</label>
+            <input id="material"
+                   placeholder="Wood, Lacquer, Eggshell, Mother of Pearl...">
+
+            <div class="grid-3">
+
+                <div>
+                    <label>Chiều dài (cm)</label>
+                    <input id="length" type="number" min="0" step="0.1">
+                </div>
+
+                <div>
+                    <label>Chiều rộng (cm)</label>
+                    <input id="width" type="number" min="0" step="0.1">
+                </div>
+
+                <div>
+                    <label>Chiều cao (cm)</label>
+                    <input id="height" type="number" min="0" step="0.1">
+                </div>
+
+            </div>
+
+            <label>Khối lượng sản phẩm (kg)</label>
+            <input id="weight" type="number" min="0" step="0.01">
+
+        </div>
+
+        <!-- GIÁ BÁN -->
+
+        <div class="card">
+
+            <h2>Giá bán và tồn kho</h2>
+
+            <div class="grid-3">
+
+                <div>
+                    <label>Giá bán (USD) *</label>
+                    <input id="price"
+                           type="number"
+                           min="0"
+                           step="0.01"
+                           required>
+                </div>
+
+                <div>
+                    <label>Số lượng *</label>
+                    <input id="stock"
+                           type="number"
+                           min="0"
+                           step="1"
+                           value="1"
+                           required>
+                </div>
+
+                <div>
+                    <label>Mã SKU</label>
+                    <input id="sku"
+                           placeholder="GLA-001">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PHÂN LOẠI -->
+
+        <div class="card">
+
+            <h2>Phân loại sản phẩm</h2>
+
+            <div class="hint">
+                Ví dụ: Màu sắc, kích thước, mẫu thiết kế.
+            </div>
+
+            <div id="variants"></div>
+
+            <button type="button"
+                    class="secondary"
+                    style="margin-top:15px"
+                    onclick="addVariant()">
+
+                + Thêm phân loại
+
+            </button>
+
+        </div>
+
+        <!-- VẬN CHUYỂN -->
+
+        <div class="card">
+
+            <h2>Thông tin vận chuyển</h2>
+
+            <div class="grid-3">
+
+                <div>
+                    <label>Dài kiện hàng (cm)</label>
+                    <input id="packageLength"
+                           type="number" min="0" step="0.1">
+                </div>
+
+                <div>
+                    <label>Rộng kiện hàng (cm)</label>
+                    <input id="packageWidth"
+                           type="number" min="0" step="0.1">
+                </div>
+
+                <div>
+                    <label>Cao kiện hàng (cm)</label>
+                    <input id="packageHeight"
+                           type="number" min="0" step="0.1">
+                </div>
+
+            </div>
+
+            <div class="grid-2">
+
+                <div>
+                    <label>Khối lượng kiện hàng (kg)</label>
+                    <input id="packageWeight"
+                           type="number" min="0" step="0.01">
+                </div>
+
+                <div>
+                    <label>Phí vận chuyển (USD)</label>
+                    <input id="shippingPrice"
+                           type="number"
+                           min="0"
+                           step="0.01"
+                           value="0">
+                </div>
+
+            </div>
+
+            <label>Thời gian vận chuyển hàng</label>
+
+            <select id="processingTime">
+                
+    
+                <option value="5-7">5–7 ngày làm việc</option>
+                <option value="7-14">14–20 ngày làm việc</option>
+            </select>
+
+        </div>
+
+        <!-- SEO -->
+
+        <div class="card">
+
+            <h2>Tối ưu SEO Google</h2>
+
+            <label>Tiêu đề SEO</label>
+
+            <input id="seoTitle"
+                   maxlength="70"
+                   oninput="updateSEO()">
+
+            <label>Mô tả SEO</label>
+
+            <textarea id="seoDescription"
+                      maxlength="160"
+                      oninput="updateSEO()"></textarea>
+
+            <label>Từ khóa SEO</label>
+
+            <input id="keywords"
+                   placeholder="vietnamese lacquer art, handmade painting, wall decor">
+
+            <div class="seo-preview">
+
+                <div class="hint">Xem trước kết quả tìm kiếm</div>
+
+                <div id="previewTitle" class="seo-title">
+                    Product Title | Golden Lotus Art
+                </div>
+
+                <div id="previewDescription" class="seo-description">
+                    Product description...
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ĐĂNG SẢN PHẨM -->
+
+        <div class="card">
+
+            <h2>Trạng thái sản phẩm</h2>
+
+            <select id="status">
+                <option value="active">Đang bán</option>
+                <option value="draft">Bản nháp</option>
+                <option value="hidden">Ẩn sản phẩm</option>
+            </select>
+
+        </div>
+
+        <div class="footer-actions">
+
+            <button type="button"
+                    class="secondary"
+                    onclick="saveProduct('draft')">
+
+                Lưu nháp
+
+            </button>
+
+            <button type="submit" id="submitButton"
+                    class="primary">
+
+                Đăng sản phẩm
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://qpxvxblpchxcwdqrpgvs.supabase.co";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_Fmd96fZfqU8O_0ZPPXjrQw_Wanm18ZL";
+const configured = !SUPABASE_URL.includes("YOUR_PROJECT") && !SUPABASE_PUBLIC_KEY.startsWith("YOUR_");
+let db;
+try { if (configured) db = supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY); } catch(e) { console.error(e); }
+const bucket = "product-images";
+const editId = new URLSearchParams(location.search).get("id");
+let editingProduct = null, photos = [], saving = false, adminReady = false;
+function notice(message, type="info") {
+ const el=document.getElementById("saveNotice");
+ el.textContent=message;
+ el.style.background=type==="error"?"#fbe5e5":type==="success"?"#e3f2e8":"#eee8dc";
+ el.style.color=type==="error"?"#9b2525":type==="success"?"#24633b":"#40331e";
+ if(type==="error") el.scrollIntoView({block:"center",behavior:"smooth"});
+}
+function setSaving(on) {
+ document.querySelectorAll("#productForm button").forEach(b=>b.disabled=on);
+ document.getElementById("submitButton").textContent=on?"Đang lưu...":editingProduct?"Lưu thay đổi":"Đăng sản phẩm";
+}
+const getValue = id => document.getElementById(id).value.trim();
+const getNumber = id => getValue(id) === "" ? null : Number(getValue(id));
+const fields = {
+ productName:"name", category:"category", description:"description", material:"material",
+ length:"length", width:"width", height:"height", weight:"weight", price:"price",
+ stock:"stock", sku:"sku", packageLength:"package_length", packageWidth:"package_width",
+ packageHeight:"package_height", packageWeight:"package_weight", shippingPrice:"shipping_price",
+ processingTime:"processing_time", seoTitle:"seo_title", seoDescription:"seo_description",
+ keywords:"keywords", status:"status"
+};
+function addVariant(v = {}) {
+ const row = document.createElement("div");
+ row.className = "variant-row";
+ const name = document.createElement("input"), value = document.createElement("input"), del = document.createElement("button");
+ name.className="variant-name"; name.placeholder="Ví dụ: Màu sắc"; name.value=v.name || "";
+ value.className="variant-value"; value.placeholder="Đỏ, Xanh, Vàng"; value.value=Array.isArray(v.value) ? v.value.join(", ") : (v.value || "");
+ del.type="button"; del.className="danger"; del.textContent="×"; del.onclick=()=>row.remove();
+ row.append(name,value,del); document.getElementById("variants").append(row);
+}
+function getVariants() {
+ return [...document.querySelectorAll(".variant-row")].map(r=>({
+  name:r.querySelector(".variant-name").value.trim(),
+  value:r.querySelector(".variant-value").value.split(",").map(x=>x.trim()).filter(Boolean)
+ })).filter(v=>v.name && v.value.length);
+}
+function updateSEO() {
+ document.getElementById("previewTitle").textContent=(getValue("seoTitle") || getValue("productName") || "Product Title")+" | Golden Lotus Art";
+ document.getElementById("previewDescription").textContent=getValue("seoDescription") || getValue("description") || "Product description...";
+}
+["productName","description","seoTitle","seoDescription"].forEach(id=>document.getElementById(id).addEventListener("input",updateSEO));
+document.getElementById("imageInput").addEventListener("change",function(){
+ const files=[...this.files];
+ if(photos.length+files.length>10){alert("Chỉ được thêm tối đa 10 ảnh.");this.value="";return;}
+ for(const file of files){
+  if(!file.type.startsWith("image/")){alert("Chỉ chọn tệp hình ảnh.");continue;}
+  photos.push({file,url:URL.createObjectURL(file)});
+ }
+ renderPhotos(); this.value="";
+});
+function renderPhotos(){
+ const grid=document.getElementById("photoGrid"); grid.replaceChildren();
+ photos.forEach((p,i)=>{
+  const item=document.createElement("div"); item.className="photo-item";
+  const img=document.createElement("img"); img.src=p.url; img.alt="Ảnh sản phẩm "+(i+1);
+  const remove=document.createElement("button"); remove.type="button"; remove.className="remove-photo"; remove.textContent="×";
+  remove.onclick=()=>{const [old]=photos.splice(i,1); if(old.file) URL.revokeObjectURL(old.url); renderPhotos();};
+  item.append(img,remove);
+  if(i===0){const label=document.createElement("span");label.className="photo-main";label.textContent="Ảnh đại diện";item.append(label);}
+  else {const main=document.createElement("button");main.type="button";main.className="set-main";main.textContent="Chọn làm ảnh chính";main.onclick=()=>{photos.unshift(photos.splice(i,1)[0]);renderPhotos();};item.append(main);}
+  grid.append(item);
+ });
+}
+async function init(){
+ if(!db){notice("Không kết nối được Supabase. Kiểm tra URL, khóa public và kết nối mạng.","error");disableForm();return;}
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError || !user){notice("Bạn cần đăng nhập tài khoản Admin trước khi thêm hoặc sửa sản phẩm. Hãy đăng nhập rồi mở lại trang này.","error");disableForm();return;}
+ adminReady=true;
+ notice("Đã đăng nhập. Bạn có thể thêm sản phẩm.");
+ if(!editId)return;
+ try{
+  const {data,error}=await db.from("products").select("*").eq("id",editId).single();
+  if(error)throw error;
+  editingProduct=data;
+  document.getElementById("pageTitle").textContent="Chỉnh sửa sản phẩm";
+  document.getElementById("submitButton").textContent="Lưu thay đổi";
+  for(const [id,key] of Object.entries(fields)){
+   const el=document.getElementById(id), val=data[key];
+   if(val==null)continue;
+   if(el.tagName==="SELECT" && ![...el.options].some(o=>o.value===String(val)))el.add(new Option(String(val),String(val)));
+   el.value=val;
+  }
+  const urls=Array.isArray(data.images)&&data.images.length ? data.images : data.image_url ? [data.image_url] : [];
+  photos=urls.map(url=>({url})); renderPhotos();
+  (data.variants||[]).forEach(addVariant); updateSEO();
+ }catch(e){notice("Không tải được sản phẩm: "+e.message,"error");disableForm();}
+}
+function disableForm(){document.querySelectorAll("#productForm button").forEach(b=>b.disabled=true);}
+async function uploadPhoto(p){
+ if(!p.file)return p.url;
+ const ext=(p.file.name.split(".").pop()||"jpg").replace(/[^a-zA-Z0-9]/g,"") || "jpg";
+ const path=crypto.randomUUID()+"."+ext;
+ const {error}=await db.storage.from(bucket).upload(path,p.file,{contentType:p.file.type});
+ if(error)throw error;
+ const {data}=db.storage.from(bucket).getPublicUrl(path);
+ return data.publicUrl;
+}
+async function saveProduct(forcedStatus=null){
+ if(saving)return;
+ if(!adminReady){notice("Chưa sẵn sàng lưu. Hãy đăng nhập Admin và tải lại trang.","error");return;}
+ const form=document.getElementById("productForm");
+ if(forcedStatus!=="draft" && !form.checkValidity()){
+  const invalid=form.querySelector(":invalid");
+  notice("Thiếu hoặc sai thông tin: "+(invalid?.previousElementSibling?.textContent || invalid?.validationMessage || "Vui lòng kiểm tra lại."),"error");
+  form.reportValidity(); return;
+ }
+ if(!getValue("productName")){notice("Vui lòng nhập tên sản phẩm.","error");return;}
+ const status=forcedStatus || getValue("status");
+ if(status==="active" && !photos.length){notice("Vui lòng thêm ít nhất một hình ảnh.","error");return;}
+ saving=true; setSaving(true); notice("Đang lưu sản phẩm...");
+ const uploaded=[];
+ try{
+  const urls=[];
+  for(const p of photos){
+   if(p.file && p.uploadedUrl){urls.push(p.uploadedUrl);continue;}
+   notice("Đang tải ảnh sản phẩm...");
+   const url=await uploadPhoto(p);
+   if(p.file){p.uploadedUrl=url;uploaded.push(url);}
+   urls.push(url);
+  }
+  const payload={};
+  for(const [id,key] of Object.entries(fields)){
+   const el=document.getElementById(id);
+   payload[key]=el.type==="number" ? getNumber(id) : getValue(id);
+  }
+  payload.status=status; payload.images=urls; payload.image_url=urls[0]||null; payload.variants=getVariants();
+  const query=editingProduct ? db.from("products").update(payload).eq("id",editingProduct.id) : db.from("products").insert(payload);
+  notice("Đang lưu thông tin vào database...");
+  const {data,error}=await query.select("id");
+  if(error)throw error;
+  if(!data?.length)throw new Error("Không có quyền lưu sản phẩm hoặc sản phẩm không tồn tại.");
+  editingProduct={id:data[0].id};
+  document.getElementById("pageTitle").textContent="Chỉnh sửa sản phẩm";
+  notice(status==="draft"?"Đã lưu bản nháp thành công!":"Đã lưu sản phẩm thành công!","success");
+ }catch(e){console.error(e);notice("Không thể lưu sản phẩm: "+(e.message || "Lỗi kết nối. Vui lòng thử lại."),"error");}
+ finally{saving=false;setSaving(false);}
+}
+document.getElementById("productForm").addEventListener("submit",e=>{e.preventDefault();saveProduct();});
+init().catch(e=>{notice("Lỗi kết nối Supabase: "+(e.message || "Vui lòng kiểm tra mạng."),"error");disableForm();});
+</script>
+</body>
+</html>
