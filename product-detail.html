@@ -679,26 +679,26 @@ main .cart-feedback {
 
 <style>
 main .product-container{max-width:1380px}
-main #productDetail.product-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,.9fr);gap:55px}
-main #productDetail.product-gallery{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:start}
-main #productDetail.product-thumbnails{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:10px;margin:0;max-height:620px;overflow:auto}
-main #productDetail.product-thumbnail{width:70px;height:70px;flex:none}
-main #productDetail.main-product-image{grid-column:2;grid-row:1;position:relative;aspect-ratio:1/1}
+main .product-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,.9fr);gap:55px}
+main .product-gallery{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:start}
+main .product-thumbnails{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:10px;margin:0;max-height:620px;overflow:auto}
+main .product-thumbnail{width:70px;height:70px;flex:none}
+main .main-product-image{grid-column:2;grid-row:1;position:relative;aspect-ratio:1/1}
 .gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:white;color:#27241f;font-size:25px;cursor:pointer;box-shadow:0 2px 10px #0002}
 .gallery-prev{left:12px}.gallery-next{right:12px}
-main #productDetail.product-information{padding-top:0}
-main #productDetail.product-title{font-size:30px;line-height:1.25;margin-bottom:18px}
-main #productDetail.product-price{color:#27241f;font-size:26px;font-weight:600}
+main .product-information{padding-top:0}
+main .product-title{font-size:30px;line-height:1.25;margin-bottom:18px}
+main .product-price{color:#27241f;font-size:26px;font-weight:600}
 .old-price{font-size:17px;color:#777;text-decoration:line-through;margin-left:10px}
 .sale-label{display:block;color:#66804b;font-size:14px;margin-top:7px}
-main #productDetail.add-cart-button{border-radius:30px;letter-spacing:0;font-size:16px;padding:17px}
-main #productDetail.variant-group select{border-radius:6px;background:transparent}
-main #productDetail.product-description{margin-top:22px}
+main .add-cart-button{border-radius:30px;letter-spacing:0;font-size:16px;padding:17px}
+main .variant-group select{border-radius:6px;background:transparent}
+main .product-description{margin-top:22px}
 .quantity-group{margin:20px 0}
 .quantity-group label{display:block;font-weight:600;margin-bottom:8px}
 .quantity-group select{width:100%;padding:12px;border:1px solid #e8ddc8;border-radius:6px;background:transparent}
-@media(max-width:850px){main #productDetail.product-layout{grid-template-columns:1fr;gap:30px}}
-@media(max-width:600px){main #productDetail.product-gallery{grid-template-columns:1fr;gap:10px}main #productDetail.main-product-image{grid-column:1;grid-row:1}main #productDetail.product-thumbnails{grid-column:1;grid-row:2;flex-direction:row;max-height:none;overflow:auto}main #productDetail.product-title{font-size:26px}}
+@media(max-width:850px){main .product-layout{grid-template-columns:1fr;gap:30px}}
+@media(max-width:600px){main .product-gallery{grid-template-columns:1fr;gap:10px}main .main-product-image{grid-column:1;grid-row:1}main .product-thumbnails{grid-column:1;grid-row:2;flex-direction:row;max-height:none;overflow:auto}main .product-title{font-size:26px}}
 </style>
 </head>
 
@@ -820,36 +820,6 @@ main #productDetail.product-description{margin-top:22px}
 
                         </div>
 
-                        <!-- VARIANTS -->
-
-                        <div id="variantList">
-
-                        </div>
-
-                        <div class="quantity-group"><label for="productQuantity">Quantity</label><select id="productQuantity"></select></div>
-<!-- STOCK -->
-
-                        <div id="stockStatus"
-                             class="stock-status">
-
-                        </div>
-
-                        <!-- ADD TO CART -->
-
-                        <button id="addCartButton"
-                                class="add-cart-button">
-
-                            ADD TO CART
-                            <span>→</span>
-
-                        </button>
-
-                        <p id="cartFeedback"
-                           class="cart-feedback"
-                           role="status">
-
-                        </p>
-
                         <div id="productDescription"
                              class="product-description">
 
@@ -895,6 +865,35 @@ main #productDetail.product-description{margin-top:22px}
 
                         </table>
 
+                        <!-- VARIANTS -->
+
+                        <div id="variantList">
+
+                        </div>
+
+                        <div class="quantity-group"><label for="productQuantity">Quantity</label><select id="productQuantity"></select></div>
+<!-- STOCK -->
+
+                        <div id="stockStatus"
+                             class="stock-status">
+
+                        </div>
+
+                        <!-- ADD TO CART -->
+
+                        <button id="addCartButton"
+                                class="add-cart-button">
+
+                            ADD TO CART
+                            <span>→</span>
+
+                        </button>
+
+                        <p id="cartFeedback"
+                           class="cart-feedback"
+                           role="status">
+
+                        </p>
 
                         <a href="products.html"
                            class="back-shop">
