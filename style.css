@@ -1,0 +1,844 @@
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===== THIẾT LẬP CHUNG ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #faf8f3;
+    color: #292520;
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s ease;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ===== HEADER TẤT CẢ CÁC TRANG ===== */
+
+header {
+    width: 100%;
+    min-height: 105px;
+    background: #f5efe2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 5%;
+    border-bottom: 1px solid #e4d7bd;
+}
+
+.brand-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.brand-logo a,
+.logo,
+header h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-size: 36px;
+    font-weight: 500;
+    color: #82612c;
+    text-decoration: none;
+    line-height: 1.2;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.brand-logo a:hover,
+.logo:hover {
+    color: #aa8645;
+}
+
+.brand-logo span {
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #82612c;
+    text-align: center;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+header nav a {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 400;
+    color: #292520;
+    text-decoration: none;
+    margin: 0;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+header nav a:hover {
+    color: #987437;
+}
+
+#cart-count {
+    color: #82612c;
+    font-weight: 600;
+}
+
+/* ===== TRANG CHỦ ===== */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 80px 10%;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(250, 248, 243, 0.98) 0%,
+            rgba(250, 248, 243, 0.90) 35%,
+            rgba(250, 248, 243, 0.05) 100%
+        ),
+        url("images/lacquer-statues-collection.webp");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 4vw, 64px);
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+.hero-content > p:first-child {
+    color: #987437;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+/* ===== NÚT BẤM CHUNG ===== */
+
+.button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 35px;
+    background: #292520;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-size: 15px;
+    border-radius: 4px;
+}
+
+.button:hover {
+    background: #987437;
+    color: white;
+}
+
+/* ===== BỘ SƯU TẬP ===== */
+
+.collection {
+    text-align: center;
+    padding: 80px 8%;
+}
+
+.collection h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.collection > p {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+.collection h2 {
+    font-size: 38px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.categories article {
+    background: white;
+    overflow: hidden;
+    border: 1px solid #eee8dd;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.categories article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.categories img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+}
+
+.categories article:last-child img {
+    object-position: center 20%;
+}
+
+.categories h3 {
+    padding: 15px;
+    font-size: 20px;
+}
+
+/* ===== TRANG SẢN PHẨM ===== */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(260px, 350px)
+    );
+    justify-content: center;
+    gap: 30px;
+    margin: 40px auto;
+}
+
+.product-card {
+    background: white;
+    border: 1px solid #e5ded2;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.product-card img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.product-info {
+    padding: 25px;
+}
+
+.product-info h2 {
+    font-size: 21px;
+    line-height: 1.4;
+    margin-top: 0;
+}
+
+.product-info p {
+    color: #777;
+}
+
+.product-info .price,
+.price {
+    color: #987437;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+/* ===== TRANG GIỎ HÀNG ===== */
+
+.cart-page {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+.cart-page > h2 {
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.cart-subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 50px;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.cart-item,
+.order-summary {
+    background: white;
+    border: 1px solid #e5e2d9;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.cart-image {
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.cart-details {
+    text-align: left;
+    flex: 1;
+}
+
+.cart-details h3 {
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.cart-details p {
+    color: #777;
+}
+
+.cart-details strong {
+    color: #987437;
+    font-size: 22px;
+}
+
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.cart-controls button {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    background: #292520;
+    color: white;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+.cart-controls button:hover {
+    background: #987437;
+}
+
+#cart-quantity {
+    min-width: 25px;
+    text-align: center;
+}
+
+.remove-btn {
+    display: block;
+    margin-top: 15px;
+    background: transparent;
+    color: #888;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    color: #b33a3a;
+}
+
+.order-summary h3 {
+    font-size: 25px;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.order-summary hr {
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+.total {
+    font-size: 22px;
+}
+
+.total strong:last-child,
+#cart-total {
+    color: #987437;
+}
+
+/* ===== NÚT THANH TOÁN PAYPAL ===== */
+
+.checkout-btn {
+    display: block;
+    width: 100%;
+    margin: 25px 0;
+    padding: 18px;
+    background: #0875ba;
+    color: white;
+    border-radius: 6px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.checkout-btn:hover {
+    background: #005f99;
+}
+
+.checkout-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.secure-payment {
+    text-align: center;
+    color: #777;
+    font-size: 13px;
+}
+
+.continue-shopping {
+    display: block;
+    text-align: center;
+    margin-top: 40px;
+    color: #987437;
+    text-decoration: none;
+}
+
+.continue-shopping:hover {
+    text-decoration: underline;
+}
+
+/* ===== TRANG TRA CỨU VẬN ĐƠN ===== */
+
+.tracking-page {
+    max-width: 1000px;
+    margin: 70px auto;
+    padding: 0 25px;
+    text-align: center;
+}
+
+.tracking-page h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.tracking-subtitle {
+    color: #777;
+    margin-bottom: 45px;
+}
+
+.tracking-box {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border: 1px solid #e5ded2;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+.tracking-box h2 {
+    font-size: 28px;
+    margin-top: 0;
+}
+
+.tracking-box p {
+    color: #777;
+}
+
+#tracking-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+#tracking-number {
+    flex: 1;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+#tracking-number:focus {
+    border-color: #987437;
+}
+
+#tracking-form button {
+    background: #292520;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 5px;
+    white-space: nowrap;
+}
+
+#tracking-form button:hover {
+    background: #987437;
+}
+
+#tracking-result {
+    margin-top: 20px;
+    color: #987437;
+}
+
+.tracking-carriers {
+    margin-top: 65px;
+}
+
+.tracking-carriers h2 {
+    font-size: 30px;
+}
+
+.carrier-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.carrier-grid a {
+    min-width: 120px;
+    padding: 15px 20px;
+    background: white;
+    border: 1px solid #e5ded2;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.carrier-grid a:hover {
+    color: white;
+    background: #987437;
+    border-color: #987437;
+}
+
+.tracking-help {
+    margin-top: 50px;
+    color: #777;
+}
+
+.tracking-help a {
+    color: #987437;
+    text-decoration: underline;
+}
+
+/* ===== FOOTER ===== */
+
+footer {
+    text-align: center;
+    background: #292520;
+    color: white;
+    padding: 30px 15px;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+/* ===== GIAO DIỆN ĐIỆN THOẠI ===== */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        justify-content: center;
+        padding: 20px 15px;
+        gap: 20px;
+    }
+
+    .brand-logo a,
+    .logo,
+    header h1 {
+        font-size: 30px;
+    }
+
+    .brand-logo span {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    header nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    header nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 600px;
+        padding: 40px 7%;
+        background-position: 65% center;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .categories {
+        grid-template-columns: 1fr;
+    }
+
+    .collection {
+        padding: 50px 5%;
+    }
+
+    .collection h1 {
+        font-size: 32px;
+    }
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-page {
+        margin: 40px auto;
+    }
+
+    .cart-page > h2 {
+        font-size: 32px;
+    }
+
+    .cart-item {
+        padding: 18px;
+        gap: 15px;
+    }
+
+    .cart-image {
+        width: 110px;
+        height: 150px;
+    }
+
+    .cart-details h3 {
+        font-size: 18px;
+    }
+
+    .tracking-page h1 {
+        font-size: 34px;
+    }
+
+    .tracking-box {
+        padding: 25px 20px;
+    }
+
+    #tracking-form {
+        flex-direction: column;
+    }
+
+    #tracking-form button {
+        width: 100%;
+    }
+}
+/* Golden Lotus Art - Allura Logo */
+
+header .brand-logo a {
+    font-family: 'Allura', cursive !important;
+    font-size: 58px !important;
+    font-weight: 400 !important;
+    color: #79531f !important;
+    text-shadow: 0.5px 0 #79531f !important;
+    line-height: 1.1 !important;
+}
+
+header .brand-logo span {
+    font-family: Arial, sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 4px !important;
+    color: #79531f !important;
+}
+/* ===== CART TITLE FIX ===== */
+
+main.cart-page > h1 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+main.cart-page .cart-subtitle {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+main.cart-page .cart-layout {
+    margin: 0 auto;
+}
+/* ===== FIX FOOTER ALL PAGES ===== */
+
+footer.footer {
+    display: block !important;
+    width: 100% !important;
+    background: #27241f !important;
+    color: #ffffff !important;
+    padding: 65px 8% 25px !important;
+    text-align: left !important;
+}
+
+footer.footer .footer-container {
+    display: grid !important;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr !important;
+    gap: 40px !important;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: left !important;
+}
+
+footer.footer .footer-brand h2 {
+    font-family: 'Allura', cursive !important;
+    font-size: 42px !important;
+    font-weight: normal !important;
+    color: #d3ad6c !important;
+    margin: 0 0 20px !important;
+}
+
+footer.footer .footer-column h3 {
+    color: #d3ad6c !important;
+    font-size: 18px !important;
+    margin: 0 0 25px !important;
+}
+
+footer.footer .footer-column a {
+    display: block !important;
+    color: #dddddd !important;
+    text-decoration: none !important;
+    font-size: 15px !important;
+    margin-bottom: 12px !important;
+    line-height: 1.7;
+}
+
+footer.footer .footer-brand p,
+footer.footer .footer-column p {
+    color: #dddddd !important;
+    font-size: 15px !important;
+    margin: 0 0 12px !important;
+    line-height: 1.7;
+}
+
+footer.footer .footer-column a:hover {
+    color: #d3ad6c !important;
+}
+
+footer.footer .footer-bottom {
+    width: 100%;
+    border-top: 1px solid #48443d;
+    margin-top: 45px;
+    padding-top: 25px;
+    text-align: center !important;
+}
+
+footer.footer .footer-bottom p {
+    color: #dddddd;
+    margin: 0;
+    font-size: 14px;
+}
+
+
+/* ===== TABLET ===== */
+
+@media (max-width: 900px) {
+
+    footer.footer .footer-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 35px !important;
+    }
+
+}
+
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 600px) {
+
+    footer.footer {
+        padding: 45px 6% 20px !important;
+    }
+
+    footer.footer .footer-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 30px 20px !important;
+    }
+
+    footer.footer .footer-brand {
+        grid-column: span 2;
+    }
+
+    footer.footer .footer-brand h2 {
+        font-size: 36px !important;
+    }
+
+    footer.footer .footer-column h3 {
+        font-size: 16px !important;
+    }
+
+    footer.footer .footer-column a,
+    footer.footer .footer-column p {
+        font-size: 13px !important;
+    }
+
+    footer.footer .footer-bottom {
+        margin-top: 30px;
+    }
+
+}

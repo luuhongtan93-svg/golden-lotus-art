@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Review your selected handcrafted Vietnamese lacquer artwork from Golden Lotus Art.">
+    <meta name="theme-color" content="#f5efe3">
+    <title>Your Cart | Golden Lotus Art</title>
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <style>
+
+        /* ===== HEADER ===== */
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            background: #f5efe3;
+            border-bottom: 1px solid #e8ddc8;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-logo a {
+            font-family: 'Allura', cursive;
+            font-size: 55px;
+            line-height: 1;
+            color: #785522;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            margin-top: 8px;
+            color: #98743d;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .main-nav a {
+            color: #27241f;
+            font-size: 17px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #98743d;
+        }
+
+
+        /* ===== HERO BANNER ===== */
+
+        main .hero {
+            display: flex;
+            align-items: center;
+            min-height: 680px;
+            padding: 80px 9%;
+            background-position: center;
+            background-size: cover;
+        }
+
+        main .hero-content {
+            max-width: 650px;
+            text-align: left;
+        }
+
+        main .hero-label {
+            color: #98743d;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+        }
+
+        main .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 70px;
+            font-weight: 500;
+            line-height: 1.15;
+            color: #27241f;
+            margin-bottom: 25px;
+        }
+
+        main .hero-description {
+            color: #403a31;
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        main .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            padding: 18px 30px;
+            background: #98743d;
+            color: white;
+            border-radius: 3px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        main .hero-button:hover {
+            background: #785522;
+        }
+
+        main .hero-button span {
+            transition: 0.3s;
+        }
+
+        main .hero-button:hover span {
+            transform: translateX(5px);
+        }
+
+
+        /* ===== COLLECTION ===== */
+
+        main .collection {
+            padding: 70px 7%;
+            background: #faf8f3;
+            text-align: center;
+        }
+
+        main .section-subtitle {
+            color: #777;
+            margin: 15px 0 40px;
+        }
+
+        main .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        main .category-card {
+            display: block;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #eee9df;
+            border-radius: 8px;
+            color: #27241f;
+            text-decoration: none;
+            transition: 0.4s;
+        }
+
+        main .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+
+        main .category-card img {
+            display: block;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        main .category-info {
+            padding: 28px 15px;
+        }
+
+        main .category-info h3 {
+            margin: 0 0 12px;
+            font-size: 23px;
+        }
+
+        main .category-info span {
+            color: #98743d;
+            font-size: 14px;
+        }
+
+
+        /* ===== BRAND STORY ===== */
+
+        main .brand-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+            padding: 80px 10%;
+            background: #f3ede1;
+        }
+
+        main .story-image img {
+            display: block;
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        main .story-content {
+            max-width: 550px;
+            text-align: left;
+        }
+
+        main .story-label {
+            color: #98743d;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        main .story-content h2 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            line-height: 1.2;
+            color: #27241f;
+            margin-bottom: 25px;
+        }
+
+        main .story-content p {
+            color: #625b50;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        main .story-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding-bottom: 5px;
+            color: #98743d;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid #98743d;
+        }
+
+
+        /* ===== TRUST SECTION ===== */
+
+        main .trust-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 65px 8%;
+            background: #faf8f3;
+            text-align: center;
+        }
+
+        main .trust-item {
+            padding: 20px 10px;
+        }
+
+        main .trust-icon {
+            color: #98743d;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        main .trust-item h3 {
+            color: #27241f;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        main .trust-item p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* ===== FOOTER ===== */
+
+        footer.footer {
+            background: #27241f;
+            color: white;
+            padding: 65px 8% 25px;
+        }
+
+        footer .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        footer .footer-brand h2 {
+            font-family: 'Allura', cursive;
+            font-size: 42px;
+            font-weight: normal;
+            color: #d3ad6c;
+            margin-bottom: 15px;
+        }
+
+        footer h3 {
+            color: #d3ad6c;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        footer p,
+        footer a {
+            color: #ddd;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        footer .footer-column a {
+            display: block;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        footer .footer-column a:hover {
+            color: #d3ad6c;
+        }
+
+        footer .footer-bottom {
+            border-top: 1px solid #48443d;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+
+        /* ===== TABLET ===== */
+
+        @media (max-width: 900px) {
+
+            .main-nav {
+                gap: 22px;
+            }
+
+            main .hero h1 {
+                font-size: 55px;
+            }
+
+            main .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            main .brand-story {
+                gap: 35px;
+                padding: 60px 6%;
+            }
+
+            main .trust-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            footer .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* ===== MOBILE ===== */
+
+        @media (max-width: 600px) {
+
+            .site-header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 18px 10px;
+            }
+
+            .brand-logo a {
+                font-size: 42px;
+            }
+
+            .brand-logo span {
+                font-size: 9px;
+            }
+
+            .main-nav {
+                gap: 18px;
+            }
+
+            .main-nav a {
+                font-size: 13px;
+            }
+
+            main .hero {
+                min-height: 520px;
+                padding: 40px 6%;
+                background-position: 60% center;
+            }
+
+            main .hero h1 {
+                font-size: 42px;
+            }
+
+            main .hero-label {
+                font-size: 11px;
+                letter-spacing: 2px;
+            }
+
+            main .hero-description {
+                font-size: 16px;
+            }
+
+            main .hero-button {
+                padding: 15px 22px;
+                font-size: 14px;
+            }
+
+            main .categories {
+                grid-template-columns: 1fr;
+            }
+
+            main .category-card img {
+                height: 350px;
+            }
+
+            main .brand-story {
+                grid-template-columns: 1fr;
+                padding: 40px 6%;
+                gap: 30px;
+            }
+
+            main .story-image img {
+                height: 350px;
+            }
+
+            main .story-content h2 {
+                font-size: 32px;
+            }
+
+            main .trust-section {
+                gap: 10px;
+                padding: 40px 4%;
+            }
+
+            footer .footer-container {
+                gap: 25px;
+            }
+
+            footer .footer-brand {
+                grid-column: span 2;
+            }
+
+        }
+
+    </style>
+
+<style>
+    main.cart-page > h1 {
+        font-family: Georgia, serif;
+        font-size: 42px;
+        color: #27241f;
+        margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+        main.cart-page > h1 { font-size: 32px; }
+    }
+</style>
+<style>
+.cart-page { padding:60px 8%; background:#faf8f3; min-height:65vh; color:#27241f; }
+.cart-page > h1 { text-align:center; }
+.cart-subtitle { text-align:center; color:#777; margin-bottom:45px; }
+.cart-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(260px,1fr); gap:35px; max-width:1200px; margin:auto; align-items:start; }
+.order-summary { background:white; border:1px solid #e8ddc8; padding:24px; }
+.summary-row { display:flex; justify-content:space-between; gap:12px; margin:18px 0; }
+.checkout-btn { width:100%; padding:15px; background:#98743d; color:white; border:0; }
+.secure-payment { text-align:center; color:#777; font-size:13px; }
+.continue-shopping { display:inline-block; margin-top:30px; color:#785522; }
+@media(max-width:800px){ .cart-layout {grid-template-columns:1fr;} .cart-page {padding:40px 5%;} }
+#cart-items { display:grid; gap:24px; min-width:0; }
+#cart-items .cart-item { display:flex; gap:20px; align-items:center; padding:20px; background:#fff; border:1px solid #e8ddc8; margin:0; }
+#cart-items .cart-image { width:120px; height:120px; object-fit:cover; border-radius:6px; }
+#cart-items .cart-details { flex:1; min-width:0; }
+#cart-items .cart-details h3 { margin:0 0 8px; overflow-wrap:anywhere; }
+#cart-items .cart-details p { margin:6px 0; }
+#cart-items .cart-controls { display:flex; align-items:center; gap:12px; margin:12px 0; }
+#cart-items .cart-controls button { min-width:36px; min-height:36px; cursor:pointer; }
+#cart-items .remove-btn { cursor:pointer; }
+#cart-feedback { color:#785522; }
+.checkout-btn:disabled { opacity:.55; cursor:not-allowed; }
+@media(max-width:600px){ #cart-items .cart-item { gap:12px; padding:12px; } #cart-items .cart-image { width:80px; height:80px; } }
+</style>
+    <link rel="stylesheet" href="shared-layout.css">
+</head>
+<body>
+    <!-- HEADER -->
+
+    <header class="site-header">
+<div class="brand-logo">
+<a href="index.html">
+                Golden Lotus Art
+            </a>
+<span>
+                Handcrafted in Vietnam
+            </span>
+</div>
+<nav aria-label="Main navigation" class="main-nav">
+<a href="index.html">
+                Home
+            </a>
+<a href="products.html">
+                Shop
+            </a>
+<a href="index.html#about">
+                About Us
+            </a>
+<a href="tracking.html">
+                Track Order
+            </a>
+<a href="index.html#contact">
+                Contact
+            </a>
+<a aria-current="page" class="active" href="cart.html">
+                Cart (<span id="cart-count">0</span>)
+            </a>
+</nav>
+</header>
+
+
+<main class="cart-page">
+    <h1>Your Shopping Cart</h1>
+    <p class="cart-subtitle">Your selected handmade artwork</p>
+    <div class="cart-layout">
+        <div id="cart-items"></div>
+        <div class="order-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+            <div class="summary-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+            <hr>
+            <div class="summary-row total"><strong>Total before shipping</strong><strong id="cart-total">$0.00</strong></div>
+            <button type="button" class="checkout-btn" disabled>Checkout with PayPal</button>
+            <p class="secure-payment">Payment is not yet connected.</p>
+        </div>
+    </div>
+    <p id="cart-feedback" role="status"></p>
+    <a class="continue-shopping" href="products.html">← Continue Shopping</a>
+</main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+<div class="footer-container">
+<div class="footer-brand">
+<h2>Golden Lotus Art</h2>
+<p>
+                    Traditional Art. Timeless Beauty.
+                </p>
+<p>
+                    Handcrafted in Vietnam.
+                </p>
+</div>
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="products.html">Shop</a>
+<a href="tracking.html">Track Your Order</a>
+<a href="cart.html">Shopping Cart</a>
+</div>
+<div class="footer-column">
+<h3>Our Art</h3>
+<a href="products.html">
+                    Lacquer Paintings
+                </a>
+<a href="products.html">
+                    Lacquer Statues
+                </a>
+<a href="products.html">
+                    Traditional Artwork
+                </a>
+</div>
+<div class="footer-column" id="contact">
+<h3>Customer Care</h3>
+<a href="tracking.html">
+                    Order Tracking
+                </a>
+<p>Worldwide Shipping</p>
+<p>Handcrafted in Vietnam</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+                © 2026 Golden Lotus Art.
+                All rights reserved.
+            </p>
+</div>
+</footer>
+
+</body>
+
+</html>

@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover handcrafted Vietnamese lacquer art and traditional handmade products from Golden Lotus Art.">
+
+    <meta name="theme-color" content="#f5efe3">
+
+    <title>Product Details | Golden Lotus Art</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        /* ===== HEADER - ĐỒNG BỘ INDEX ===== */
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            background: #f5efe3;
+            border-bottom: 1px solid #e8ddc8;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-logo a {
+            font-family: 'Allura', cursive;
+            font-size: 55px;
+            line-height: 1;
+            color: #785522;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            margin-top: 8px;
+            color: #98743d;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .main-nav a {
+            color: #27241f;
+            font-size: 17px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #98743d;
+        }
+
+        /* ===== PRODUCT DETAIL ===== */
+
+        main .product-section {
+            background: #faf8f3;
+            padding: 55px 8% 85px;
+            min-height: 650px;
+        }
+
+        main .product-container {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        main .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 35px;
+            font-size: 14px;
+            color: #777;
+            flex-wrap: wrap;
+        }
+
+        main .breadcrumb a {
+            color: #98743d;
+            text-decoration: none;
+        }
+
+        main .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        main .product-layout {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 65px;
+            align-items: start;
+        }
+
+        /* ===== PRODUCT GALLERY ===== */
+
+        main .product-gallery {
+            min-width: 0;
+        }
+
+        main .main-product-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 570px;
+            background: #ffffff;
+            border: 1px solid #eee9df;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        main .main-product-image img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        main .product-thumbnails {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        main .product-thumbnail {
+            width: 85px;
+            height: 85px;
+            padding: 4px;
+            border: 1px solid #e8ddc8;
+            border-radius: 5px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        main .product-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        main .product-thumbnail:hover,
+        main .product-thumbnail.active {
+            border-color: #98743d;
+        }
+
+        main .product-thumbnail.active {
+            box-shadow: 0 0 0 1px #98743d;
+        }
+
+        /* ===== PRODUCT INFORMATION ===== */
+
+        main .product-information {
+            text-align: left;
+        }
+
+        main .product-category {
+            color: #98743d;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin: 0 0 18px;
+        }
+
+        main .product-title {
+            font-family: Georgia, serif;
+            font-size: clamp(32px, 3.5vw, 48px);
+            font-weight: 500;
+            line-height: 1.2;
+            color: #27241f;
+            margin: 0 0 20px;
+        }
+
+        main .product-price {
+            color: #98743d;
+            font-size: 30px;
+            font-weight: 600;
+            margin: 0 0 25px;
+        }
+
+        main .product-description {
+            color: #625b50;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            white-space: pre-line;
+        }
+
+        main .product-divider {
+            height: 1px;
+            background: #e8dfd0;
+            margin: 28px 0;
+        }
+
+        /* ===== PRODUCT DETAILS TABLE ===== */
+
+        main .product-information h2 {
+            font-family: Georgia, serif;
+            color: #27241f;
+            font-size: 25px;
+            font-weight: 500;
+            margin: 0 0 20px;
+        }
+
+        main .details-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        main .details-table tr {
+            border-bottom: 1px solid #e8dfd0;
+        }
+
+        main .details-table td {
+            padding: 13px 5px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        main .details-table td:first-child {
+            color: #777;
+            width: 45%;
+        }
+
+        main .details-table td:last-child {
+            color: #27241f;
+        }
+
+        /* ===== PRODUCT VARIANTS ===== */
+
+        main .variant-group {
+            margin-top: 22px;
+        }
+
+        main .variant-group label {
+            display: block;
+            color: #27241f;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        main .variant-group select {
+            width: 100%;
+            padding: 14px;
+            background: #ffffff;
+            border: 1px solid #e8ddc8;
+            border-radius: 3px;
+            color: #27241f;
+            font-size: 15px;
+        }
+
+        main .variant-group select:focus {
+            outline: 1px solid #98743d;
+        }
+
+        /* ===== ADD TO CART ===== */
+
+        main .stock-status {
+            color: #66804b;
+            font-size: 15px;
+            margin: 25px 0 10px;
+        }
+
+        main .stock-status.sold-out {
+            color: #b04a3b;
+        }
+
+        main .add-cart-button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            padding: 19px 25px;
+            background: #98743d;
+            color: #ffffff;
+            border: none;
+            border-radius: 3px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        main .add-cart-button:hover {
+            background: #785522;
+        }
+
+        main .add-cart-button:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        main .cart-feedback {
+            min-height: 24px;
+            color: #66804b;
+            font-size: 15px;
+            margin-top: 15px;
+        }
+
+        main .back-shop {
+            display: inline-block;
+            color: #98743d;
+            text-decoration: none;
+            border-bottom: 1px solid #98743d;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+
+        /* ===== SERVICE INFORMATION ===== */
+
+        main .product-service {
+            margin-top: 35px;
+            padding: 25px;
+            background: #f3ede1;
+            border-radius: 5px;
+        }
+
+        main .service-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #625b50;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 12px 0;
+        }
+
+        main .service-item span {
+            color: #98743d;
+            font-size: 22px;
+        }
+
+        /* ===== LOADING ===== */
+
+        main .loading-message {
+            text-align: center;
+            padding: 100px 20px;
+            color: #98743d;
+            font-size: 18px;
+        }
+
+        /* ===== FOOTER - ĐỒNG BỘ INDEX ===== */
+
+        footer.footer {
+            display: block;
+            width: 100%;
+            background: #27241f;
+            color: #ffffff;
+            padding: 65px 8% 25px;
+            text-align: left;
+        }
+
+        footer.footer .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: auto;
+            text-align: left;
+        }
+
+        footer.footer .footer-brand h2 {
+            font-family: 'Allura', cursive;
+            font-size: 42px;
+            font-weight: normal;
+            color: #d3ad6c;
+            margin: 0 0 15px;
+        }
+
+        footer.footer .footer-column h3 {
+            color: #d3ad6c;
+            font-size: 17px;
+            margin: 0 0 20px;
+        }
+
+        footer.footer p,
+        footer.footer a {
+            color: #dddddd;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        footer.footer .footer-column a {
+            display: block;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        footer.footer .footer-column a:hover {
+            color: #d3ad6c;
+        }
+
+        footer.footer .footer-bottom {
+            border-top: 1px solid #48443d;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        footer.footer .footer-bottom p {
+            margin: 0;
+        }
+
+        /* ===== TABLET ===== */
+
+        @media (max-width: 900px) {
+
+            .main-nav {
+                gap: 22px;
+            }
+
+            main .product-section {
+                padding: 45px 5% 65px;
+            }
+
+            main .product-layout {
+                gap: 30px;
+            }
+
+            main .main-product-image {
+                height: 450px;
+            }
+
+            footer.footer .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* ===== MOBILE ===== */
+
+        @media (max-width: 600px) {
+
+            .site-header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 18px 10px;
+            }
+
+            .brand-logo a {
+                font-size: 42px;
+            }
+
+            .brand-logo span {
+                font-size: 9px;
+            }
+
+            .main-nav {
+                gap: 18px;
+            }
+
+            .main-nav a {
+                font-size: 13px;
+            }
+
+            main .product-section {
+                padding: 30px 4% 55px;
+            }
+
+            main .breadcrumb {
+                margin-bottom: 25px;
+                font-size: 13px;
+            }
+
+            main .product-layout {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            main .main-product-image {
+                height: 380px;
+            }
+
+            main .product-thumbnail {
+                width: 65px;
+                height: 65px;
+            }
+
+            main .product-title {
+                font-size: 32px;
+            }
+
+            main .product-price {
+                font-size: 25px;
+            }
+
+            main .product-description {
+                font-size: 15px;
+            }
+
+            main .add-cart-button {
+                padding: 17px;
+                font-size: 14px;
+            }
+
+            footer.footer {
+                padding: 45px 6% 20px;
+            }
+
+            footer.footer .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            footer.footer .footer-brand {
+                grid-column: span 2;
+            }
+
+        }
+
+        /* ===== PRODUCT DETAIL - PREMIUM STYLE ===== */
+
+main .product-section {
+    padding: 45px 7% 70px;
+}
+
+main .product-container {
+    max-width: 1250px;
+}
+
+main .product-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+}
+
+main .main-product-image {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #fff;
+    border: none;
+    border-radius: 5px;
+}
+
+main .main-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+main .product-thumbnails {
+    gap: 10px;
+    margin-top: 15px;
+}
+
+main .product-thumbnail {
+    width: 70px;
+    height: 70px;
+    border-radius: 4px;
+}
+
+main .product-information {
+    padding-top: 10px;
+}
+
+main .product-category {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    margin-bottom: 12px;
+}
+
+main .product-title {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.35;
+    margin-bottom: 15px;
+}
+
+main .product-price {
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+main .product-description {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #625b50;
+    margin-bottom: 20px;
+}
+
+main .product-divider {
+    margin: 20px 0;
+}
+
+main .product-information h2 {
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+main .details-table td {
+    padding: 9px 0;
+    font-size: 14px;
+}
+
+main .details-table td:first-child {
+    width: 38%;
+}
+
+main .stock-status {
+    margin: 20px 0 10px;
+    font-size: 14px;
+}
+
+main .add-cart-button {
+    padding: 15px 20px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+main .cart-feedback {
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+
+    main .product-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    main .product-title {
+        font-size: 26px;
+    }
+
+    main .product-price {
+        font-size: 23px;
+    }
+
+    main .product-thumbnail {
+        width: 58px;
+        height: 58px;
+    }
+
+}
+    </style>
+
+    <link rel="stylesheet" href="shared-layout.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+
+    <header class="site-header">
+<div class="brand-logo">
+<a href="index.html">
+                Golden Lotus Art
+            </a>
+<span>
+                Handcrafted in Vietnam
+            </span>
+</div>
+<nav aria-label="Main navigation" class="main-nav">
+<a href="index.html">
+                Home
+            </a>
+<a aria-current="true" class="active" href="products.html">
+                Shop
+            </a>
+<a href="index.html#about">
+                About Us
+            </a>
+<a href="tracking.html">
+                Track Order
+            </a>
+<a href="index.html#contact">
+                Contact
+            </a>
+<a href="cart.html">
+                Cart (<span id="cart-count">0</span>)
+            </a>
+</nav>
+</header>
+
+    <!-- ===== MAIN ===== -->
+
+    <main>
+
+        <section class="product-section">
+
+            <div class="product-container">
+
+                <!-- BREADCRUMB -->
+
+                <div class="breadcrumb">
+
+                    <a href="index.html">
+                        Home
+                    </a>
+
+                    <span> / </span>
+
+                    <a href="products.html">
+                        Shop
+                    </a>
+
+                    <span> / </span>
+
+                    <span id="breadcrumb-name">
+                        Product
+                    </span>
+
+                </div>
+
+                <!-- LOADING -->
+
+                <div id="loading"
+                     class="loading-message">
+
+                    Loading product...
+
+                </div>
+
+                <!-- PRODUCT DETAIL -->
+
+                <div id="productDetail"
+                     class="product-layout"
+                     hidden>
+
+                    <!-- LEFT - PRODUCT IMAGES -->
+
+                    <div class="product-gallery">
+
+                        <div class="main-product-image">
+
+                            <img id="mainImage"
+                                 alt="Golden Lotus Art product">
+
+                        </div>
+
+                        <div id="thumbnailList"
+                             class="product-thumbnails">
+
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT - PRODUCT INFORMATION -->
+
+                    <div class="product-information">
+
+                        <p id="productCategory"
+                           class="product-category">
+
+                        </p>
+
+                        <h1 id="productName"
+                            class="product-title">
+
+                        </h1>
+
+                        <div id="productPrice"
+                             class="product-price">
+
+                        </div>
+
+                        <div id="productDescription"
+                             class="product-description">
+
+                        </div>
+
+                        <div class="product-divider"></div>
+
+                        <h2>
+                            Product Details
+                        </h2>
+
+                        <table class="details-table">
+
+                            <tr>
+                                <td>Material</td>
+                                <td id="material">—</td>
+                            </tr>
+
+                            <tr>
+                                <td>Length</td>
+                                <td id="length">—</td>
+                            </tr>
+
+                            <tr>
+                                <td>Width</td>
+                                <td id="width">—</td>
+                            </tr>
+
+                            <tr>
+                                <td>Height</td>
+                                <td id="height">—</td>
+                            </tr>
+
+                            <tr>
+                                <td>Weight</td>
+                                <td id="weight">—</td>
+                            </tr>
+
+                            <tr>
+                                <td>Estimated Delivery Time</td>
+                                <td id="processingTime">—</td>
+                            </tr>
+
+                        </table>
+
+                        <!-- VARIANTS -->
+
+                        <div id="variantList">
+
+                        </div>
+
+                        <!-- STOCK -->
+
+                        <div id="stockStatus"
+                             class="stock-status">
+
+                        </div>
+
+                        <!-- ADD TO CART -->
+
+                        <button id="addCartButton"
+                                class="add-cart-button">
+
+                            ADD TO CART
+                            <span>→</span>
+
+                        </button>
+
+                        <p id="cartFeedback"
+                           class="cart-feedback"
+                           role="status">
+
+                        </p>
+
+                        <a href="products.html"
+                           class="back-shop">
+
+                            ← Continue Shopping
+
+                        </a>
+
+                        
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+
+    <footer class="footer">
+<div class="footer-container">
+<div class="footer-brand">
+<h2>Golden Lotus Art</h2>
+<p>
+                    Traditional Art. Timeless Beauty.
+                </p>
+<p>
+                    Handcrafted in Vietnam.
+                </p>
+</div>
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="products.html">Shop</a>
+<a href="tracking.html">Track Your Order</a>
+<a href="cart.html">Shopping Cart</a>
+</div>
+<div class="footer-column">
+<h3>Our Art</h3>
+<a href="products.html">
+                    Lacquer Paintings
+                </a>
+<a href="products.html">
+                    Lacquer Statues
+                </a>
+<a href="products.html">
+                    Traditional Artwork
+                </a>
+</div>
+<div class="footer-column" id="contact">
+<h3>Customer Care</h3>
+<a href="tracking.html">
+                    Order Tracking
+                </a>
+<p>Worldwide Shipping</p>
+<p>Handcrafted in Vietnam</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+                © 2026 Golden Lotus Art.
+                All rights reserved.
+            </p>
+</div>
+</footer>
+
+    <!-- ===== PRODUCT SCRIPT ===== -->
+
+    <script>
+
+        let currentProduct = null;
+
+        const productId = new URLSearchParams(
+            window.location.search
+        ).get("id");
+
+        const $ = id => document.getElementById(id);
+
+        /* ===== FORMAT PRICE ===== */
+
+        function formatMoney(value) {
+
+            return new Intl.NumberFormat(
+                "en-US",
+                {
+                    style: "currency",
+                    currency: "USD"
+                }
+            ).format(Number(value) || 0);
+
+        }
+
+        /* ===== LOAD PRODUCT ===== */
+
+        async function loadProduct() {
+
+            let products = [];
+
+            try {
+
+                const response = await fetch(
+                    "products.json",
+                    {
+                        cache: "no-store"
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error();
+                }
+
+                products = await response.json();
+
+                if (!Array.isArray(products)) {
+                    throw new Error();
+                }
+
+            } catch (error) {
+
+                try {
+
+                    products = JSON.parse(
+                        localStorage.getItem(
+                            "goldenProducts"
+                        ) || "[]"
+                    );
+
+                } catch (error) {
+
+                    products = [];
+
+                }
+
+            }
+
+            currentProduct = products.find(
+
+                p =>
+                    String(p.id) === String(productId) &&
+                    (!p.status || p.status === "active")
+
+            );
+
+            if (!currentProduct) {
+
+                $("loading").textContent =
+                    "Product not found.";
+
+                return;
+
+            }
+
+            renderProduct();
+
+        }
+
+        /* ===== RENDER PRODUCT ===== */
+
+        function renderProduct() {
+
+            const p = currentProduct;
+
+            document.title =
+                (p.seoTitle || p.name) +
+                " | Golden Lotus Art";
+
+            $("breadcrumb-name").textContent =
+                p.name;
+
+            $("productName").textContent =
+                p.name;
+
+            $("productCategory").textContent =
+                p.category || "Handmade Art";
+
+            $("productPrice").textContent =
+                formatMoney(p.price) + " USD";
+
+            $("productDescription").textContent =
+                p.description || "";
+
+            $("material").textContent =
+                p.material || "—";
+
+            $("length").textContent =
+                p.length ? p.length + " cm" : "—";
+
+            $("width").textContent =
+                p.width ? p.width + " cm" : "—";
+
+            $("height").textContent =
+                p.height ? p.height + " cm" : "—";
+
+            $("weight").textContent =
+                p.weight ? p.weight + " kg" : "—";
+
+            $("processingTime").textContent =
+                p.processingTime || "—";
+
+            renderImages(p);
+
+renderVariants(p);
+
+/* Ẩn thông tin sản phẩm chưa có dữ liệu */
+
+document.querySelectorAll(
+    ".details-table tr"
+).forEach(row => {
+
+    const value = row.cells[1];
+
+    if (
+        !value ||
+        value.textContent.trim() === "—" ||
+        value.textContent.trim() === ""
+    ) {
+        row.style.display = "none";
+    }
+
+});
+
+            const stock = Math.max(
+                0,
+                Math.floor(
+                    Number(
+                        p.stock ?? p.quantity ?? 0
+                    )
+                )
+            );
+
+            if (stock > 0) {
+
+                $("stockStatus").textContent =
+                    "✓ In Stock";
+
+            } else {
+
+                $("stockStatus").textContent =
+                    "Sold Out";
+
+                $("stockStatus").classList.add(
+                    "sold-out"
+                );
+
+                $("addCartButton").disabled = true;
+
+                $("addCartButton").textContent =
+                    "SOLD OUT";
+
+            }
+
+            if (!window.GoldenCart) {
+
+                $("addCartButton").disabled = true;
+
+            }
+
+            $("loading").hidden = true;
+
+            $("productDetail").hidden = false;
+
+        }
+
+        /* ===== PRODUCT IMAGES ===== */
+
+        function renderImages(product) {
+
+            let images = Array.isArray(product.images)
+                ? product.images.filter(Boolean)
+                : [];
+
+            if (!images.length && product.image) {
+
+                images = [product.image];
+
+            }
+
+            const main = $("mainImage");
+
+            const list = $("thumbnailList");
+
+            list.replaceChildren();
+
+            if (!images.length) {
+
+                main.hidden = true;
+
+                return;
+
+            }
+
+            main.src = images[0];
+
+            main.alt = product.name;
+
+            images.forEach((src, index) => {
+
+                const button =
+                    document.createElement("button");
+
+                button.type = "button";
+
+                button.className =
+                    "product-thumbnail";
+
+                button.setAttribute(
+                    "aria-label",
+                    "View product image " + (index + 1)
+                );
+
+                if (index === 0) {
+
+                    button.classList.add("active");
+
+                }
+
+                const img =
+                    document.createElement("img");
+
+                img.src = src;
+
+                img.alt =
+                    product.name +
+                    " - Image " +
+                    (index + 1);
+
+                button.append(img);
+
+                button.addEventListener("click", () => {
+
+                    main.src = src;
+
+                    list.querySelectorAll(
+                        ".product-thumbnail"
+                    ).forEach(el => {
+
+                        el.classList.remove("active");
+
+                    });
+
+                    button.classList.add("active");
+
+                });
+
+                list.append(button);
+
+            });
+
+        }
+
+        /* ===== PRODUCT VARIANTS ===== */
+
+        function renderVariants(product) {
+
+            const root = $("variantList");
+
+            root.replaceChildren();
+
+            const variants =
+                Array.isArray(product.variants)
+                    ? product.variants
+                    : [];
+
+            variants.forEach(variant => {
+
+                const raw =
+                    variant.value ?? variant.values ?? "";
+
+                const values = Array.isArray(raw)
+                    ? raw
+                    : String(raw)
+                        .split(",")
+                        .map(v => v.trim())
+                        .filter(Boolean);
+
+                if (!variant.name || !values.length) {
+
+                    return;
+
+                }
+
+                const group =
+                    document.createElement("div");
+
+                group.className = "variant-group";
+
+                const label =
+                    document.createElement("label");
+
+                label.textContent = variant.name;
+
+                const select =
+                    document.createElement("select");
+
+                select.dataset.variant = variant.name;
+
+                label.htmlFor =
+                    "variant-" + root.children.length;
+
+                select.id = label.htmlFor;
+
+                values.forEach(value => {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = value;
+
+                    option.textContent = value;
+
+                    select.append(option);
+
+                });
+
+                group.append(label, select);
+
+                root.append(group);
+
+            });
+
+        }
+
+        /* ===== ADD TO CART ===== */
+
+        $("addCartButton").addEventListener(
+
+            "click",
+
+            () => {
+
+                if (
+                    !currentProduct ||
+                    !window.GoldenCart
+                ) {
+
+                    return;
+
+                }
+
+                const variants = Array.from(
+
+                    document.querySelectorAll(
+                        "#variantList select"
+                    )
+
+                ).map(select => ({
+
+                    name: select.dataset.variant,
+
+                    value: select.value
+
+                }));
+
+                const result = window.GoldenCart.add(
+
+                    currentProduct,
+
+                    variants
+
+                );
+
+                $("cartFeedback").textContent =
+                    result.message;
+
+                window.GoldenCart.updateBadge();
+
+            }
+
+        );
+
+        /* ===== START ===== */
+
+        document.addEventListener(
+
+            "DOMContentLoaded",
+
+            loadProduct
+
+        );
+
+    </script>
+
+</body>
+
+</html>

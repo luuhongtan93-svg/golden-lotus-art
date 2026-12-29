@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Track your international shipment from Golden Lotus Art.">
+
+    <meta name="theme-color" content="#f5efe3">
+
+    <title>Track Your Order | Golden Lotus Art</title>
+
+    <!-- FONT THƯƠNG HIỆU -->
+
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS CHUNG -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JAVASCRIPT CHUNG -->
+
+    <script src="script.js" defer></script>
+
+    <style>
+
+        /* ===== TRACKING PAGE ===== */
+
+        #tracking-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 75vh;
+            padding: 80px 20px;
+            box-sizing: border-box;
+            background: #faf8f3;
+        }
+
+        #tracking-page .tracking-subtitle {
+            color: #98743d;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 4px;
+            margin: 0 0 20px;
+        }
+
+        #tracking-page h1 {
+            font-family: Georgia, serif;
+            font-size: 58px;
+            font-weight: 500;
+            color: #29251f;
+            margin: 0 0 20px;
+        }
+
+        #tracking-page .tracking-description {
+            color: #777;
+            font-size: 18px;
+            margin: 0 0 40px;
+        }
+
+        #tracking-page .tracking-box {
+            width: 100%;
+            max-width: 580px;
+            box-sizing: border-box;
+            padding: 45px;
+            background: #ffffff;
+            border: 1px solid #e5ddce;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.06);
+            text-align: left;
+        }
+
+        #tracking-page label {
+            display: block;
+            margin: 0 0 10px;
+            color: #29251f;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        #tracking-page select,
+        #tracking-page input {
+            display: block;
+            width: 100%;
+            height: 55px;
+            box-sizing: border-box;
+            padding: 0 15px;
+            margin: 0 0 25px;
+            border: 1px solid #d8cbb6;
+            border-radius: 7px;
+            background: #faf9f6;
+            color: #29251f;
+            font-family: inherit;
+            font-size: 15px;
+        }
+
+        #tracking-page select:focus,
+        #tracking-page input:focus {
+            outline: none;
+            border-color: #98743d;
+        }
+
+        #tracking-page .tracking-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 17px;
+            margin: 0;
+            background: #29251f;
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            font-family: inherit;
+            font-size: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        #tracking-page .tracking-button:hover {
+            background: #98743d;
+        }
+
+        #tracking-result:empty {
+            display: none;
+        }
+
+        #tracking-result:not(:empty) {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f5efe3;
+            border-radius: 7px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        #tracking-result a {
+            color: #98743d;
+            font-weight: 600;
+        }
+
+        #tracking-page .tracking-help {
+            margin: 35px 0 0;
+            color: #888;
+            font-size: 14px;
+        }
+
+
+        /* ===== HEADER ===== */
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 18px 6%;
+            background: #f5efe3;
+            border-bottom: 1px solid #e8ddc8;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-logo a {
+            font-family: 'Allura', cursive;
+            font-size: 55px;
+            line-height: 1;
+            color: #785522;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            margin-top: 8px;
+            color: #98743d;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .main-nav a {
+            color: #27241f;
+            font-size: 17px;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #98743d;
+        }
+
+
+        /* ===== FOOTER ===== */
+
+        footer.footer {
+            display: block;
+            width: 100%;
+            padding: 65px 8% 25px;
+            background: #27241f;
+            color: #ffffff;
+            text-align: left;
+        }
+
+        footer.footer .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        footer.footer .footer-brand h2 {
+            margin: 0 0 15px;
+            font-family: 'Allura', cursive;
+            font-size: 42px;
+            font-weight: normal;
+            color: #d3ad6c;
+        }
+
+        footer.footer .footer-column h3 {
+            margin: 0 0 20px;
+            color: #d3ad6c;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        footer.footer .footer-brand p,
+        footer.footer .footer-column p {
+            margin: 0 0 10px;
+            color: #dddddd;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        footer.footer .footer-column a {
+            display: block;
+            margin-bottom: 10px;
+            color: #dddddd;
+            font-size: 14px;
+            line-height: 1.7;
+            text-decoration: none;
+        }
+
+        footer.footer .footer-column a:hover {
+            color: #d3ad6c;
+        }
+
+        footer.footer .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #48443d;
+            text-align: center;
+        }
+
+        footer.footer .footer-bottom p {
+            margin: 0;
+            color: #dddddd;
+            font-size: 14px;
+        }
+
+
+        /* ===== TABLET ===== */
+
+        @media (max-width: 900px) {
+
+            .main-nav {
+                gap: 22px;
+            }
+
+            footer.footer .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 35px;
+            }
+
+        }
+
+
+        /* ===== MOBILE ===== */
+
+        @media (max-width: 600px) {
+
+            .site-header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px 10px;
+            }
+
+            .brand-logo a {
+                font-size: 42px;
+            }
+
+            .brand-logo span {
+                font-size: 9px;
+                letter-spacing: 2px;
+            }
+
+            .main-nav {
+                justify-content: center;
+                gap: 18px;
+            }
+
+            .main-nav a {
+                font-size: 13px;
+            }
+
+            #tracking-page {
+                padding: 50px 15px;
+            }
+
+            #tracking-page h1 {
+                font-size: 38px;
+            }
+
+            #tracking-page .tracking-box {
+                padding: 25px;
+            }
+
+            footer.footer {
+                padding: 45px 6% 20px;
+            }
+
+            footer.footer .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px 20px;
+            }
+
+            footer.footer .footer-brand {
+                grid-column: span 2;
+            }
+
+            footer.footer .footer-brand h2 {
+                font-size: 36px;
+            }
+
+            footer.footer .footer-column h3 {
+                font-size: 15px;
+            }
+
+            footer.footer .footer-column a,
+            footer.footer .footer-column p {
+                font-size: 13px;
+            }
+
+            footer.footer .footer-bottom {
+                margin-top: 30px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="shared-layout.css">
+</head>
+
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+
+    <header class="site-header">
+<div class="brand-logo">
+<a href="index.html">
+                Golden Lotus Art
+            </a>
+<span>
+                Handcrafted in Vietnam
+            </span>
+</div>
+<nav aria-label="Main navigation" class="main-nav">
+<a href="index.html">
+                Home
+            </a>
+<a href="products.html">
+                Shop
+            </a>
+<a href="index.html#about">
+                About Us
+            </a>
+<a aria-current="page" class="active" href="tracking.html">
+                Track Order
+            </a>
+<a href="index.html#contact">
+                Contact
+            </a>
+<a href="cart.html">
+                Cart (<span id="cart-count">0</span>)
+            </a>
+</nav>
+</header>
+
+
+    <!-- ===== TRACKING SECTION ===== -->
+
+    <main>
+
+        <section id="tracking-page">
+
+            <p class="tracking-subtitle">
+                GOLDEN LOTUS ART
+            </p>
+
+            <h1>Track Your Order</h1>
+
+            <p class="tracking-description">
+                Follow your shipment from Vietnam to your home.
+            </p>
+
+            <div class="tracking-box">
+
+                <label for="carrier">
+                    Select Carrier
+                </label>
+
+                <select id="carrier">
+
+                    <option value="ups">UPS</option>
+
+                    <option value="usps">USPS</option>
+
+                    <option value="dhl">DHL</option>
+
+                    <option value="fedex">FedEx</option>
+
+                </select>
+
+                <label for="tracking-number">
+                    Tracking Number
+                </label>
+
+                <input type="text"
+                       id="tracking-number"
+                       placeholder="Enter your tracking number">
+
+                <button type="button"
+                        class="tracking-button"
+                        onclick="trackOrder()">
+
+                    Track Shipment
+
+                </button>
+
+                <div id="tracking-result"
+                     aria-live="polite"></div>
+
+            </div>
+
+            <p class="tracking-help">
+                Need help? Contact us anytime.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ===== FOOTER ===== -->
+
+    <footer class="footer">
+<div class="footer-container">
+<div class="footer-brand">
+<h2>Golden Lotus Art</h2>
+<p>
+                    Traditional Art. Timeless Beauty.
+                </p>
+<p>
+                    Handcrafted in Vietnam.
+                </p>
+</div>
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="products.html">Shop</a>
+<a href="tracking.html">Track Your Order</a>
+<a href="cart.html">Shopping Cart</a>
+</div>
+<div class="footer-column">
+<h3>Our Art</h3>
+<a href="products.html">
+                    Lacquer Paintings
+                </a>
+<a href="products.html">
+                    Lacquer Statues
+                </a>
+<a href="products.html">
+                    Traditional Artwork
+                </a>
+</div>
+<div class="footer-column" id="contact">
+<h3>Customer Care</h3>
+<a href="tracking.html">
+                    Order Tracking
+                </a>
+<p>Worldwide Shipping</p>
+<p>Handcrafted in Vietnam</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+                © 2026 Golden Lotus Art.
+                All rights reserved.
+            </p>
+</div>
+</footer>
+
+
+    <!-- ===== TRACKING SCRIPT ===== -->
+
+    <script>
+
+        function trackOrder() {
+
+            const carrier =
+                document.getElementById("carrier").value;
+
+            const tracking =
+                document.getElementById("tracking-number").value.trim();
+
+            const result =
+                document.getElementById("tracking-result");
+
+            if (!tracking) {
+
+                result.textContent =
+                    "Please enter your tracking number.";
+
+                return;
+
+            }
+
+            const urls = {
+
+                ups:
+                    "https://www.ups.com/track?tracknum=",
+
+                usps:
+                    "https://tools.usps.com/go/TrackConfirmAction?tLabels=",
+
+                dhl:
+                    "https://www.dhl.com/global-en/home/tracking.html?tracking-id=",
+
+                fedex:
+                    "https://www.fedex.com/fedextrack/?trknbr="
+
+            };
+
+            const link = document.createElement("a");
+
+            link.href =
+                urls[carrier] + encodeURIComponent(tracking);
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            link.textContent =
+                "Click here to view your shipment";
+
+            result.replaceChildren(link);
+
+        }
+
+    </script>
+
+</body>
+
+</html>

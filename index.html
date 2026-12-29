@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Shop handmade Vietnamese lacquer paintings, traditional statues and unique home decor inspired by Vietnam’s artistic heritage.">
+
+    <meta name="theme-color" content="#f5efe3">
+
+    <title>Handmade Vietnamese Lacquer Art & Home Decor | Golden Lotus Art</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        /* ===== HEADER ===== */
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 6%;
+            background: #f5efe3;
+            border-bottom: 1px solid #e8ddc8;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-logo a {
+            font-family: 'Allura', cursive;
+            font-size: 55px;
+            line-height: 1;
+            color: #785522;
+            text-decoration: none;
+        }
+
+        .brand-logo span {
+            margin-top: 8px;
+            color: #98743d;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .main-nav a {
+            color: #27241f;
+            font-size: 17px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: #98743d;
+        }
+
+
+        /* ===== HERO BANNER ===== */
+
+        main .hero {
+            display: flex;
+            align-items: center;
+            min-height: 620px;
+            padding: 65px 9%;
+            background-position: center;
+            background-size: cover;
+        }
+
+        main .hero-content {
+            width: 100%;
+            max-width: 850px;
+            text-align: left;
+        }
+
+        main .hero-label {
+            color: #98743d;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin: 0 0 22px;
+        }
+
+        main .hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(40px, 4.2vw, 55px);
+            font-weight: 500;
+            line-height: 1.15;
+            color: #27241f;
+            margin: 0 0 25px;
+        }
+
+        main .hero-description {
+            color: #403a31;
+            max-width: 650px;
+            font-size: 18px;
+            line-height: 1.7;
+            margin: 0 0 30px;
+        }
+
+        main .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            padding: 18px 30px;
+            background: #98743d;
+            color: #ffffff;
+            border-radius: 3px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        main .hero-button:hover {
+            background: #785522;
+        }
+
+        main .hero-button span {
+            transition: 0.3s;
+        }
+
+        main .hero-button:hover span {
+            transform: translateX(5px);
+        }
+
+
+        /* ===== COLLECTION ===== */
+
+        main .collection {
+            padding: 70px 7%;
+            background: #faf8f3;
+            text-align: center;
+        }
+
+        main .section-subtitle {
+            color: #777;
+            margin: 15px 0 40px;
+        }
+
+        main .categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        main .category-card {
+            display: block;
+            overflow: hidden;
+            background: #ffffff;
+            border: 1px solid #eee9df;
+            border-radius: 8px;
+            color: #27241f;
+            text-decoration: none;
+            transition: 0.4s;
+        }
+
+        main .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        main .category-card img {
+            display: block;
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        main .category-info {
+            padding: 28px 15px;
+        }
+
+        main .category-info h3 {
+            margin: 0 0 12px;
+            font-size: 23px;
+        }
+
+        main .category-info span {
+            color: #98743d;
+            font-size: 14px;
+        }
+
+
+        /* ===== BRAND STORY ===== */
+
+        main .brand-story {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 70px;
+            padding: 80px 10%;
+            background: #f3ede1;
+        }
+
+        main .story-image img {
+            display: block;
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        main .story-content {
+            max-width: 550px;
+            text-align: left;
+        }
+
+        main .story-label {
+            color: #98743d;
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        main .story-content h2 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            line-height: 1.2;
+            color: #27241f;
+            margin-bottom: 25px;
+        }
+
+        main .story-content p {
+            color: #625b50;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        main .story-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding-bottom: 5px;
+            color: #98743d;
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid #98743d;
+        }
+
+
+        /* ===== TRUST SECTION ===== */
+
+        main .trust-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            padding: 65px 8%;
+            background: #faf8f3;
+            text-align: center;
+        }
+
+        main .trust-item {
+            padding: 20px 10px;
+        }
+
+        main .trust-icon {
+            color: #98743d;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        main .trust-item h3 {
+            color: #27241f;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        main .trust-item p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* ===== FOOTER ===== */
+
+        footer.footer {
+            display: block;
+            width: 100%;
+            background: #27241f;
+            color: #ffffff;
+            padding: 65px 8% 25px;
+            text-align: left;
+        }
+
+        footer.footer .footer-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            max-width: 1400px;
+            margin: auto;
+            text-align: left;
+        }
+
+        footer.footer .footer-brand h2 {
+            font-family: 'Allura', cursive;
+            font-size: 42px;
+            font-weight: normal;
+            color: #d3ad6c;
+            margin: 0 0 15px;
+        }
+
+        footer.footer .footer-column h3 {
+            color: #d3ad6c;
+            font-size: 17px;
+            margin: 0 0 20px;
+        }
+
+        footer.footer p,
+        footer.footer a {
+            color: #dddddd;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        footer.footer .footer-column a {
+            display: block;
+            margin-bottom: 10px;
+            text-decoration: none;
+        }
+
+        footer.footer .footer-column a:hover {
+            color: #d3ad6c;
+        }
+
+        footer.footer .footer-bottom {
+            border-top: 1px solid #48443d;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        footer.footer .footer-bottom p {
+            margin: 0;
+        }
+
+
+        /* ===== TABLET ===== */
+
+        @media (max-width: 900px) {
+
+            .main-nav {
+                gap: 22px;
+            }
+
+            main .hero-content {
+                max-width: 650px;
+            }
+
+            main .hero h1 {
+                font-size: clamp(38px, 5.5vw, 48px);
+            }
+
+            main .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            main .brand-story {
+                gap: 35px;
+                padding: 60px 6%;
+            }
+
+            main .trust-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            footer.footer .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* ===== MOBILE ===== */
+
+        @media (max-width: 600px) {
+
+            .site-header {
+                flex-direction: column;
+                gap: 20px;
+                padding: 18px 10px;
+            }
+
+            .brand-logo a {
+                font-size: 42px;
+            }
+
+            .brand-logo span {
+                font-size: 9px;
+            }
+
+            .main-nav {
+                gap: 18px;
+            }
+
+            .main-nav a {
+                font-size: 13px;
+            }
+
+            main .hero {
+                min-height: 500px;
+                padding: 40px 6%;
+                background-position: 60% center;
+            }
+
+            main .hero-content {
+                max-width: 100%;
+            }
+
+            main .hero h1 {
+                font-size: clamp(28px, 6vw, 34px);
+                line-height: 1.2;
+            }
+
+            main .hero-label {
+                font-size: 11px;
+                letter-spacing: 2px;
+            }
+
+            main .hero-description {
+                font-size: 16px;
+            }
+
+            main .hero-button {
+                padding: 15px 22px;
+                font-size: 14px;
+            }
+
+            main .categories {
+                grid-template-columns: 1fr;
+            }
+
+            main .category-card img {
+                height: 350px;
+            }
+
+            main .brand-story {
+                grid-template-columns: 1fr;
+                padding: 40px 6%;
+                gap: 30px;
+            }
+
+            main .story-image img {
+                height: 350px;
+            }
+
+            main .story-content h2 {
+                font-size: 32px;
+            }
+
+            main .trust-section {
+                gap: 10px;
+                padding: 40px 4%;
+            }
+
+            footer.footer {
+                padding: 45px 6% 20px;
+            }
+
+            footer.footer .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+            footer.footer .footer-brand {
+                grid-column: span 2;
+            }
+
+        }
+
+    
+        /* ===== GOLDEN LOTUS: HEADER & HERO REFINEMENT ===== */
+        .site-header {
+            min-height: 94px;
+            padding: 10px 6%;
+            background: #f5efe3;
+        }
+        header.site-header .brand-logo { gap: 0; flex-shrink: 0; }
+        header.site-header .brand-logo a {
+            font-size: 44px !important;
+            line-height: 1.08 !important;
+            text-shadow: none !important;
+        }
+        header.site-header .brand-logo span {
+            margin-top: 4px;
+            font-size: 9px !important;
+            letter-spacing: 2.5px !important;
+        }
+        .main-nav { gap: clamp(14px, 2.2vw, 32px); }
+        .main-nav a { font-size: 14px; }
+        .main-nav a.active { color: #79531f; font-weight: 600; }
+        .main-nav a:focus-visible, .hero-button:focus-visible {
+            outline: 2px solid #79531f;
+            outline-offset: 4px;
+        }
+        main .hero {
+            min-height: clamp(520px, 45vw, 650px);
+            padding: 70px 8%;
+            background-image: linear-gradient(90deg,
+                rgba(250,248,243,.99) 0%,
+                rgba(250,248,243,.95) 24%,
+                rgba(250,248,243,.82) 38%,
+                rgba(250,248,243,.48) 50%,
+                rgba(250,248,243,.08) 66%,
+                rgba(250,248,243,0) 78%),
+                url("images/lacquer-statues-collection.webp");
+            background-position: center;
+        }
+        main .hero-content { max-width: 520px; }
+        main .hero-label { margin-bottom: 18px; line-height: 1.5; }
+        main .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(38px, 3.5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+        main .hero-description { max-width: 460px; font-size: 17px; }
+        main .hero-button {
+            padding: 16px 25px;
+            background: #79531f;
+            font-size: 15px;
+            margin-top: 0;
+        }
+        main .hero-button:hover { background: #604018; }
+        @media (max-width: 900px) {
+            .site-header { flex-direction: column; gap: 12px; padding: 12px 4%; }
+            .main-nav { justify-content: center; flex-wrap: wrap; gap: 12px 22px; }
+            main .hero { background-position: 62% center; }
+        }
+        @media (max-width: 600px) {
+            header.site-header .brand-logo a { font-size: 39px !important; }
+            header.site-header .brand-logo span { font-size: 8px !important; }
+            .main-nav { gap: 10px 16px; }
+            .main-nav a { font-size: 13px; }
+            main .hero {
+                min-height: 560px;
+                padding: 40px 6% 230px;
+                background-position: 62% center;
+                background-image: linear-gradient(180deg,
+                    rgba(250,248,243,.98) 0%,
+                    rgba(250,248,243,.94) 36%,
+                    rgba(250,248,243,.65) 55%,
+                    rgba(250,248,243,0) 80%),
+                    url("images/lacquer-statues-collection.webp");
+            }
+            main .hero h1 { font-size: 34px; }
+            main .hero-description { font-size: 15px; }
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="shared-layout.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+<div class="brand-logo">
+<a href="index.html">
+                Golden Lotus Art
+            </a>
+<span>
+                Handcrafted in Vietnam
+            </span>
+</div>
+<nav aria-label="Main navigation" class="main-nav">
+<a aria-current="page" class="active" href="index.html">
+                Home
+            </a>
+<a href="products.html">
+                Shop
+            </a>
+<a href="#about">
+                About Us
+            </a>
+<a href="tracking.html">
+                Track Order
+            </a>
+<a href="#contact">
+                Contact
+            </a>
+<a href="cart.html">
+                Cart (<span id="cart-count">0</span>)
+            </a>
+</nav>
+</header>
+
+
+    <main>
+
+        <!-- HERO BANNER -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    VIETNAMESE HERITAGE • HANDMADE ART
+                </p>
+
+                <h1>
+                    The Beauty of Vietnamese Lacquer Art
+                </h1>
+
+                <p class="hero-description">
+                    Timeless craftsmanship, authentic Vietnamese heritage, and unique handmade pieces for your home.
+                </p>
+
+                <a href="products.html" class="hero-button">
+                    Explore Our Collection
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- COLLECTION -->
+
+        <section class="collection">
+
+            <h2>Explore Our Collection</h2>
+
+            <p class="section-subtitle">
+                Discover the timeless beauty of Vietnamese art.
+            </p>
+
+            <div class="categories">
+
+                <a href="products.html" class="category-card">
+
+                    <img src="images/ao-dai-painting.webp"
+                         alt="Handcrafted Vietnamese lacquer painting" loading="lazy" width="600" height="400">
+
+                    <div class="category-info">
+
+                        <h3>Lacquer Paintings</h3>
+
+                        <span>Explore Collection →</span>
+
+                    </div>
+
+                </a>
+
+
+                <a href="products.html" class="category-card">
+
+                    <img src="images/lacquer-statue.webp"
+                         alt="Traditional Vietnamese lacquer statue" loading="lazy" width="600" height="400">
+
+                    <div class="category-info">
+
+                        <h3>Lacquer Statues</h3>
+
+                        <span>Explore Collection →</span>
+
+                    </div>
+
+                </a>
+
+
+                <a href="products.html" class="category-card">
+
+                    <img src="images/horse-lacquer-painting.webp"
+                         alt="Traditional Vietnamese lacquer artwork" loading="lazy" width="600" height="400">
+
+                    <div class="category-info">
+
+                        <h3>Traditional Artwork</h3>
+
+                        <span>Explore Collection →</span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- BRAND STORY -->
+
+        <section class="brand-story" id="about">
+
+            <div class="story-image">
+
+                <img src="images/brand-story.jpg"
+                     alt="Traditional Vietnamese lacquer statue"
+                     loading="lazy" width="600" height="480">
+
+            </div>
+
+            <div class="story-content">
+
+                <p class="story-label">
+                    THE ART OF VIETNAM
+                </p>
+
+                <h2>
+                    Crafted with Heart.<br>
+                    Inspired by Tradition.
+                </h2>
+
+                <p>
+                    Vietnamese lacquer art reflects a rich
+                    heritage of craftsmanship, patience
+                    and creativity.
+                </p>
+
+                <p>
+                    At Golden Lotus Art, we celebrate the
+                    timeless beauty of traditional Vietnamese
+                    art through unique pieces created to bring
+                    warmth, elegance and character into
+                    your home.
+                </p>
+
+                <a href="products.html" class="story-button">
+                    Discover Our Art →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRUST SECTION -->
+
+        <section class="trust-section">
+
+            <div class="trust-item">
+
+                <div class="trust-icon">🌍</div>
+
+                <h3>Worldwide Shipping</h3>
+
+                <p>
+                    Bringing Vietnamese art to homes
+                    around the world.
+                </p>
+
+            </div>
+
+
+            <div class="trust-item">
+
+                <div class="trust-icon">✦</div>
+
+                <h3>Handcrafted in Vietnam</h3>
+
+                <p>
+                    Celebrating traditional Vietnamese
+                    craftsmanship.
+                </p>
+
+            </div>
+
+
+            <div class="trust-item">
+
+                <div class="trust-icon">📦</div>
+
+                <h3>Carefully Packed</h3>
+
+                <p>
+                    Every artwork is carefully prepared
+                    for shipment.
+                </p>
+
+            </div>
+
+
+            <div class="trust-item">
+
+                <div class="trust-icon">♡</div>
+
+                <h3>Made with Passion</h3>
+
+                <p>
+                    Timeless beauty inspired by culture
+                    and tradition.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+<div class="footer-container">
+<div class="footer-brand">
+<h2>Golden Lotus Art</h2>
+<p>
+                    Traditional Art. Timeless Beauty.
+                </p>
+<p>
+                    Handcrafted in Vietnam.
+                </p>
+</div>
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="products.html">Shop</a>
+<a href="tracking.html">Track Your Order</a>
+<a href="cart.html">Shopping Cart</a>
+</div>
+<div class="footer-column">
+<h3>Our Art</h3>
+<a href="products.html">
+                    Lacquer Paintings
+                </a>
+<a href="products.html">
+                    Lacquer Statues
+                </a>
+<a href="products.html">
+                    Traditional Artwork
+                </a>
+</div>
+<div class="footer-column" id="contact">
+<h3>Customer Care</h3>
+<a href="tracking.html">
+                    Order Tracking
+                </a>
+<p>Worldwide Shipping</p>
+<p>Handcrafted in Vietnam</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+                © 2026 Golden Lotus Art.
+                All rights reserved.
+            </p>
+</div>
+</footer>
+
+</body>
+
+</html>
