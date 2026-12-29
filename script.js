@@ -1,12 +1,76 @@
-/* Golden Lotus Art – Shopping Cart */
+/* Golden Lotus Art - Supabase + Shopping Cart */
+
+// ===============================
+// KẾT NỐI SUPABASE
+// ===============================
+
+async function fetchSupabaseCatalog() {
+
+    const url =
+        "https://qpxvxblpchxcwdqrpgvs.supabase.co";
+
+    const key =
+        "sb_publishable_Fmd96fZfqU8O_0ZPPXjrQw_Wanm18ZL";
+
+    const response = await fetch(
+        url +
+        "/rest/v1/products?select=*&status=eq.active",
+        {
+            headers: {
+                apikey: key,
+                Authorization: "Bearer " + key
+            },
+            cache: "no-store"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error(
+            "Supabase HTTP " +
+            response.status +
+            ": " +
+            await response.text()
+        );
+    }
+
+    const data = await response.json();
+
+    if (!Array.isArray(data)) {
+        throw new Error(
+            "Dữ liệu sản phẩm không hợp lệ"
+        );
+    }
+
+    return data.map(p => ({
+        ...p,
+
+        image:
+            p.image_url ||
+            p.image ||
+            (
+                Array.isArray(p.images)
+                    ? p.images[0]
+                    : ""
+            ) ||
+            ""
+    }));
+}
+
+// Cho phép trang Shop lấy sản phẩm
+window.getGoldenCatalog =
+    fetchSupabaseCatalog;
+
+
+// ===============================
+// GIỎ HÀNG
+// ===============================
 
 (() => {
+
     "use strict";
 
     const KEY = "goldenCartV2";
-    const catalogKey = "goldenProducts";
 
-    let catalog = null;
     let catalogPromise = null;
 
     // Định dạng tiền USD
@@ -16,136 +80,139 @@
             currency: "USD"
         }).format(n);
 
-    // Lấy số lượng tồn kho
+    // Lấy tồn kho
     const stockOf = p =>
         Math.max(
             0,
-            Math.floor(Number(p.stock ?? p.quantity ?? 0))
+            Math.floor(
+                Number(
+                    p.stock ??
+                    p.quantity ??
+                    0
+                )
+            )
         );
 
     // Đọc giỏ hàng
     function read() {
+
         try {
+
             const data = JSON.parse(
                 localStorage.getItem(KEY) || "[]"
             );
 
             return Array.isArray(data)
                 ? data.filter(
-                    x => x &&
-                    x.key &&
-                    Number.isInteger(x.qty) &&
-                    x.qty > 0
+                    x =>
+                        x &&
+                        x.key &&
+                        Number.isInteger(x.qty) &&
+                        x.qty > 0
                 )
                 : [];
 
         } catch (_) {
+
             return [];
         }
     }
 
     // Lưu giỏ hàng
     function write(items) {
+
         try {
+
             localStorage.setItem(
                 KEY,
                 JSON.stringify(items)
             );
 
             updateBadge();
+
             return true;
 
         } catch (_) {
+
             return false;
         }
     }
 
-    // Cập nhật số lượng trên biểu tượng giỏ hàng
+    // Cập nhật số lượng trên header
     function updateBadge() {
+
         const count = read().reduce(
-            (sum, item) => sum + item.qty,
+            (sum, item) =>
+                sum + item.qty,
             0
         );
 
-        document.querySelectorAll("#cart-count")
+        document
+            .querySelectorAll("#cart-count")
             .forEach(el => {
                 el.textContent = count;
             });
     }
 
-    // Lấy dữ liệu sản phẩm
+    // Lấy danh sách sản phẩm từ Supabase
     async function getCatalog() {
 
         if (catalogPromise) {
             return catalogPromise;
         }
 
-        catalogPromise = (async () => {
+        catalogPromise =
+            window.getGoldenCatalog()
+                .catch(error => {
 
-            try {
-                const response = await fetch(
-                    "products.json",
-                    { cache: "no-store" }
-                );
-
-                if (!response.ok) {
-                    throw new Error();
-                }
-
-                const data = await response.json();
-
-                if (!Array.isArray(data)) {
-                    throw new Error();
-                }
-
-                return data;
-
-            } catch (_) {
-
-                try {
-                    const data = JSON.parse(
-                        localStorage.getItem(catalogKey) || "[]"
+                    console.error(
+                        "Không tải được sản phẩm:",
+                        error
                     );
 
-                    return Array.isArray(data)
-                        ? data
-                        : [];
+                    catalogPromise = null;
 
-                } catch (_) {
                     return null;
-                }
-            }
+                });
 
-        })();
-
-        catalog = await catalogPromise;
-
-        return catalog;
+        return catalogPromise;
     }
 
-    // Tạo mã sản phẩm theo biến thể
+    // Tạo mã sản phẩm và biến thể
     const variantKey = (id, variants) =>
         JSON.stringify([
             String(id),
-            variants.map(v => [v.name, v.value])
+
+            variants.map(v => [
+                v.name,
+                v.value
+            ])
         ]);
 
-    // Thêm sản phẩm vào giỏ hàng
+    // ===============================
+    // THÊM VÀO GIỎ HÀNG
+    // ===============================
+
     function add(product, variants = []) {
 
         if (
             !product ||
             product.id == null ||
-            !Number.isFinite(Number(product.price)) ||
+            !Number.isFinite(
+                Number(product.price)
+            ) ||
             Number(product.price) < 0
         ) {
+
             return {
                 ok: false,
-                message: "This product cannot be added to your cart."
+                message:
+                    "This product cannot be added to your cart."
             };
         }
 
         const stock = stockOf(product);
+
         const items = read();
 
         const key = variantKey(
@@ -157,10 +224,11 @@
             x => x.key === key
         );
 
-        // Tổng số lượng của tất cả biến thể
         const totalQty = items
             .filter(
-                x => String(x.id) === String(product.id)
+                x =>
+                    String(x.id) ===
+                    String(product.id)
             )
             .reduce(
                 (n, x) => n + x.qty,
@@ -169,14 +237,17 @@
 
         // Kiểm tra tồn kho
         if (totalQty >= stock) {
+
             return {
                 ok: false,
-                message: "Sorry, no more items are available."
+                message:
+                    "Sorry, no more items are available."
             };
         }
 
         const image =
             product.image ||
+            product.image_url ||
             product.images?.[0] ||
             "";
 
@@ -184,13 +255,17 @@
 
             item.qty++;
 
-            item.price = Number(product.price);
+            item.price =
+                Number(product.price);
+
             item.stock = stock;
+
             item.name = product.name;
 
-            item.image = image.startsWith("data:")
-                ? ""
-                : image;
+            item.image =
+                image.startsWith("data:")
+                    ? ""
+                    : image;
 
         } else {
 
@@ -201,18 +276,21 @@
                 id: String(product.id),
 
                 name: String(
-                    product.name || "Handmade product"
+                    product.name ||
+                    "Handmade product"
                 ),
 
-                price: Number(product.price),
+                price:
+                    Number(product.price),
 
                 stock: stock,
 
                 qty: 1,
 
-                image: image.startsWith("data:")
-                    ? ""
-                    : image,
+                image:
+                    image.startsWith("data:")
+                        ? ""
+                        : image,
 
                 variants: variants
 
@@ -220,9 +298,11 @@
         }
 
         if (!write(items)) {
+
             return {
                 ok: false,
-                message: "Could not save your cart."
+                message:
+                    "Could not save your cart."
             };
         }
 
@@ -232,7 +312,10 @@
         };
     }
 
-    // Thay đổi số lượng sản phẩm
+    // ===============================
+    // TĂNG GIẢM SỐ LƯỢNG
+    // ===============================
+
     function change(key, delta) {
 
         const items = read();
@@ -246,7 +329,9 @@
         }
 
         const total = items
-            .filter(x => x.id === item.id)
+            .filter(
+                x => x.id === item.id
+            )
             .reduce(
                 (n, x) => n + x.qty,
                 0
@@ -262,11 +347,13 @@
         item.qty += delta;
 
         return write(
-            items.filter(x => x.qty > 0)
+            items.filter(
+                x => x.qty > 0
+            )
         );
     }
 
-    // Xóa sản phẩm khỏi giỏ hàng
+    // Xóa sản phẩm
     function remove(key) {
 
         return write(
@@ -276,10 +363,11 @@
         );
     }
 
-    // Tạo phần tử HTML
+    // Tạo phần tử HTML an toàn
     function element(tag, cls, text) {
 
-        const el = document.createElement(tag);
+        const el =
+            document.createElement(tag);
 
         if (cls) {
             el.className = cls;
@@ -292,8 +380,12 @@
         return el;
     }
 
-    // Tạo nút trong giỏ hàng
-    function cartButton(text, aria, action) {
+    // Tạo nút
+    function cartButton(
+        text,
+        aria,
+        action
+    ) {
 
         const b = element(
             "button",
@@ -316,22 +408,30 @@
         return b;
     }
 
-    // Hiển thị giỏ hàng
+    // ===============================
+    // HIỂN THỊ GIỎ HÀNG
+    // ===============================
+
     async function renderCart() {
 
         const root =
-            document.getElementById("cart-items");
+            document.getElementById(
+                "cart-items"
+            );
 
         if (!root) {
             return;
         }
 
-        const products = await getCatalog();
+        const products =
+            await getCatalog();
 
         if (!products) {
 
             const feedback =
-                document.getElementById("cart-feedback");
+                document.getElementById(
+                    "cart-feedback"
+                );
 
             if (feedback) {
                 feedback.textContent =
@@ -343,11 +443,12 @@
 
         const items = read();
 
-        // Cập nhật giá và tồn kho mới nhất
+        // Đồng bộ sản phẩm từ Supabase
         const current = items.map(item => {
 
             const product = products.find(
-                p => String(p.id) === item.id
+                p =>
+                    String(p.id) === item.id
             );
 
             if (
@@ -364,14 +465,19 @@
 
                 ...item,
 
-                name: product.name || item.name,
+                name:
+                    product.name ||
+                    item.name,
 
-                price: Number(product.price),
+                price:
+                    Number(product.price),
 
-                stock: stockOf(product),
+                stock:
+                    stockOf(product),
 
                 image:
                     product.image ||
+                    product.image_url ||
                     product.images?.[0] ||
                     item.image
 
@@ -389,6 +495,7 @@
         let subtotal = 0;
 
         const totals = {};
+
         const quantities = {};
 
         current.forEach(item => {
@@ -397,7 +504,9 @@
                 totals[item.id] || 0;
 
             const qty = Math.min(
+
                 item.qty,
+
                 Math.max(
                     0,
                     item.stock - already
@@ -410,16 +519,17 @@
             quantities[item.key] = qty;
 
             subtotal +=
-                Math.round(item.price * 100) *
-                qty;
+                Math.round(
+                    item.price * 100
+                ) * qty;
 
-            // Tạo sản phẩm trong giỏ hàng
+            // Khung sản phẩm
             const row = element(
                 "article",
                 "cart-item"
             );
 
-            // Ảnh sản phẩm
+            // Hình ảnh
             if (item.image) {
 
                 const img = element(
@@ -428,40 +538,47 @@
                 );
 
                 img.src = item.image;
+
                 img.alt = item.name;
 
                 row.append(img);
             }
 
-            // Thông tin sản phẩm
+            // Thông tin
             const details = element(
                 "div",
                 "cart-details"
             );
 
-            // Tên sản phẩm
             details.append(
-                element("h3", "", item.name)
+                element(
+                    "h3",
+                    "",
+                    item.name
+                )
             );
 
-            // Biến thể
+            // Biến thể sản phẩm
             if (item.variants?.length) {
 
                 details.append(
+
                     element(
                         "p",
                         "",
                         item.variants
                             .map(
-                                v => `${v.name}: ${v.value}`
+                                v =>
+                                    `${v.name}: ${v.value}`
                             )
                             .join(" / ")
                     )
                 );
             }
 
-            // Giá sản phẩm
+            // Giá
             details.append(
+
                 element(
                     "strong",
                     "",
@@ -469,13 +586,12 @@
                 )
             );
 
-            // Nút tăng giảm số lượng
+            // Nút tăng giảm
             const controls = element(
                 "div",
                 "cart-controls"
             );
 
-            // Nút giảm
             const minus = cartButton(
 
                 "−",
@@ -484,13 +600,14 @@
 
                 () => {
 
-                    if (change(item.key, -1)) {
+                    if (
+                        change(item.key, -1)
+                    ) {
                         renderCart();
                     }
                 }
             );
 
-            // Nút tăng
             const plus = cartButton(
 
                 "+",
@@ -499,7 +616,9 @@
 
                 () => {
 
-                    if (change(item.key, 1)) {
+                    if (
+                        change(item.key, 1)
+                    ) {
 
                         renderCart();
 
@@ -518,14 +637,15 @@
                 }
             );
 
-            // Không cho tăng vượt tồn kho
+            // Không vượt tồn kho
             plus.disabled =
                 items
                     .filter(
                         x => x.id === item.id
                     )
                     .reduce(
-                        (n, x) => n + x.qty,
+                        (n, x) =>
+                            n + x.qty,
                         0
                     ) >= item.stock;
 
@@ -540,10 +660,9 @@
                 ),
 
                 plus
-
             );
 
-            // Nút xóa sản phẩm
+            // Nút xóa
             const removeBtn = cartButton(
 
                 "Remove",
@@ -558,11 +677,15 @@
                 }
             );
 
-            removeBtn.className = "remove-btn";
+            removeBtn.className =
+                "remove-btn";
 
             details.append(
+
                 controls,
+
                 removeBtn,
+
                 element(
                     "p",
                     "",
@@ -574,7 +697,6 @@
             row.append(details);
 
             root.append(row);
-
         });
 
         // Giỏ hàng trống
@@ -602,121 +724,120 @@
             );
 
         if (subtotalEl) {
+
             subtotalEl.textContent =
                 money(subtotal / 100);
         }
 
         if (totalEl) {
+
             totalEl.textContent =
                 money(subtotal / 100);
         }
 
-        // Đồng bộ lại số lượng với tồn kho
-        const normalized = current.map(
-
-            item => ({
+        // Đồng bộ tồn kho
+        const normalized =
+            current.map(item => ({
 
                 ...item,
 
-                qty: quantities[item.key] || 0
+                qty:
+                    quantities[item.key] || 0
 
-            })
-
-        ).filter(x => x.qty > 0);
+            }))
+            .filter(x => x.qty > 0);
 
         if (
 
             JSON.stringify(
-                normalized.map(
-                    x => [
-                        x.key,
-                        x.qty,
-                        x.price
-                    ]
-                )
+                normalized.map(x => [
+                    x.key,
+                    x.qty,
+                    x.price
+                ])
             ) !==
 
             JSON.stringify(
-                items.map(
-                    x => [
-                        x.key,
-                        x.qty,
-                        x.price
-                    ]
-                )
+                items.map(x => [
+                    x.key,
+                    x.qty,
+                    x.price
+                ])
             )
 
         ) {
 
             write(
 
-                normalized.map(
+                normalized.map(x => ({
 
-                    x => ({
+                    ...x,
 
-                        ...x,
+                    image:
+                        x.image?.startsWith("data:")
+                            ? ""
+                            : x.image
 
-                        image:
-                            x.image?.startsWith("data:")
-                                ? ""
-                                : x.image
-
-                    })
-
-                )
-
+                }))
             );
 
         } else {
 
             updateBadge();
-
         }
     }
 
-    // Kết nối trang sản phẩm với giỏ hàng
+    // ===============================
+    // KẾT NỐI VỚI WEBSITE
+    // ===============================
+
     window.GoldenCart = {
 
         add: add,
 
         updateBadge: updateBadge
-
     };
 
-    // Chạy khi tải trang
+    // Khi tải trang
     document.addEventListener(
+
         "DOMContentLoaded",
+
         () => {
 
             updateBadge();
 
             renderCart();
-
         }
     );
 
-    // Cập nhật khi quay lại trang
+    // Khi quay lại trang
     window.addEventListener(
+
         "pageshow",
+
         () => {
 
             updateBadge();
 
             if (
-                document.getElementById("cart-items")
+                document.getElementById(
+                    "cart-items"
+                )
             ) {
 
                 catalogPromise = null;
 
                 renderCart();
-
             }
         }
     );
 
     // Đồng bộ giữa các tab
     window.addEventListener(
+
         "storage",
+
         e => {
 
             if (e.key === KEY) {
@@ -724,7 +845,6 @@
                 updateBadge();
 
                 renderCart();
-
             }
         }
     );

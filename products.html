@@ -577,27 +577,10 @@ header.site-header .brand-logo span { margin-top:4px; font-size:9px !important; 
             /* ===== LẤY DỮ LIỆU SẢN PHẨM ===== */
 
             async function readCatalog() {
-                // Ưu tiên dữ liệu đã lưu từ trang quản trị.
-                try {
-                    const local = localStorage.getItem("goldenProducts");
-                    if (local !== null) {
-                        const products = JSON.parse(local);
-                        if (Array.isArray(products)) return products;
-                    }
-                } catch (error) {
-                    console.warn("Không đọc được sản phẩm từ Admin:", error);
+                if (typeof window.getGoldenCatalog !== "function") {
+                    throw new Error("Không tìm thấy kết nối Supabase trong script.js");
                 }
-
-                // Chỉ dùng file JSON khi Admin chưa có dữ liệu.
-                try {
-                    const response = await fetch("products.json", { cache: "no-store" });
-                    if (!response.ok) throw new Error("Không tải được products.json");
-                    const products = await response.json();
-                    return Array.isArray(products) ? products : [];
-                } catch (error) {
-                    console.warn("Không đọc được products.json:", error);
-                    return [];
-                }
+                return window.getGoldenCatalog();
             }
 
             /* ===== HIỂN THỊ SẢN PHẨM ===== */
@@ -924,6 +907,7 @@ header.site-header .brand-logo span { margin-top:4px; font-size:9px !important; 
 
                 } catch (error) {
 
+                    console.error("Không tải được Shop:", error);
                     empty.hidden = true;
 
                     message.textContent =
@@ -937,7 +921,7 @@ header.site-header .brand-logo span { margin-top:4px; font-size:9px !important; 
 
             /* ===== TỰ ĐỘNG CẬP NHẬT ===== */
 
-            load();
+            document.addEventListener("DOMContentLoaded", load);
 
             window.addEventListener(
 
