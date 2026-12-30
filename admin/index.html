@@ -1,342 +1,44 @@
-<!DOCTYPE html>
-<html lang="vi">
-
-<head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Tổng quan quản trị | Golden Lotus Art</title>
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #faf8f3;
-            color: #333;
-        }
-
-        .sidebar {
-            width: 240px;
-            height: 100vh;
-            background: white;
-            position: fixed;
-            padding: 25px 20px;
-            border-right: 1px solid #eee;
-        }
-
-        .logo {
-            font-size: 22px;
-            color: #98743d;
-            margin-bottom: 45px;
-        }
-
-        .menu a {
-            display: block;
-            padding: 14px;
-            color: #444;
-            text-decoration: none;
-            border-radius: 6px;
-            margin-bottom: 5px;
-        }
-
-        .menu a:hover,
-        .menu a.active {
-            background: #98743d;
-            color: white;
-        }
-
-        .main {
-            margin-left: 240px;
-            padding: 35px;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .button {
-            display: inline-block;
-            background: #98743d;
-            color: white;
-            border: none;
-            padding: 12px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-            text-decoration: none;
-        }
-
-        .button:hover {
-            opacity: 0.9;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            border: 1px solid #eee;
-        }
-
-        .stat-card p {
-            color: #888;
-            margin-top: 0;
-        }
-
-        .stat-card h2 {
-            margin-bottom: 0;
-            color: #98743d;
-        }
-
-        .orders {
-            margin-top: 35px;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            text-align: left;
-            padding: 15px;
-            border-bottom: 1px solid #eee;
-        }
-
-        th {
-            color: #98743d;
-        }
-
-        @media (max-width: 768px) {
-
-            .sidebar {
-                position: static;
-                width: 100%;
-                height: auto;
-            }
-
-            .main {
-                margin-left: 0;
-                padding: 20px;
-            }
-
-            .header {
-                flex-wrap: wrap;
-                gap: 15px;
-            }
-
-            .stats {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .orders {
-                overflow-x: auto;
-            }
-
-        }
-
-    </style>
+<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tổng quan quản trị | Golden Lotus Art</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <style>[hidden]{display:none!important}.auth-status{padding:24px}.logout{background:none;border:1px solid #ddd;cursor:pointer;margin-top:12px}</style>
-</head>
-
-<body>
-    <div id="authStatus" class="auth-status">Đang kiểm tra đăng nhập...</div>
-    <div id="dashboard" hidden>
-
-    <!-- MENU QUẢN TRỊ -->
-
-    <aside class="sidebar">
-
-        <div class="logo">
-            Golden Lotus Art
-        </div>
-
-        <nav class="menu">
-
-            <a href="index.html" class="active">
-                Tổng quan
-            </a>
-
-            <a href="products.html">
-                Sản phẩm
-            </a>
-
-            <a href="orders.html">
-                Đơn hàng
-            </a>
-
-            <a href="shipping.html">
-                Vận chuyển
-            </a>
-
-            <a href="customers.html">
-                Khách hàng
-            </a>
-
-            <a href="settings.html">
-                Cài đặt
-            </a>
-
-            <a href="../index.html">
-                Xem trang bán hàng
-            </a>
-
-            <button type="button" class="menu a logout" id="logoutBtn">Đăng xuất</button>
-        </nav>
-
-    </aside>
-
-
-    <!-- NỘI DUNG CHÍNH -->
-
-    <main class="main">
-
-        <!-- TIÊU ĐỀ -->
-
-        <div class="header">
-
-            <div>
-                <h1>Tổng quan</h1>
-
-                <p>
-                    Chào mừng đến với trang quản trị
-                    Golden Lotus Art
-                </p>
-            </div>
-
-            <a href="add-product.html" class="button">
-                + Thêm sản phẩm
-            </a>
-
-        </div>
-
-
-        <!-- THỐNG KÊ -->
-
-        <div class="stats">
-
-            <div class="stat-card">
-
-                <p>Tổng doanh thu</p>
-
-                <h2>—</h2>
-
-            </div>
-
-            <div class="stat-card">
-
-                <p>Tổng đơn hàng</p>
-
-                <h2>—</h2>
-
-            </div>
-
-            <div class="stat-card">
-
-                <p>Tổng sản phẩm</p>
-
-                <h2>—</h2>
-
-            </div>
-
-            <div class="stat-card">
-
-                <p>Tổng khách hàng</p>
-
-                <h2>—</h2>
-
-            </div>
-
-        </div>
-
-
-        <!-- ĐƠN HÀNG GẦN ĐÂY -->
-
-        <div class="orders">
-
-            <h2>Đơn hàng gần đây</h2>
-
-            <table>
-
-                <thead>
-
-                    <tr>
-                        <th>Mã đơn hàng</th>
-                        <th>Khách hàng</th>
-                        <th>Tổng tiền</th>
-                        <th>Trạng thái</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    <tr>
-
-                        <td colspan="4">
-                            Chưa kết nối dữ liệu đơn hàng.
-                        </td>
-
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </main>
-
-</div>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#faf8f3;color:#333}.sidebar{width:240px;height:100vh;background:white;position:fixed;padding:25px 20px;border-right:1px solid #eee}.logo{font-size:22px;color:#98743d;margin-bottom:45px}.menu a{display:block;padding:14px;color:#444;text-decoration:none;border-radius:6px;margin-bottom:5px}.menu a:hover,.menu a.active{background:#98743d;color:white}.main{margin-left:240px;padding:35px}.header{display:flex;justify-content:space-between;align-items:center;gap:15px}.button{display:inline-block;background:#98743d;color:white;border:none;padding:12px 20px;border-radius:6px;cursor:pointer;text-decoration:none}.button:hover{opacity:.9}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px}.stat-card{background:white;padding:25px;border-radius:10px;border:1px solid #eee;min-width:0}.stat-card p{color:#888;margin-top:0}.stat-card h2{margin-bottom:0;color:#98743d;overflow-wrap:anywhere}.orders{margin-top:35px;background:white;padding:25px;border-radius:10px;overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th,td{text-align:left;padding:15px;border-bottom:1px solid #eee}th{color:#98743d}.auth-status{padding:24px}.logout{background:none;border:1px solid #ddd;cursor:pointer;margin:12px 14px;padding:8px}.toolbar{display:flex;align-items:center;gap:12px;margin-top:25px}.message{color:#777}.error{color:#b42318}.badge{padding:5px 9px;border-radius:6px;background:#eee;white-space:nowrap}.badge.paid{background:#e5f5e9;color:#176b34}.badge.pending{background:#fff0d7;color:#8a5a10}@media(max-width:768px){.sidebar{position:static;width:100%;height:auto}.main{margin-left:0;padding:20px}.header{flex-wrap:wrap}.stats{grid-template-columns:1fr 1fr;gap:10px}.stat-card{padding:15px}.stat-card h2{font-size:20px}}
+</style></head><body>
+<div id="authStatus" class="auth-status">Đang kiểm tra đăng nhập...</div><div id="dashboard" hidden>
+<aside class="sidebar"><div class="logo">Golden Lotus Art</div><nav class="menu"><a href="index.html" class="active">Tổng quan</a><a href="products.html">Sản phẩm</a><a href="orders.html">Đơn hàng</a><a href="shipping.html">Vận chuyển</a><a href="customers.html">Khách hàng</a><a href="settings.html">Cài đặt</a><a href="../index.html">Xem trang bán hàng</a><button class="logout" id="logoutBtn">Đăng xuất</button></nav></aside>
+<main class="main"><div class="header"><div><h1>Tổng quan</h1><p>Chào mừng đến với trang quản trị Golden Lotus Art</p></div><a href="add-product.html" class="button">+ Thêm sản phẩm</a></div>
+<div class="stats"><div class="stat-card"><p>Tổng doanh thu</p><h2 id="revenue">—</h2></div><div class="stat-card"><p>Tổng đơn hàng</p><h2 id="orderCount">—</h2></div><div class="stat-card"><p>Tổng sản phẩm</p><h2 id="productCount">—</h2></div><div class="stat-card"><p>Tổng khách hàng</p><h2 id="customerCount">—</h2></div></div>
+<div class="toolbar"><button id="refreshBtn" class="button">Làm mới dữ liệu</button><span id="dataStatus" class="message" role="status"></span></div>
+<div class="orders"><h2>Đơn hàng gần đây</h2><table><thead><tr><th>Mã đơn hàng</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th></tr></thead><tbody id="recentOrders"><tr><td colspan="4">Đang tải dữ liệu...</td></tr></tbody></table></div></main></div>
 <script>
-(async () => {
-  const status = document.getElementById("authStatus");
-  const dashboard = document.getElementById("dashboard");
-  try {
-    if (!window.supabase) throw new Error("Không tải được thư viện Supabase. Kiểm tra kết nối mạng.");
-    const db = window.supabase.createClient('https://qpxvxblpchxcwdqrpgvs.supabase.co', 'sb_publishable_Fmd96fZfqU8O_0ZPPXjrQw_Wanm18ZL');
-    const { data, error } = await db.auth.getUser();
-    if (error && !["AuthSessionMissingError", "session_not_found"].includes(error.name) && error.code !== "session_not_found") throw error;
-    if (!data.user) {
-      window.location.replace("login.html");
-      return;
-    }
-    status.hidden = true;
-    dashboard.hidden = false;
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      try {
-        const { error } = await db.auth.signOut();
-        if (error) throw error;
-        window.location.replace("login.html");
-      } catch (err) { alert("Không đăng xuất được: " + err.message); }
-    });
-  } catch (err) {
-    status.textContent = "Không kiểm tra được phiên đăng nhập: " + err.message;
-    const link = document.createElement("a");
-    link.href = "login.html";
-    link.textContent = " Mở trang đăng nhập";
-    status.appendChild(link);
+(async()=>{
+ const $=id=>document.getElementById(id), status=$('authStatus'), dashboard=$('dashboard');
+ const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(v)||0);
+ const count=v=>Number(v).toLocaleString('vi-VN');
+ const text=(el,v)=>{el.textContent=v??'';};
+ function cell(row,v){const td=row.insertCell();text(td,v);return td;}
+ try{
+  if(!window.supabase)throw Error('Không tải được thư viện Supabase.');
+  const db=window.supabase.createClient('https://qpxvxblpchxcwdqrpgvs.supabase.co','sb_publishable_Fmd96fZfqU8O_0ZPPXjrQw_Wanm18ZL');
+  const {data,error}=await db.auth.getUser();
+  if(error&&!['AuthSessionMissingError','session_not_found'].includes(error.name)&&error.code!=='session_not_found')throw error;
+  if(!data.user){location.replace('login.html');return;}
+  async function load(){
+   $('refreshBtn').disabled=true;$('dataStatus').className='message';text($('dataStatus'),'Đang cập nhật...');
+   try{
+    const {data:result,error:e}=await db.rpc('admin_dashboard');if(e)throw e;if(!result)throw Error('Không nhận được dữ liệu.');
+    text($('revenue'),money(result.revenue));text($('orderCount'),count(result.orders));text($('productCount'),count(result.products));text($('customerCount'),count(result.customers));
+    const body=$('recentOrders');body.replaceChildren();
+    if(!result.recent?.length){const r=body.insertRow();const td=cell(r,'Chưa có đơn hàng.');td.colSpan=4;}
+    const labels={paid:'Đã thanh toán',pending:'Chờ thanh toán',cancelled:'Đã hủy',failed:'Thất bại',refunded:'Đã hoàn tiền'};
+    for(const o of result.recent||[]){const r=body.insertRow(),c=o.customer||{};const id=String(o.id);const td=cell(r,id.slice(0,8)+'…');td.title=id;cell(r,[c.firstName||c.first_name,c.lastName||c.last_name].filter(Boolean).join(' ')||c.email||'Khách hàng');cell(r,money(o.total));const badge=document.createElement('span');badge.className='badge '+o.status;text(badge,labels[o.status]||o.status||'Không rõ');r.insertCell().append(badge);}
+    text($('dataStatus'),'Cập nhật lúc '+new Date().toLocaleTimeString('vi-VN'));
+   }catch(e){$('dataStatus').className='error';text($('dataStatus'),'Không tải được dữ liệu: '+e.message);if(!$('recentOrders').rows.length){const r=$('recentOrders').insertRow();const td=cell(r,'Không tải được dữ liệu.');td.colSpan=4;}}
+   finally{$('refreshBtn').disabled=false;}
   }
+  status.hidden=true;dashboard.hidden=false;
+  $('refreshBtn').addEventListener('click',load);
+  $('logoutBtn').addEventListener('click',async()=>{const {error:e}=await db.auth.signOut();if(e){alert(e.message);return;}location.replace('login.html');});
+  await load();
+ }catch(e){text(status,'Không kiểm tra được phiên đăng nhập: '+e.message);const a=document.createElement('a');a.href='login.html';text(a,' Mở trang đăng nhập');status.append(a);}
 })();
-</script>
-</body>
-
-</html>
+</script></body></html>
