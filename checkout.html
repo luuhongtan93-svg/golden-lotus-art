@@ -28,9 +28,14 @@ label{display:block;font-size:14px;margin:0 0 8px}input,select,textarea{width:10
 <div><label for="state">State / Province *</label><input id="state" name="state" autocomplete="address-level1" required></div>
 <div><label for="postal">Postal / ZIP code *</label><input id="postal" name="postal" autocomplete="postal-code" required></div>
 <div class="full"><label for="notes">Order notes (optional)</label><textarea id="notes" name="notes" rows="3"></textarea></div></div>
-</div><button class="submit" type="submit">Continue to Payment →</button><p id="message" role="status" class="note">Payment is not yet connected. No payment will be collected.</p></form>
-<aside class="panel"><h2>Your Order</h2><div id="items"></div><div class="summary-row"><span>Subtotal</span><span id="subtotal"></span></div><div class="summary-row"><span>Shipping</span><span>Calculated later</span></div><div class="total"><span>Total before shipping</span><span id="total"></span></div><p class="note">Shipping and taxes are not included in this subtotal.</p><div class="trust"><strong>🔒 Secure checkout</strong><p class="note">Your information is used for your order.</p></div></aside></div></main><footer>Golden Lotus Art · Handcrafted in Vietnam</footer>
+</div><button class="submit" type="submit">Continue to Payment →</button><p id="message" role="status" class="note">Complete your details to continue securely.</p>
+<div id="payment-section" hidden><h2>Payment</h2><p class="note">Pay securely with PayPal.</p><div id="paypal-buttons"></div><button id="retry-payment" type="button" class="submit" hidden>Confirm payment again</button></div>
+<div id="success" hidden role="status"><h2>Thank you for your order!</h2><p>Your payment has been confirmed.</p><p id="order-number"></p><a href="index.html" class="back">Continue shopping</a></div>
+</form>
+<aside class="panel"><h2>Your Order</h2><div id="items"></div><div class="summary-row"><span>Subtotal</span><span id="subtotal"></span></div><div class="summary-row"><span>Shipping</span><span style="color:#785522;font-weight:bold">FREE</span></div><div class="total"><span>Total</span><span id="total"></span></div><p class="note">Free worldwide shipping. Any applicable import duties or taxes are the customer’s responsibility.</p><div class="trust"><strong>🔒 Secure checkout</strong><p class="note">Your information is used for your order.</p></div></aside></div></main><footer>Golden Lotus Art · Handcrafted in Vietnam</footer>
 <script>
+const PAYPAL_CLIENT_ID='REPLACE_WITH_SANDBOX_CLIENT_ID';
+const FUNCTION_URL='https://qpxvxblpchxcwdqrpgvs.supabase.co/functions/v1/paypal';
 const form=document.getElementById('checkout-form'), items=document.getElementById('items'), subtotal=document.getElementById('subtotal'), total=document.getElementById('total');
 let cart=[];try{cart=JSON.parse(localStorage.getItem('goldenCartV2')||'[]')}catch(e){}
 if(!Array.isArray(cart))cart=[];
@@ -49,5 +54,25 @@ subtotal.textContent=money(sum/100);total.textContent=money(sum/100);
 const country=document.getElementById('country'),other=document.getElementById('other-country'),otherInput=document.getElementById('otherCountry');
 country.addEventListener('change',()=>{other.hidden=country.value!=='Other';otherInput.required=country.value==='Other';if(!other.hidden)otherInput.focus()});
 if(!cart.length){items.textContent='Your cart is empty.';form.querySelector('button').disabled=true}
-form.addEventListener('submit',e=>{e.preventDefault();if(!cart.length)return;document.getElementById('message').textContent='Your required fields are valid. Payment and order submission are not connected yet.'});
+
+const message=document.getElementById('message'), paymentSection=document.getElementById('payment-section'), retry=document.getElementById('retry-payment');
+let customer=null, sdkPromise=null, buttonsRendered=false, busy=false;
+function notify(text){message.textContent=text;}
+function customerData(){const c={};for(const [k,v] of new FormData(form))c[k]=String(v).trim();if(c.country==='Other')c.country=c.otherCountry;delete c.otherCountry;return c;}
+async function api(payload){const res=await fetch(FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await res.json();if(!res.ok)throw new Error(data.error||'Payment request failed');return data;}
+function loadSDK(){if(window.paypal)return Promise.resolve();if(sdkPromise)return sdkPromise;sdkPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CLIENT_ID)+'&currency=USD&intent=capture';s.onload=resolve;s.onerror=()=>{sdkPromise=null;s.remove();reject(new Error('Could not load PayPal'));};document.head.append(s);});return sdkPromise;}
+function finish(orderId){localStorage.removeItem('goldenPayPalPending');localStorage.removeItem('goldenCartV2');cart=[];paymentSection.hidden=true;form.querySelectorAll('.section, .submit').forEach(x=>x.hidden=true);document.getElementById('success').hidden=false;document.getElementById('order-number').textContent='Order reference: '+orderId;notify('');}
+async function confirmPayment(id){if(busy)return;busy=true;retry.disabled=true;try{const result=await api({action:'capture',id});if(result.status!=='COMPLETED')throw new Error('Payment is not complete');finish(result.orderId);}catch(err){retry.hidden=false;notify('We could not confirm your payment. Please use the confirmation button again before paying again.');}finally{busy=false;retry.disabled=false;}}
+retry.addEventListener('click',()=>{const id=localStorage.getItem('goldenPayPalPending');if(id)confirmPayment(id);});
+form.addEventListener('submit',async e=>{e.preventDefault();if(!cart.length||!form.reportValidity())return;customer=customerData();paymentSection.hidden=false;
+if(localStorage.getItem('goldenPayPalPending')){retry.hidden=false;notify('You have a payment awaiting confirmation. Confirm it before starting another payment.');return;}
+if(PAYPAL_CLIENT_ID==='REPLACE_WITH_SANDBOX_CLIENT_ID'){notify('PayPal Sandbox Client ID is not configured yet.');return;}
+try{await loadSDK();if(!buttonsRendered){await paypal.Buttons({
+createOrder:async()=>{const result=await api({action:'create',customer,items:cart.map(p=>({id:p.id,qty:p.qty,variants:p.variants||[]}))});return result.id;},
+onApprove:async data=>{localStorage.setItem('goldenPayPalPending',data.orderID);await confirmPayment(data.orderID);},
+onCancel:()=>notify('Payment was cancelled. Your cart is still saved.'),
+onError:err=>{console.error(err);notify('Payment could not be started. Your cart is still saved. Please try again.');}
+}).render('#paypal-buttons');buttonsRendered=true;}notify('Choose PayPal below to continue.');}catch(err){console.error(err);notify('PayPal could not be loaded. Please try again.');}});
+if(localStorage.getItem('goldenPayPalPending')){paymentSection.hidden=false;retry.hidden=false;notify('A previous payment needs confirmation.');}
+
 </script></body></html>
