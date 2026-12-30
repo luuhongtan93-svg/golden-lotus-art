@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Checkout | Golden Lotus Art</title>
+<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f3;color:#27241f;font-family:Arial,sans-serif}header{padding:25px 6%;background:#f5efe3;text-align:center;border-bottom:1px solid #e8ddc8}.brand{font-family:Allura,cursive;font-size:48px;color:#785522;text-decoration:none}main{max-width:1100px;margin:45px auto;padding:0 20px}h1{font:42px Georgia,serif;text-align:center}h2{font:26px Georgia,serif}.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:30px}.panel{background:white;border:1px solid #e8ddc8;padding:28px}label{display:block;font-size:14px;margin:0 0 8px}input,select,textarea{width:100%;padding:12px;border:1px solid #cfc5b5;border-radius:3px;background:white;font:16px Arial;margin-bottom:18px}input:focus,select:focus,textarea:focus{outline:2px solid #98743d}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}.item,.total{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee9df}.total{font-weight:bold}.note{color:#625b50;font-size:14px;line-height:1.6}.back{color:#785522}.submit{width:100%;padding:15px;background:#98743d;color:white;border:0;cursor:pointer;font-size:16px}.submit:disabled{opacity:.6;cursor:not-allowed}@media(max-width:700px){.layout,.fields{grid-template-columns:1fr}main{margin:25px auto}h1{font-size:32px}.panel{padding:20px}}
+</style></head><body><header><a class="brand" href="index.html">Golden Lotus Art</a></header>
+<main><a class="back" href="cart.html">← Back to cart</a><h1>Checkout</h1><div class="layout">
+<form class="panel" id="checkout-form"><h2>Contact Information</h2><div class="fields">
+<div><label for="firstName">First name *</label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
+<div><label for="lastName">Last name *</label><input id="lastName" name="lastName" autocomplete="family-name" required></div>
+<div class="full"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" required></div>
+<div class="full"><label for="phone">Phone *</label><input type="tel" id="phone" name="phone" autocomplete="tel" required></div></div>
+<h2>Shipping Address</h2><div class="fields">
+<div class="full"><label for="country">Country *</label><input id="country" name="country" autocomplete="country-name" required></div>
+<div class="full"><label for="address">Street address *</label><input id="address" name="address" autocomplete="address-line1" required></div>
+<div class="full"><label for="address2">Apartment, suite, etc. (optional)</label><input id="address2" name="address2" autocomplete="address-line2"></div>
+<div><label for="city">City *</label><input id="city" name="city" autocomplete="address-level2" required></div>
+<div><label for="state">State / Province *</label><input id="state" name="state" autocomplete="address-level1" required></div>
+<div><label for="postal">Postal / ZIP code *</label><input id="postal" name="postal" autocomplete="postal-code" required></div>
+<div class="full"><label for="notes">Order notes (optional)</label><textarea id="notes" name="notes" rows="3"></textarea></div></div>
+<button class="submit" type="submit">Continue to Payment</button><p id="message" role="status" class="note">Payment is not yet connected. No payment will be collected.</p></form>
+<aside class="panel"><h2>Order Summary</h2><div id="items"></div><div class="total"><span>Subtotal</span><span id="subtotal"></span></div><p class="note">Shipping and taxes are not included in this subtotal.</p></aside></div></main>
+<script>
+const form=document.getElementById('checkout-form'), items=document.getElementById('items'), subtotal=document.getElementById('subtotal');
+let cart=[];try{cart=JSON.parse(localStorage.getItem('goldenCartV2')||'[]')}catch(e){}
+if(!Array.isArray(cart))cart=[];
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+let sum=0;
+for(const p of cart){const q=Number(p.qty)||0,price=Number(p.price)||0;sum+=q*price;const row=document.createElement('div');row.className='item';const name=document.createElement('span');name.textContent=(p.name||p.title||'Artwork')+' × '+q;const amount=document.createElement('span');amount.textContent=money(q*price);row.append(name,amount);items.append(row)}
+subtotal.textContent=money(sum);
+if(!cart.length){items.textContent='Your cart is empty.';form.querySelector('button').disabled=true}
+form.addEventListener('submit',e=>{e.preventDefault();if(!cart.length)return;document.getElementById('message').textContent='Your required fields are valid. Payment and order submission are not connected yet.'});
+</script></body></html>
