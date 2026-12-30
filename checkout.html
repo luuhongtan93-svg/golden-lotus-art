@@ -34,7 +34,7 @@ label{display:block;font-size:14px;margin:0 0 8px}input,select,textarea{width:10
 </form>
 <aside class="panel"><h2>Your Order</h2><div id="items"></div><div class="summary-row"><span>Subtotal</span><span id="subtotal"></span></div><div class="summary-row"><span>Shipping</span><span style="color:#785522;font-weight:bold">FREE</span></div><div class="total"><span>Total</span><span id="total"></span></div><p class="note">Free worldwide shipping. Any applicable import duties or taxes are the customer’s responsibility.</p><div class="trust"><strong>🔒 Secure checkout</strong><p class="note">Your information is used for your order.</p></div></aside></div></main><footer>Golden Lotus Art · Handcrafted in Vietnam</footer>
 <script>
-const PAYPAL_CLIENT_ID='REPLACE_WITH_SANDBOX_CLIENT_ID';
+const PAYPAL_CLIENT_ID='BAALH8xszlqRy8rjFbdxwYl8FHmt2NhofUVh4lliS95LnXfn6jvMoJ09_bCLQZvDV1hjns8Fld03l3V6zo';
 const FUNCTION_URL='https://qpxvxblpchxcwdqrpgvs.supabase.co/functions/v1/paypal';
 const form=document.getElementById('checkout-form'), items=document.getElementById('items'), subtotal=document.getElementById('subtotal'), total=document.getElementById('total');
 let cart=[];try{cart=JSON.parse(localStorage.getItem('goldenCartV2')||'[]')}catch(e){}
