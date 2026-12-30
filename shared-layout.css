@@ -81,3 +81,24 @@ footer.footer .footer-bottom p { color:#ddd !important; font-size:14px !importan
  footer.footer .footer-column a, footer.footer .footer-column p { font-size:13px !important; }
  footer.footer .footer-bottom { margin-top:30px !important; }
 }
+@media (max-width: 768px) {
+    header.site-header .main-nav {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        width: 100%;
+        gap: 20px !important;
+        white-space: nowrap;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    header.site-header .main-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    header.site-header .main-nav a {
+        flex-shrink: 0;
+    }
+}
