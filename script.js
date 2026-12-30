@@ -193,7 +193,7 @@ window.getGoldenCatalog =
     // THÊM VÀO GIỎ HÀNG
     // ===============================
 
-    function add(product, variants = []) {
+    function add(product, variants = [], quantity = 1) {
 
         if (
             !product ||
@@ -209,6 +209,11 @@ window.getGoldenCatalog =
                 message:
                     "This product cannot be added to your cart."
             };
+        }
+
+        quantity = Number(quantity);
+        if (!Number.isSafeInteger(quantity) || quantity < 1) {
+            return { ok: false, message: "Please select a valid quantity." };
         }
 
         const stock = stockOf(product);
@@ -236,7 +241,7 @@ window.getGoldenCatalog =
             );
 
         // Kiểm tra tồn kho
-        if (totalQty >= stock) {
+        if (quantity > stock - totalQty) {
 
             return {
                 ok: false,
@@ -253,7 +258,7 @@ window.getGoldenCatalog =
 
         if (item) {
 
-            item.qty++;
+            item.qty += quantity;
 
             item.price =
                 Number(product.price);
@@ -285,7 +290,7 @@ window.getGoldenCatalog =
 
                 stock: stock,
 
-                qty: 1,
+                qty: quantity,
 
                 image:
                     image.startsWith("data:")

@@ -1338,12 +1338,12 @@ document.querySelectorAll(
 
                 }));
 
+                const quantity = Number($("productQuantity").value);
+
                 const result = window.GoldenCart.add(
-
                     currentProduct,
-
-                    variants
-
+                    variants,
+                    quantity
                 );
 
                 $("cartFeedback").textContent =
