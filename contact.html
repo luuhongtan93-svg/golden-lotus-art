@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe3">
+  <meta name="description" content="Contact Golden Lotus Art for questions about handmade Vietnamese lacquer art, product details, orders and worldwide shipping.">
+  <title>Contact Us | Golden Lotus Art – Handmade Vietnamese Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="shared-layout.css">
+  <script src="script.js" defer></script>
+<style id="gla-shared-header-final">
+/* Shared Golden Lotus Art header — same desktop/mobile geometry on all pages */
+header.site-header {
+  box-sizing: border-box !important;
+  width: 100%;
+  min-height: 92px !important;
+  height: auto !important;
+  padding: 12px clamp(28px, 6.5vw, 100px) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 36px !important;
+  position: sticky;
+  top: 0;
+  z-index: 1002;
+  background: #f5efe3 !important;
+  border-bottom: 1px solid #e8ddc8;
+}
+header.site-header .brand-logo {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 0 !important;
+  text-align: center;
+}
+header.site-header .brand-logo a {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: #785522 !important;
+  font-family: "Allura", cursive !important;
+  font-size: 46px !important;
+  font-weight: 400 !important;
+  line-height: 1.08 !important;
+  white-space: nowrap;
+  text-decoration: none !important;
+  text-shadow: none !important;
+}
+header.site-header .brand-logo span {
+  display: block;
+  margin-top: 2px !important;
+  color: #98743d !important;
+  font-family: inherit;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2.2px !important;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+header.site-header .main-nav {
+  display: flex !important;
+  position: static !important;
+  flex: 0 1 auto;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: clamp(18px, 2.1vw, 32px) !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none;
+  visibility: visible;
+}
+header.site-header .main-nav > a:not(.desktop-cart):not(.nav-cart-link) {
+  display: inline-flex !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #27241f !important;
+  font-family: "DM Sans", Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: 1.4;
+  text-decoration: none !important;
+  white-space: nowrap;
+  border: 0 !important;
+}
+header.site-header .main-nav > a:hover,
+header.site-header .main-nav > a.active { color: #79531f !important; }
+header.site-header .main-nav > a.active { font-weight: 600 !important; }
+
+header.site-header a.desktop-cart,
+header.site-header a.nav-cart-link,
+header.site-header a.mobile-cart {
+  position: relative !important;
+  display: inline-flex !important;
+  flex: 0 0 auto;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #785522 !important;
+  text-decoration: none !important;
+  line-height: 1 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+header.site-header .cart-icon-svg {
+  display: block !important;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  flex: 0 0 23px !important;
+  color: #785522 !important;
+  stroke: currentColor !important;
+  transition: transform .25s ease;
+}
+header.site-header a.desktop-cart:hover .cart-icon-svg,
+header.site-header a.nav-cart-link:hover .cart-icon-svg { transform: translateY(-2px); }
+
+header.site-header a.desktop-cart #cart-count,
+header.site-header a.nav-cart-link #cart-count,
+header.site-header a.mobile-cart #mobile-cart-count {
+  display: inline-flex !important;
+  position: static;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  max-width: 18px !important;
+  height: 18px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #98743d !important;
+  color: #fff !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  line-height: 18px !important;
+  text-align: center !important;
+  text-indent: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.menu-toggle, .mobile-cart, .menu-close, .menu-overlay { display: none !important; }
+
+@media (max-width: 900px) and (min-width: 769px) {
+  header.site-header { gap: 22px !important; padding-left: 4% !important; padding-right: 4% !important; }
+  header.site-header .main-nav { gap: clamp(14px, 2vw, 22px) !important; }
+}
+@media (max-width: 768px) {
+  header.site-header {
+    position: sticky !important;
+    top: 0;
+    z-index: 1002;
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) 44px !important;
+    grid-template-rows: 1fr;
+    align-items: center !important;
+    justify-content: initial !important;
+    gap: 6px !important;
+    width: 100%;
+    min-height: 66px !important;
+    padding: 10px 12px !important;
+  }
+  header.site-header .brand-logo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    min-width: 0;
+    max-width: 100%;
+  }
+  header.site-header .brand-logo a {
+    font-size: clamp(28px, 8vw, 38px) !important;
+    line-height: 1.05 !important;
+  }
+  header.site-header .brand-logo span { display: none !important; }
+
+  header.site-header .menu-toggle,
+  header.site-header a.mobile-cart {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #785522 !important;
+    cursor: pointer;
+  }
+  header.site-header .menu-toggle {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  header.site-header a.mobile-cart {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative !important;
+  }
+  header.site-header a.mobile-cart #mobile-cart-count {
+    position: absolute !important;
+    top: 2px !important;
+    right: 0 !important;
+  }
+  header.site-header .main-nav {
+    display: flex !important;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    z-index: 1003 !important;
+    width: min(82vw, 320px) !important;
+    max-width: 320px;
+    height: 100vh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    overflow-y: auto !important;
+    background: #faf8f3 !important;
+    border: 0 !important;
+    box-shadow: 8px 0 28px rgba(0,0,0,.08) !important;
+    transform: translateX(-105%) !important;
+    visibility: hidden !important;
+    transition: transform .25s ease, visibility .25s ease;
+  }
+  header.site-header .main-nav.is-open {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+  }
+  header.site-header .main-nav > a:not(.desktop-cart):not(.nav-cart-link) {
+    display: block !important;
+    width: 100%;
+    padding: 15px 4px !important;
+    border-bottom: 1px solid #e8ddc8 !important;
+    color: #333 !important;
+    font-family: "DM Sans", Arial, sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.5;
+    white-space: normal;
+  }
+  header.site-header .main-nav > a.active { color: #98743d !important; }
+  header.site-header .main-nav a.desktop-cart,
+  header.site-header .main-nav a.nav-cart-link { display: none !important; }
+  header.site-header .menu-close {
+    display: block !important;
+    align-self: flex-end;
+    margin: 0 0 12px !important;
+    padding: 0 5px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #785522 !important;
+    font-size: 32px !important;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .menu-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1001 !important;
+    background: rgba(0,0,0,.4) !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+  .menu-overlay.is-open { opacity: 1; visibility: visible; }
+  body.menu-open { overflow: hidden !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  header.site-header .main-nav, .menu-overlay { transition: none; }
+}
+</style>
+<style id="gla-final-responsive-header">
+/* Golden Lotus Art — canonical responsive header */
+html body header.site-header {
+  width: 100% !important;
+  min-height: 94px !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+  padding: 10px clamp(24px, 5vw, 76px) !important;
+  background: #f5efe3 !important;
+  border-bottom: 1px solid #e4d7bd !important;
+  position: relative;
+  z-index: 1002;
+}
+html body header.site-header > .brand-logo {
+  order: 1 !important;
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  text-align: left !important;
+  margin: 0 auto 0 0 !important;
+  min-width: 0;
+}
+html body header.site-header > .brand-logo a {
+  font-family: "Allura", cursive !important;
+  font-size: 48px !important;
+  font-weight: 400 !important;
+  line-height: 1.05 !important;
+  color: #79531f !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  text-shadow: none !important;
+}
+html body header.site-header > .brand-logo span {
+  align-self: center !important;
+  margin-top: 3px !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2.5px !important;
+  color: #79531f !important;
+  text-align: center !important;
+}
+html body header.site-header > nav.main-nav {
+  order: 2 !important;
+  display: flex !important;
+  position: static !important;
+  flex: 0 1 auto !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: clamp(15px, 2vw, 30px) !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+html body header.site-header > nav.main-nav > a:not(.desktop-cart) {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #292520 !important;
+  font-family: "Poppins", Arial, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+html body header.site-header > nav.main-nav > a.active,
+html body header.site-header > nav.main-nav > a:hover {
+  color: #79531f !important;
+}
+html body header.site-header > nav.main-nav > a.active { font-weight: 600 !important; }
+
+html body header.site-header a.desktop-cart,
+html body header.site-header a.mobile-cart {
+  position: relative !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  color: #79531f !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  line-height: 1 !important;
+}
+html body header.site-header a.desktop-cart { display: inline-flex !important; }
+html body header.site-header > a.mobile-cart,
+html body header.site-header > button.menu-toggle,
+html body header.site-header .menu-close,
+html body .menu-overlay { display: none !important; }
+
+html body header.site-header .cart-icon-svg {
+  display: block !important;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  flex: 0 0 23px !important;
+  color: #79531f !important;
+  stroke: currentColor !important;
+}
+html body header.site-header .cart-count,
+html body header.site-header .mobile-cart-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 18px !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: #98743d !important;
+  color: #fff !important;
+  font: 600 10px/18px Arial, sans-serif !important;
+  text-align: center !important;
+}
+@media (max-width: 900px) and (min-width: 769px) {
+  html body header.site-header { gap: 18px !important; padding-left: 24px !important; padding-right: 24px !important; }
+  html body header.site-header > .brand-logo a { font-size: 42px !important; }
+  html body header.site-header > nav.main-nav { gap: 14px !important; }
+  html body header.site-header > nav.main-nav > a:not(.desktop-cart) { font-size: 12px !important; }
+}
+@media (max-width: 768px) {
+  html body header.site-header {
+    display: grid !important;
+    grid-template-columns: 44px minmax(0, 1fr) 44px !important;
+    grid-template-rows: 1fr !important;
+    align-items: center !important;
+    justify-content: initial !important;
+    gap: 6px !important;
+    min-height: 66px !important;
+    padding: 9px 12px !important;
+  }
+  html body header.site-header > button.menu-toggle {
+    order: 0 !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #79531f !important;
+    cursor: pointer;
+  }
+  html body header.site-header > .brand-logo {
+    order: 1 !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    align-items: center !important;
+    text-align: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+  html body header.site-header > .brand-logo a {
+    font-size: clamp(29px, 8vw, 39px) !important;
+    line-height: 1.05 !important;
+  }
+  html body header.site-header > .brand-logo span { display: none !important; }
+
+  html body header.site-header > a.mobile-cart {
+    order: 2 !important;
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    display: inline-flex !important;
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    justify-self: end !important;
+  }
+  html body header.site-header > a.mobile-cart .mobile-cart-count {
+    position: absolute !important;
+    top: 2px !important;
+    right: 0 !important;
+  }
+  html body header.site-header > nav.main-nav {
+    order: 3 !important;
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    z-index: 1004 !important;
+    width: min(82vw, 320px) !important;
+    max-width: 320px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 22px 24px !important;
+    margin: 0 !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    overflow-y: auto !important;
+    background: #faf8f3 !important;
+    box-shadow: 8px 0 28px rgba(0,0,0,.1) !important;
+    transform: translateX(-105%) !important;
+    visibility: hidden !important;
+    transition: transform .25s ease, visibility .25s ease !important;
+  }
+  html body header.site-header > nav.main-nav.is-open {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+  }
+  html body header.site-header > nav.main-nav > button.menu-close {
+    display: block !important;
+    align-self: flex-end !important;
+    margin: 0 0 12px !important;
+    padding: 0 5px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #79531f !important;
+    font-size: 32px !important;
+    line-height: 1 !important;
+  }
+  html body header.site-header > nav.main-nav > a:not(.desktop-cart) {
+    display: block !important;
+    width: 100% !important;
+    padding: 15px 4px !important;
+    border-bottom: 1px solid #e8ddc8 !important;
+    color: #292520 !important;
+    font-size: 15px !important;
+    white-space: normal !important;
+  }
+  html body header.site-header > nav.main-nav > a.desktop-cart { display: none !important; }
+  html body .menu-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1003 !important;
+    background: rgba(0,0,0,.4) !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+  html body .menu-overlay.is-open { opacity: 1; visibility: visible; }
+  html body.menu-open { overflow: hidden !important; }
+}
+</style>
+<style id="gla-mobile-menu-working-fix">
+@media (max-width: 768px) {
+  html body header.site-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 2000 !important;
+  }
+  html body header.site-header > button.menu-toggle {
+    display: inline-flex !important;
+    position: relative !important;
+    z-index: 2003 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation;
+  }
+  html body header.site-header > nav.main-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    z-index: 2005 !important;
+    display: flex !important;
+    width: min(82vw, 320px) !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 22px 24px !important;
+    margin: 0 !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 0 !important;
+    overflow-y: auto !important;
+    background: #faf8f3 !important;
+    transform: translate3d(-105%, 0, 0) !important;
+    visibility: hidden !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+    transition: transform .25s ease, visibility .25s ease !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body header.site-header > nav.main-nav.is-open {
+    transform: translate3d(0, 0, 0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  html body header.site-header > nav.main-nav > button.menu-close {
+    display: block !important;
+    position: relative !important;
+    z-index: 1 !important;
+    align-self: flex-end !important;
+    margin: 0 0 12px !important;
+    padding: 0 5px !important;
+    background: transparent !important;
+    border: 0 !important;
+    color: #79531f !important;
+    font-size: 32px !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+  }
+  html body header.site-header > nav.main-nav > a:not(.desktop-cart) {
+    display: block !important;
+    padding: 15px 4px !important;
+    border-bottom: 1px solid #e8ddc8 !important;
+    color: #292520 !important;
+    text-decoration: none !important;
+    font-size: 15px !important;
+    white-space: normal !important;
+  }
+  html body header.site-header > nav.main-nav > a.desktop-cart { display: none !important; }
+
+  html body .menu-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 2004 !important;
+    background: rgba(0,0,0,.42) !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity .25s ease, visibility .25s ease !important;
+  }
+  html body .menu-overlay.is-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  html body.menu-open { overflow: hidden !important; }
+}
+</style>
+<style id="gla-mobile-menu-layering-fix">
+@media (max-width: 768px) {
+  /* Keep the whole header above the page overlay; nav sits above the overlay. */
+  html body header.site-header {
+    position: sticky !important;
+    z-index: 3000 !important;
+    isolation: isolate !important;
+  }
+  html body header.site-header > nav.main-nav {
+    z-index: 3002 !important;
+  }
+  html body header.site-header > button.menu-toggle,
+  html body header.site-header > a.mobile-cart {
+    z-index: 3003 !important;
+  }
+  html body .menu-overlay {
+    z-index: 2999 !important;
+    pointer-events: none !important;
+  }
+  html body .menu-overlay.is-open {
+    pointer-events: auto !important;
+  }
+}
+</style>
+<style id="gla-menu-overlay-inside-header-fix">
+@media (max-width: 768px) {
+  html body header.site-header {
+    position: sticky !important;
+    z-index: 5000 !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+  }
+  html body header.site-header > nav.main-nav {
+    z-index: 5003 !important;
+  }
+  html body header.site-header > .menu-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 5002 !important;
+    display: block !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    background: rgba(0,0,0,.38) !important;
+  }
+  html body header.site-header > .menu-overlay.is-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  html body header.site-header > nav.main-nav.is-open {
+    z-index: 5003 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+}
+</style>
+
+<style id="contact-page-styles">
+:root {
+  --contact-paper: #faf8f3;
+  --contact-cream: #f5efe3;
+  --contact-gold: #98743d;
+  --contact-gold-dark: #785522;
+  --contact-ink: #27241f;
+  --contact-muted: #77736b;
+  --contact-line: #e8ddc8;
+}
+.contact-page { background: var(--contact-paper); color: var(--contact-ink); }
+.contact-hero {
+  padding: 76px 6% 62px;
+  text-align: center;
+  background: var(--contact-cream);
+  border-bottom: 1px solid var(--contact-line);
+}
+.contact-eyebrow {
+  margin: 0 0 14px;
+  color: var(--contact-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.contact-hero h1 {
+  margin: 0 auto 16px;
+  color: var(--contact-ink);
+  font-family: Georgia, serif;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.contact-hero p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: #716d65;
+  font-size: 16px;
+  line-height: 1.75;
+}
+.contact-wrap {
+  width: min(1120px, 88%);
+  margin: 0 auto;
+  padding: 76px 0 90px;
+  display: grid;
+  grid-template-columns: .82fr 1.18fr;
+  gap: clamp(38px, 7vw, 86px);
+  align-items: start;
+}
+.contact-intro h2 {
+  margin: 0 0 18px;
+  color: var(--contact-ink);
+  font-family: Georgia, serif;
+  font-size: clamp(29px, 3vw, 39px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.contact-intro > p {
+  margin: 0 0 30px;
+  color: var(--contact-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.contact-info-list { display: grid; gap: 16px; }
+.contact-info-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 17px 18px;
+  background: #fff;
+  border: 1px solid var(--contact-line);
+  border-radius: 5px;
+}
+.contact-info-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  color: var(--contact-gold-dark);
+  background: #f5efe3;
+  border-radius: 50%;
+}
+.contact-info-item h3 {
+  margin: 0 0 4px;
+  color: var(--contact-ink);
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+.contact-info-item p {
+  margin: 0;
+  color: var(--contact-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.contact-form-card {
+  padding: clamp(24px, 4vw, 42px);
+  background: #fff;
+  border: 1px solid var(--contact-line);
+  border-radius: 7px;
+  box-shadow: 0 12px 35px rgba(54, 43, 24, .045);
+}
+.contact-form-card h2 {
+  margin: 0 0 8px;
+  color: var(--contact-ink);
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+.contact-form-card .form-note {
+  margin: 0 0 25px;
+  color: var(--contact-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.contact-form { display: grid; gap: 16px; }
+.contact-form .form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.contact-form label {
+  display: block;
+  margin: 0 0 7px;
+  color: #49443b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 13px;
+  border: 1px solid #ded8cc;
+  border-radius: 3px;
+  outline: none;
+  background: #fff;
+  color: var(--contact-ink);
+  font: 14px Arial, sans-serif;
+}
+.contact-form textarea { min-height: 145px; resize: vertical; line-height: 1.6; }
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: var(--contact-gold);
+  box-shadow: 0 0 0 3px rgba(152,116,61,.11);
+}
+.contact-submit {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  min-width: 175px;
+  min-height: 48px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--contact-gold);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.contact-submit:hover { background: var(--contact-gold-dark); transform: translateY(-1px); }
+.contact-form-status { min-height: 20px; margin: 0; color: var(--contact-gold-dark); font-size: 13px; line-height: 1.5; }
+.contact-bottom-note {
+  padding: 28px 6%;
+  text-align: center;
+  background: #f0ece2;
+  color: #716d65;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .contact-hero { padding: 54px 6% 45px; }
+  .contact-hero p { font-size: 14px; }
+  .contact-wrap {
+    width: min(100% - 32px, 560px);
+    padding: 48px 0 58px;
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .contact-form .form-row { grid-template-columns: 1fr; gap: 16px; }
+  .contact-form-card { padding: 23px 18px; }
+  .contact-submit { width: 100%; }
+}
+</style>
+
+</head>
+<body>
+<header class="site-header">
+  <button class="menu-toggle" type="button" aria-label="Open menu"
+          aria-expanded="false" aria-controls="mainMenu">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M3 6h18M3 12h18M3 18h18"/>
+    </svg>
+  </button>
+  <a class="mobile-cart" href="cart.html" aria-label="Shopping cart">
+    <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+     stroke-linejoin="round" aria-hidden="true">
+  <circle cx="9" cy="21" r="1"/>
+  <circle cx="20" cy="21" r="1"/>
+  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+</svg>
+    <span class="mobile-cart-count" id="mobile-cart-count">0</span>
+  </a>
+  <div class="brand-logo">
+    <a href="index.html">Golden Lotus Art</a>
+    <span>Handcrafted in Vietnam</span>
+  </div>
+  <nav id="mainMenu" aria-label="Main navigation" class="main-nav">
+    <button class="menu-close" type="button" aria-label="Close menu">&times;</button>
+    <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="tracking.html">Track Order</a>
+      <a href="contact.html" class="active" aria-current="page">Contact</a>
+    <a href="cart.html" class="desktop-cart" aria-label="Shopping cart">
+      <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+     stroke-linejoin="round" aria-hidden="true">
+  <circle cx="9" cy="21" r="1"/>
+  <circle cx="20" cy="21" r="1"/>
+  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+</svg>
+      <span class="cart-count" id="cart-count">0</span>
+    </a>
+  </nav>
+</header>
+<div class="menu-overlay" aria-hidden="true"></div>
+
+<main class="contact-page">
+  <section class="contact-hero">
+    <p class="contact-eyebrow">We’re Here to Help</p>
+    <h1>Get in Touch</h1>
+    <p>Have a question about our Vietnamese handmade artwork, an order, or international shipping? Send us a message and we’ll be happy to help.</p>
+  </section>
+
+  <section class="contact-wrap" aria-label="Contact Golden Lotus Art">
+    <div class="contact-intro">
+      <p class="contact-eyebrow">Contact Golden Lotus Art</p>
+      <h2>Let’s talk about Vietnamese art.</h2>
+      <p>Whether you’re interested in a lacquer painting, a decorative statue, a custom request, or an existing order, please share a few details and tell us how we can assist.</p>
+
+      <div class="contact-info-list">
+        <div class="contact-info-item">
+          <div class="contact-info-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+          </div>
+          <div>
+            <h3>Customer Support</h3>
+            <p>Questions about products, orders and delivery.</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M5 7l1 13h12l1-13"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+          </div>
+          <div>
+            <h3>Order Assistance</h3>
+            <p>For an existing order, include your order number in the message.</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          </div>
+          <div>
+            <h3>Worldwide Shipping</h3>
+            <p>We welcome enquiries from customers around the world.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <h2>Send Us a Message</h2>
+      <p class="form-note">Fill in the form below. Your email app will open with the message prepared for sending.</p>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div>
+            <label for="contactName">Your Name *</label>
+            <input id="contactName" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+          </div>
+          <div>
+            <label for="contactEmail">Email Address *</label>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="contactSubject">Subject *</label>
+            <select id="contactSubject" name="subject" required>
+              <option value="">Choose a subject</option>
+              <option>Product Enquiry</option>
+              <option>Order Status</option>
+              <option>Shipping & Delivery</option>
+              <option>Custom Request</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="contactOrder">Order Number (optional)</label>
+            <input id="contactOrder" name="order" type="text" placeholder="Enter order number">
+          </div>
+        </div>
+        <div>
+          <label for="contactMessage">Your Message *</label>
+          <textarea id="contactMessage" name="message" placeholder="How can we help you?" required></textarea>
+        </div>
+        <button class="contact-submit" type="submit">
+          Send Message
+          <span aria-hidden="true">→</span>
+        </button>
+        <p class="contact-form-status" id="contactFormStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <div class="contact-bottom-note">
+    Thank you for your interest in Golden Lotus Art — sharing the beauty of Vietnamese craftsmanship with the world.
+  </div>
+</main>
+
+<footer class="footer">
+<div class="footer-container">
+<div class="footer-brand">
+<h2>Golden Lotus Art</h2>
+<p>
+                    Traditional Art. Timeless Beauty.
+                </p>
+<p>
+                    Handcrafted in Vietnam.
+                </p>
+</div>
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="products.html">Shop</a>
+<a href="about.html">About Us</a>
+<a href="tracking.html">Track Your Order</a>
+<a href="cart.html">Shopping Cart</a>
+</div>
+<div class="footer-column">
+<h3>Our Art</h3>
+<a href="products.html">
+                    Lacquer Paintings
+                </a>
+<a href="products.html">
+                    Lacquer Statues
+                </a>
+<a href="products.html">
+                    Traditional Artwork
+                </a>
+</div>
+<div class="footer-column" id="contact">
+<h3>Customer Care</h3>
+<a href="tracking.html">
+                    Order Tracking
+                </a>
+<p>Worldwide Shipping</p>
+<p>Handcrafted in Vietnam</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>
+                © 2027 Golden Lotus Art.
+                All rights reserved.
+            </p>
+</div>
+</footer>
+<script id="gla-menu-overlay-inside-header-script">
+(function () {
+  function initMenu() {
+    var header = document.querySelector("header.site-header");
+    if (!header || header.dataset.glaMenuFixed === "yes") return;
+
+    var button = header.querySelector(".menu-toggle");
+    var nav = header.querySelector("#mainMenu");
+    var close = header.querySelector(".menu-close");
+    var overlay = document.querySelector(".menu-overlay");
+
+    if (!button || !nav) return;
+
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.className = "menu-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    // Keep overlay and navigation inside the same stacking context on every page.
+    if (overlay.parentElement !== header) header.appendChild(overlay);
+
+    header.dataset.glaMenuFixed = "yes";
+
+    function closeMenu() {
+      nav.classList.remove("is-open");
+      overlay.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Open menu");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    function openMenu() {
+      nav.classList.add("is-open");
+      overlay.classList.add("is-open");
+      document.body.classList.add("menu-open");
+      button.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-label", "Close menu");
+      overlay.setAttribute("aria-hidden", "false");
+    }
+
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (nav.classList.contains("is-open")) closeMenu();
+      else openMenu();
+    });
+    if (close) close.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeMenu();
+    });
+    overlay.addEventListener("click", closeMenu);
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 768) closeMenu();
+    });
+    closeMenu();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMenu);
+  } else {
+    initMenu();
+  }
+})();
+</script>
+<script id="gla-cart-badge-sync">
+(function () {
+  function syncCartBadge() {
+    var header = document.querySelector("header.site-header");
+    if (!header) return;
+    var desktop = header.querySelector("#cart-count");
+    var mobile = header.querySelector("#mobile-cart-count");
+    if (!desktop || !mobile) return;
+    function sync() {
+      mobile.textContent = (desktop.textContent || "0").trim() || "0";
+    }
+    sync();
+    if (window.MutationObserver && !desktop.dataset.mobileBadgeObserver) {
+      desktop.dataset.mobileBadgeObserver = "true";
+      new MutationObserver(sync).observe(desktop, {
+        childList: true, subtree: true, characterData: true
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", syncCartBadge);
+  } else {
+    syncCartBadge();
+  }
+})();
+</script>
+
+<script id="contact-form-mailto">
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("contactFormStatus");
+  if (!form || !status) return;
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    // Replace this placeholder with the real customer-support email address.
+    const recipient = "YOUR_EMAIL@example.com";
+    const data = new FormData(form);
+    const subject = "[Golden Lotus Art] " + data.get("subject");
+    const body = [
+      "Name: " + data.get("name"),
+      "Email: " + data.get("email"),
+      "Order number: " + (data.get("order") || "Not provided"),
+      "",
+      "Message:",
+      data.get("message")
+    ].join("\\n");
+
+    if (recipient === "YOUR_EMAIL@example.com") {
+      status.textContent = "The form is ready. Please add your customer-support email address in contact.html before using Send Message.";
+      return;
+    }
+
+    window.location.href = "mailto:" + recipient +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+    status.textContent = "Your email app should open with your message ready to send.";
+  });
+});
+</script>
+
+</body>
+</html>
