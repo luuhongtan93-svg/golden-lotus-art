@@ -678,6 +678,43 @@ main .cart-feedback {
     <link rel="stylesheet" href="shared-layout.css">
 
 <style>
+
+/* Desktop: hide mobile-only navigation controls */
+.menu-toggle,
+.mobile-cart,
+.menu-close,
+.menu-overlay {
+    display: none !important;
+}
+
+@media (min-width: 851px) {
+    header.site-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+    }
+    header.site-header .main-nav {
+        display: flex !important;
+        position: static !important;
+        width: auto;
+        height: auto;
+        transform: none !important;
+        visibility: visible !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 40px;
+        padding: 0 !important;
+        background: transparent;
+        box-shadow: none;
+    }
+    header.site-header .main-nav .menu-close {
+        display: none !important;
+    }
+}
+
+</style>
+
+<style>
 main .product-container{max-width:1380px}
 main .product-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(330px,.9fr);gap:55px}
 main .product-gallery{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:start}
@@ -932,6 +969,35 @@ main .product-description{margin-top:22px}
 
 @media (prefers-reduced-motion: reduce) {
     header.site-header .main-nav { transition: none; }
+}
+</style>
+
+
+<style>
+@media (min-width: 851px) {
+    main .product-section { padding-left: 7%; padding-right: 7%; }
+    main .product-layout {
+        grid-template-columns: minmax(0, 1.35fr) minmax(340px, .9fr) !important;
+        gap: clamp(28px, 3.2vw, 55px) !important;
+    }
+    main .product-gallery {
+        grid-template-columns: 64px minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+    main .product-thumbnails {
+        grid-column: 1;
+        grid-row: 1;
+        flex-direction: column;
+        max-height: 620px;
+        overflow-y: auto;
+    }
+    main .main-product-image {
+        grid-column: 2;
+        grid-row: 1;
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        height: auto;
+    }
 }
 </style>
 
@@ -1207,7 +1273,7 @@ main .product-description{margin-top:22px}
 </div>
 <div class="footer-bottom">
 <p>
-                © 2026 Golden Lotus Art.
+                © 2027 Golden Lotus Art.
                 All rights reserved.
             </p>
 </div>

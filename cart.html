@@ -678,6 +678,122 @@
 }
 </style>
 
+
+<style>
+/* Header fix: desktop shows desktop navigation only */
+.menu-toggle,
+.mobile-cart,
+.menu-close,
+.menu-overlay {
+    display: none;
+}
+
+@media (min-width: 851px) {
+    header.site-header {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 24px !important;
+    }
+
+    header.site-header .brand-logo {
+        flex: 0 0 auto;
+    }
+
+    header.site-header .main-nav {
+        display: flex !important;
+        position: static !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        gap: clamp(18px, 2.2vw, 40px) !important;
+        width: auto !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        transform: none !important;
+        visibility: visible !important;
+    }
+
+    header.site-header .main-nav a {
+        display: inline-flex !important;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    header.site-header .main-nav .desktop-cart {
+        display: inline-flex !important;
+        gap: 6px;
+    }
+}
+
+/* Mobile header: hamburger left, centered logo, cart right */
+@media (max-width: 850px) {
+    .menu-toggle,
+    .mobile-cart {
+        display: flex !important;
+    }
+
+    .menu-close {
+        display: block !important;
+    }
+
+    .menu-overlay {
+        display: none;
+    }
+
+    .menu-overlay.is-open {
+        display: block;
+    }
+
+    header.site-header .main-nav {
+        display: flex !important;
+    }
+}
+
+/* Cart page sizing and overflow safeguards */
+.cart-page {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cart-layout,
+#cart-items,
+#cart-items .cart-item,
+.order-summary {
+    min-width: 0;
+}
+
+@media (max-width: 850px) {
+    .cart-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    .order-summary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 560px) {
+    #cart-items .cart-item {
+        align-items: flex-start;
+        flex-wrap: nowrap;
+    }
+
+    #cart-items .cart-details {
+        overflow-wrap: anywhere;
+    }
+
+    .summary-row.total {
+        gap: 10px;
+    }
+}
+</style>
+
 </head>
 <body>
     <!-- HEADER -->
