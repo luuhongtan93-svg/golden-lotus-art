@@ -1630,6 +1630,32 @@ html body header.site-header .mobile-cart-count {
 }
 </style>
 
+
+<style id="gla-mobile-menu-layering-fix">
+@media (max-width: 768px) {
+  /* Keep the whole header above the page overlay; nav sits above the overlay. */
+  html body header.site-header {
+    position: sticky !important;
+    z-index: 3000 !important;
+    isolation: isolate !important;
+  }
+  html body header.site-header > nav.main-nav {
+    z-index: 3002 !important;
+  }
+  html body header.site-header > button.menu-toggle,
+  html body header.site-header > a.mobile-cart {
+    z-index: 3003 !important;
+  }
+  html body .menu-overlay {
+    z-index: 2999 !important;
+    pointer-events: none !important;
+  }
+  html body .menu-overlay.is-open {
+    pointer-events: auto !important;
+  }
+}
+</style>
+
 </head>
 <body>
     <!-- HEADER -->
