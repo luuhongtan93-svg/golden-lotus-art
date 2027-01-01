@@ -487,7 +487,14 @@
 #cart-items .cart-controls button { min-width:36px; min-height:36px; cursor:pointer; }
 #cart-items .remove-btn { cursor:pointer; }
 #cart-feedback { color:#785522; }
-.checkout-btn:disabled { opacity:.55; cursor:not-allowed; }
+.checkout-btn:disabled,
+.checkout-btn.is-disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    pointer-events: none;
+    filter: grayscale(.25);
+    background: #aaa08f;
+}
 @media(max-width:600px){ #cart-items .cart-item { gap:12px; padding:12px; } #cart-items .cart-image { width:80px; height:80px; } }
 </style>
     <link rel="stylesheet" href="shared-layout.css">
@@ -829,6 +836,50 @@ document.addEventListener("DOMContentLoaded", () => {
         new MutationObserver(updateBadge).observe(desktopCount, {
             childList: true, subtree: true, characterData: true
         });
+    }
+});
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const cartItems = document.getElementById("cart-items");
+    const checkoutButton = document.querySelector(".checkout-btn");
+
+    if (!cartItems || !checkoutButton) return;
+
+    const checkoutPage = checkoutButton.getAttribute("href") || "checkout.html";
+
+    function refreshCheckoutButton() {
+        const itemCount = cartItems.querySelectorAll(".cart-item").length;
+        const empty = itemCount === 0;
+
+        checkoutButton.classList.toggle("is-disabled", empty);
+        checkoutButton.setAttribute("aria-disabled", String(empty));
+
+        if (empty) {
+            checkoutButton.removeAttribute("href");
+            checkoutButton.setAttribute("tabindex", "-1");
+            checkoutButton.setAttribute("title", "Add a product to your cart before checkout");
+        } else {
+            checkoutButton.setAttribute("href", checkoutPage);
+            checkoutButton.removeAttribute("tabindex");
+            checkoutButton.removeAttribute("title");
+        }
+    }
+
+    checkoutButton.addEventListener("click", event => {
+        if (checkoutButton.getAttribute("aria-disabled") === "true") {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    });
+
+    refreshCheckoutButton();
+
+    if ("MutationObserver" in window) {
+        const observer = new MutationObserver(refreshCheckoutButton);
+        observer.observe(cartItems, { childList: true, subtree: true });
     }
 });
 </script>
