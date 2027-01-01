@@ -13,7 +13,105 @@ main{max-width:1220px;margin:40px auto 70px;padding:0 24px}h1{font:48px Georgia,
 .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:28px;align-items:start}.panel{background:white;border:1px solid var(--line);padding:32px;border-radius:10px;box-shadow:0 8px 24px rgba(65,48,23,.04)}aside.panel{position:sticky;top:24px}
 label{display:block;font-size:14px;margin:0 0 8px}input,select,textarea{width:100%;padding:14px;border:1px solid #cfc5b5;border-radius:5px;background:white;font:16px Arial;margin-bottom:18px;color:var(--dark)}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}.section-heading{display:flex;align-items:center;gap:10px}.section-heading span{display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--line);border-radius:50%;color:var(--gold);font:15px Arial}.section-heading h2{margin:0;font-size:25px}.section{margin-bottom:28px}.section .fields{margin-top:22px}.item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #eee9df}.thumb{position:relative;flex:0 0 70px;height:70px;border:1px solid var(--line);border-radius:7px;background:#f5efe3}.thumb img{width:100%;height:100%;object-fit:cover;border-radius:7px}.qty{position:absolute;top:-8px;right:-8px;background:var(--gold);color:white;border-radius:20px;min-width:23px;height:23px;display:grid;place-items:center;font-size:12px}.item-info{flex:1;min-width:0;font-size:14px;line-height:1.5}.item-info small{display:block;color:var(--muted)}.item-price{font-size:14px;font-weight:bold;white-space:nowrap}.summary-row,.total{display:flex;justify-content:space-between;gap:12px;padding:12px 0}.total{font-weight:bold;font-size:21px;border-top:1px solid var(--line);margin-top:8px;padding-top:20px}.total span:last-child{color:#785522}.note{color:var(--muted);font-size:13px;line-height:1.6}.submit{width:100%;padding:16px;background:var(--gold);color:white;border:0;border-radius:5px;cursor:pointer;font-size:16px;font-weight:bold;transition:background .2s}.submit:hover:not(:disabled){background:#785522}.submit:disabled{opacity:.6;cursor:not-allowed}.trust{text-align:center;margin-top:24px;border-top:1px solid #eee9df;padding-top:16px}.trust strong{color:#785522;font-size:14px}.empty{padding:20px 0;color:var(--muted)}footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
 @media(max-width:760px){header{padding:16px 5%}.brand{font-size:38px}.header-secure{font-size:10px}main{margin:25px auto 45px;padding:0 16px}h1{font-size:36px}.layout{grid-template-columns:1fr}.panel{padding:20px}aside.panel{position:static}.steps{gap:8px}.step-line{width:20px}}@media(max-width:420px){.fields{grid-template-columns:1fr}.brand{font-size:32px}.header-secure{display:none}}
-</style></head><body><header><a class="brand" href="index.html">Golden Lotus Art</a><span class="header-secure">Secure checkout</span></header>
+</style>
+<style id="checkout-order-list-fix">
+/* Order summary: show the complete list, not a clipped single row */
+.layout,
+aside.panel {
+  min-width: 0;
+}
+aside.panel {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+#items {
+  display: flex !important;
+  flex-direction: column !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  min-width: 0;
+}
+#items .checkout-item {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  width: 100%;
+  min-width: 0;
+  min-height: 92px;
+  height: auto !important;
+  padding: 14px 0 !important;
+  gap: 12px !important;
+  overflow: visible !important;
+  border-bottom: 1px solid #eee9df;
+}
+#items .thumb {
+  flex: 0 0 70px !important;
+  width: 70px !important;
+  height: 70px !important;
+  position: relative;
+  overflow: visible !important;
+}
+#items .thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  background: #fff;
+}
+#items .thumb.no-image {
+  display: grid;
+  place-items: center;
+  color: #98743d;
+  font: 12px Georgia, serif;
+}
+#items .item-info {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere;
+}
+#items .checkout-item-name {
+  white-space: normal !important;
+  overflow: visible !important;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+#items .checkout-variants,
+#items .checkout-unit-price {
+  display: block;
+  margin-top: 4px;
+  color: #625b50;
+  font-size: 12px;
+}
+#items .item-price {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  aside.panel {
+    position: static !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #items .checkout-item {
+    min-height: 84px;
+    gap: 10px !important;
+  }
+  #items .thumb {
+    flex-basis: 62px !important;
+    width: 62px !important;
+    height: 62px !important;
+  }
+  #items .item-price {
+    font-size: 13px;
+  }
+}
+</style>
+
+</head><body><header><a class="brand" href="index.html">Golden Lotus Art</a><span class="header-secure">Secure checkout</span></header>
 <main><a class="back" href="cart.html">← Back to cart</a><h1>Checkout</h1><p class="intro">Your handmade treasures are almost yours.</p><nav class="steps" aria-label="Checkout progress"><a href="cart.html">Cart</a><span class="step-line"></span><span class="active" aria-current="step">Information</span><span class="step-line"></span><span>Payment</span></nav><div class="layout">
 <form class="panel" id="checkout-form"><div class="section"><div class="section-heading"><span>1</span><h2>Contact Information</h2></div><div class="fields">
 <div><label for="firstName">First name *</label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
@@ -40,17 +138,79 @@ const form=document.getElementById('checkout-form'), items=document.getElementBy
 let cart=[];try{cart=JSON.parse(localStorage.getItem('goldenCartV2')||'[]')}catch(e){}
 if(!Array.isArray(cart))cart=[];
 const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+
 let sum=0;
-for(const p of cart){
-const q=Number(p.qty)||0,price=Number(p.price)||0;if(q<=0||price<0||!Number.isFinite(price))continue;
-sum+=Math.round(price*100)*q;const row=document.createElement('div');row.className='item';
-const thumb=document.createElement('div');thumb.className='thumb';const src=p.image||p.image_url||p.images?.[0];
-if(typeof src==='string'&&/^(https?:|\/|\.\/|\.\.\/)/i.test(src)){const img=document.createElement('img');img.src=src;img.alt=p.name||'Artwork';thumb.append(img)}
-const badge=document.createElement('span');badge.className='qty';badge.textContent=q;thumb.append(badge);
-const info=document.createElement('div');info.className='item-info';const name=document.createElement('div');name.textContent=p.name||p.title||'Artwork';info.append(name);
-if(Array.isArray(p.variants)&&p.variants.length){const v=document.createElement('small');v.textContent=p.variants.map(x=>`${x.name}: ${x.value}`).join(' / ');info.append(v)}
-const amount=document.createElement('span');amount.className='item-price';amount.textContent=money(Math.round(price*100)*q/100);row.append(thumb,info,amount);items.append(row)}
-subtotal.textContent=money(sum/100);total.textContent=money(sum/100);
+const renderedItems=[];
+const validItems=cart.filter(p=>{
+  if(!p || typeof p!=="object") return false;
+  const qty=Number(p.qty);
+  const price=Number(p.price);
+  return Number.isFinite(qty) && qty>0 && Number.isFinite(price) && price>=0;
+});
+
+for(const p of validItems){
+  const qty=Math.max(1,Math.floor(Number(p.qty)));
+  const price=Number(p.price);
+  const lineCents=Math.round(price*100)*qty;
+  sum+=lineCents;
+
+  const row=document.createElement('div');
+  row.className='item checkout-item';
+
+  const thumb=document.createElement('div');
+  thumb.className='thumb';
+  const imageSource=p.image||p.image_url||(Array.isArray(p.images)?p.images[0]:"");
+  if(typeof imageSource==='string' && imageSource.trim()){
+    const img=document.createElement('img');
+    img.src=imageSource;
+    img.alt=p.name||p.title||'Handmade artwork';
+    img.loading='lazy';
+    img.onerror=()=>{img.remove();thumb.classList.add('no-image');};
+    thumb.append(img);
+  }else{
+    thumb.classList.add('no-image');
+    thumb.textContent='Art';
+  }
+
+  const badge=document.createElement('span');
+  badge.className='qty';
+  badge.textContent=String(qty);
+  thumb.append(badge);
+
+  const info=document.createElement('div');
+  info.className='item-info';
+
+  const name=document.createElement('div');
+  name.className='checkout-item-name';
+  name.textContent=p.name||p.title||'Handmade artwork';
+  info.append(name);
+
+  if(Array.isArray(p.variants) && p.variants.length){
+    const variant=document.createElement('small');
+    variant.className='checkout-variants';
+    variant.textContent=p.variants
+      .map(v=>[v.name,v.value].filter(Boolean).join(': '))
+      .filter(Boolean).join(' / ');
+    info.append(variant);
+  }
+
+  const unit=document.createElement('small');
+  unit.className='checkout-unit-price';
+  unit.textContent=money(price)+' each';
+  info.append(unit);
+
+  const amount=document.createElement('span');
+  amount.className='item-price';
+  amount.textContent=money(lineCents/100);
+
+  row.append(thumb,info,amount);
+  renderedItems.push(row);
+}
+
+items.replaceChildren(...renderedItems);
+subtotal.textContent=money(sum/100);
+total.textContent=money(sum/100);
+
 const country=document.getElementById('country'),other=document.getElementById('other-country'),otherInput=document.getElementById('otherCountry');
 country.addEventListener('change',()=>{other.hidden=country.value!=='Other';otherInput.required=country.value==='Other';if(!other.hidden)otherInput.focus()});
 if(!cart.length){items.textContent='Your cart is empty.';form.querySelector('button').disabled=true}
