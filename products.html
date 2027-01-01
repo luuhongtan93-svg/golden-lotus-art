@@ -468,6 +468,9 @@ header.site-header .brand-logo span { margin-top:4px; font-size:9px !important; 
     .product-info { padding: 16px; }
     .product-info h2 { font-size: 17px; }
 }
+/* All Products — one continuous product grid */
+#all-products { min-height: 60vh; }
+#all-products .product-grid { margin-top: 38px; }
 </style>
 <link href="shared-layout.css" rel="stylesheet"/>
 <style>
@@ -1750,23 +1753,12 @@ header.site-header .shop-dropdown a:hover { background:#f5efe3; color:#98743d !i
 <div class="menu-overlay" aria-hidden="true"></div>
 <!-- ===== PRODUCT COLLECTION ===== -->
 <main>
-<section class="collection shop-intro">
-  <h1>Our Handmade Collection</h1>
-  <p>Authentic Vietnamese craftsmanship</p>
+<section class="collection shop-intro" id="all-products">
+  <h1>All Products</h1>
+  <p>Explore our complete collection of Vietnamese handmade art.</p>
   <p hidden id="emptyProducts">No products are available at the moment.</p>
   <p hidden id="catalogMessage" role="alert"></p>
-</section>
-<section class="collection product-collection" id="lacquer-paintings">
-  <h2 class="collection-heading">Lacquer Paintings</h2>
-  <div class="product-grid" id="paintingsGrid"></div>
-</section>
-<section class="collection product-collection" id="lacquer-statues">
-  <h2 class="collection-heading">Lacquer Statues</h2>
-  <div class="product-grid" id="statuesGrid"></div>
-</section>
-<section class="collection product-collection" id="traditional-artwork">
-  <h2 class="collection-heading">Traditional Artwork</h2>
-  <div class="product-grid" id="traditionalGrid"></div>
+  <div class="product-grid" id="allProductsGrid"></div>
 </section>
 </main>
 <!-- ===== FOOTER ===== -->
@@ -1811,11 +1803,8 @@ header.site-header .shop-dropdown a:hover { background:#f5efe3; color:#98743d !i
 
             "use strict";
 
-            const grids = {
-                paintings: document.getElementById("paintingsGrid"),
-                statues: document.getElementById("statuesGrid"),
-                traditional: document.getElementById("traditionalGrid")
-            };
+            // Shop mặc định hiển thị toàn bộ sản phẩm trong một danh sách.
+            const grid = document.getElementById("allProductsGrid");
 
             const empty = document.getElementById("emptyProducts");
 
@@ -1836,7 +1825,7 @@ header.site-header .shop-dropdown a:hover { background:#f5efe3; color:#98743d !i
 
                 products = products || [];
 
-                Object.values(grids).forEach(grid => grid.replaceChildren());
+                grid.replaceChildren();
 
                 const visible = products.filter(
 
@@ -1849,17 +1838,44 @@ header.site-header .shop-dropdown a:hover { background:#f5efe3; color:#98743d !i
 
                 );
 
+                // Sản phẩm mới đăng hiển thị trước. Ưu tiên timestamp tạo từ Supabase.
+                // Nếu bản ghi không có trường ngày tạo, giữ nguyên thứ tự catalog trả về.
+                const dateFields = [
+                    "created_at",
+                    "createdAt",
+                    "date_created",
+                    "published_at",
+                    "publishedAt",
+                    "created",
+                    "date"
+                ];
+
+                const getProductTime = product => {
+                    for (const field of dateFields) {
+                        const value = product && product[field];
+                        if (value !== undefined && value !== null && value !== "") {
+                            const time = Date.parse(value);
+                            if (Number.isFinite(time)) return time;
+                        }
+                    }
+                    return null;
+                };
+
+                const hasDates = visible.some(product => getProductTime(product) !== null);
+                if (hasDates) {
+                    visible.sort((a, b) => {
+                        const timeA = getProductTime(a);
+                        const timeB = getProductTime(b);
+                        if (timeA === null && timeB === null) return 0;
+                        if (timeA === null) return 1;
+                        if (timeB === null) return -1;
+                        return timeB - timeA;
+                    });
+                }
+
                 empty.hidden = visible.length !== 0;
 
                 visible.forEach(product => {
-                    const category = String(product.category || "").toLowerCase();
-                    let targetGrid = grids.traditional;
-                    if (category.includes("painting") || category.includes("picture")) {
-                        targetGrid = grids.paintings;
-                    } else if (category.includes("statue") || category.includes("sculpture") || category.includes("figurine")) {
-                        targetGrid = grids.statues;
-                    }
-
                     const card = document.createElement("article");
 
                     card.className = "product-card";
@@ -2141,7 +2157,7 @@ header.site-header .shop-dropdown a:hover { background:#f5efe3; color:#98743d !i
 
                     card.append(info);
 
-                    targetGrid.append(card);
+                    grid.append(card);
 
                 });
 
