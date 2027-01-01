@@ -975,6 +975,38 @@ header.site-header .desktop-cart-count {
       }
     </style>
 
+
+
+    <!-- ===== BRAND STORY IMAGE: SHOW FULL PRODUCT ===== -->
+    <style>
+      /* Preserve the original image proportions so the lacquer artwork is not cropped. */
+      main .brand-story .story-image {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      main .brand-story .story-image img {
+        display: block;
+        width: 100%;
+        height: auto !important;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain !important;
+        object-position: center;
+        border-radius: 2px;
+      }
+      @media (max-width: 768px) {
+        main .brand-story .story-image img {
+          width: 100%;
+          height: auto !important;
+          max-height: none;
+          object-fit: contain !important;
+        }
+      }
+    </style>
+
 </head>
 
 <body>
