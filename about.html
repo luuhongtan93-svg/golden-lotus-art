@@ -212,233 +212,121 @@
   </style>
 
   
-<style id="about-shared-header-cart">
-/* Golden Lotus Art — shared header and cart icon */
+
+<style id="golden-lotus-index-header">
+/* Match the homepage header dimensions, typography and spacing */
 header.site-header {
-  box-sizing: border-box;
   min-height: 92px;
   height: auto;
-  padding: 12px clamp(22px, 6.5vw, 100px);
+  padding: 12px clamp(28px, 6.5vw, 100px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 36px;
   position: sticky;
   top: 0;
   z-index: 1002;
   background: #f5efe3;
   border-bottom: 1px solid #e8ddc8;
 }
-header.site-header .brand-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 0 0 auto;
-  min-width: 0;
-}
+header.site-header .brand-logo { display:flex; flex-direction:column; align-items:center; gap:0; flex-shrink:0; min-width:0; }
 header.site-header .brand-logo a {
-  color: #785522;
-  font-family: "Allura", cursive;
-  font-size: 46px;
-  line-height: 1.08;
-  white-space: nowrap;
-  text-decoration: none;
+  font-family:"Allura",cursive; font-size:46px !important; line-height:1.08 !important;
+  color:#785522; text-decoration:none; white-space:nowrap; text-shadow:none !important;
 }
 header.site-header .brand-logo span {
-  margin-top: 2px;
-  color: #98743d;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 2.2px;
-  text-transform: uppercase;
+  margin-top:2px; color:#98743d; font-size:9px !important; font-weight:600;
+  letter-spacing:2.2px; text-transform:uppercase;
 }
 header.site-header .main-nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: clamp(16px, 2vw, 31px);
+  display:flex; align-items:center; justify-content:flex-end;
+  gap:clamp(18px,2.1vw,32px);
 }
 header.site-header .main-nav a {
-  color: #27241f;
-  font-family: "DM Sans", sans-serif;
-  font-size: 14px;
-  text-decoration: none;
-  white-space: nowrap;
+  color:#27241f; font-family:"DM Sans",sans-serif; font-size:14px;
+  text-decoration:none; white-space:nowrap;
 }
 header.site-header .main-nav a:hover,
-header.site-header .main-nav a.active { color: #79531f; }
-header.site-header .main-nav a.active { font-weight: 600; }
+header.site-header .main-nav a.active { color:#79531f; }
+header.site-header .main-nav a.active { font-weight:600; }
 
 header.site-header .cart-icon-svg {
-  display: block;
-  width: 23px;
-  height: 23px;
-  flex: 0 0 23px;
-  color: #785522;
+  display:block; width:23px; height:23px; flex:0 0 23px; color:#785522;
+  transition:transform .3s ease;
 }
 header.site-header .desktop-cart,
 header.site-header .mobile-cart {
-  position: relative;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  color: #785522;
-  text-decoration: none;
-  line-height: 1;
+  position:relative; align-items:center; justify-content:center; gap:5px;
+  color:#785522; text-decoration:none; line-height:1;
 }
-header.site-header .desktop-cart { display: inline-flex; }
+header.site-header .desktop-cart { display:inline-flex !important; }
+header.site-header .desktop-cart:hover .cart-icon-svg { transform:translateY(-2px); }
 header.site-header .cart-count,
 header.site-header .mobile-cart-count {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  background: #98743d;
-  color: #fff;
-  font-family: "DM Sans", sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1;
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:18px; height:18px; padding:0 4px; border-radius:50%;
+  background:#98743d; color:#fff; font-family:"DM Sans",sans-serif;
+  font-size:10px; font-weight:600; line-height:1;
 }
-.menu-toggle, .mobile-cart, .menu-close, .menu-overlay { display: none; }
+.menu-toggle,.mobile-cart,.menu-close,.menu-overlay { display:none; }
 
-@media (min-width: 851px) {
-  header.site-header .main-nav {
-    display: flex !important;
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: clamp(16px, 2vw, 31px) !important;
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    transform: none !important;
-    visibility: visible !important;
+@media (max-width:900px) {
+  header.site-header { gap:22px; }
+  header.site-header .main-nav { gap:clamp(14px,2vw,22px); }
+}
+@media (max-width:768px) {
+  header.site-header {
+    position:sticky !important; top:0; z-index:1002;
+    display:grid !important; grid-template-columns:44px minmax(0,1fr) 44px;
+    align-items:center; gap:6px !important; padding:10px 12px !important;
+    min-height:66px; background:#f5efe3;
   }
+  header.site-header .brand-logo { grid-column:2; grid-row:1; min-width:0; text-align:center; }
+  header.site-header .brand-logo a { font-size:clamp(28px,8vw,38px) !important; white-space:nowrap; }
+  header.site-header .brand-logo span { display:none; }
+  header.site-header .menu-toggle,
+  header.site-header .mobile-cart {
+    display:flex !important; align-items:center; justify-content:center;
+    width:44px; height:44px; border:0; background:none; color:#785522; cursor:pointer;
+  }
+  header.site-header .menu-toggle { grid-column:1; grid-row:1; }
+  header.site-header .mobile-cart { grid-column:3; grid-row:1; position:relative; text-decoration:none; }
+  header.site-header .mobile-cart-count { position:absolute; top:0; right:0; }
+  header.site-header .main-nav {
+    display:flex !important; position:fixed !important; top:0; left:0; bottom:0;
+    width:min(82vw,320px); height:100vh; height:100dvh;
+    background:#faf8f3; flex-direction:column !important; flex-wrap:nowrap !important;
+    justify-content:flex-start !important; align-items:stretch !important; gap:0 !important;
+    padding:24px; margin:0; transform:translateX(-105%);
+    transition:transform .25s ease; z-index:1003; overflow-y:auto; visibility:hidden;
+  }
+  header.site-header .main-nav.is-open { transform:translateX(0); visibility:visible; }
+  header.site-header .main-nav a {
+    display:block; padding:16px 4px !important; border-bottom:1px solid #e8ddc8;
+    font-size:16px !important; color:#333; text-decoration:none; white-space:normal;
+  }
+  header.site-header .main-nav a.active { color:#98743d; }
+  header.site-header .main-nav a.desktop-cart { display:none !important; }
+  header.site-header .menu-close {
+    display:block !important; align-self:flex-end; background:none; border:0;
+    font-size:32px; color:#785522; cursor:pointer; padding:0 5px;
+  }
+  .menu-overlay {
+    display:block; position:fixed; inset:0; background:rgba(0,0,0,.4);
+    z-index:1001; opacity:0; visibility:hidden; transition:opacity .25s ease,visibility .25s ease;
+  }
+  .menu-overlay.is-open { opacity:1; visibility:visible; }
+  body.menu-open { overflow:hidden; }
+}
+@media (min-width:769px) {
   header.site-header .menu-toggle,
   header.site-header .mobile-cart,
   header.site-header .menu-close,
-  header.site-header ~ .menu-overlay { display: none !important; }
-}
-@media (max-width: 850px) {
-  header.site-header {
-    display: grid !important;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    align-items: center;
-    gap: 6px !important;
-    min-height: 68px;
-    padding: 10px 12px !important;
-  }
-  header.site-header .brand-logo {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-  }
-  header.site-header .brand-logo a {
-    font-size: clamp(28px, 8vw, 38px) !important;
-  }
-  header.site-header .brand-logo span { display: none; }
-  header.site-header .menu-toggle,
-  header.site-header .mobile-cart {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    background: transparent;
-    color: #785522;
-    cursor: pointer;
-  }
-  header.site-header .menu-toggle { grid-column: 1; grid-row: 1; }
-  header.site-header .mobile-cart {
-    grid-column: 3;
-    grid-row: 1;
-    position: relative;
-  }
-  header.site-header .mobile-cart-count {
-    position: absolute;
-    top: 0;
-    right: -1px;
-  }
-  header.site-header .main-nav {
-    display: flex !important;
-    position: fixed !important;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: min(82vw, 320px);
-    height: 100vh;
-    height: 100dvh;
-    margin: 0 !important;
-    padding: 22px 24px 30px !important;
-    flex-direction: column !important;
-    flex-wrap: nowrap !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 0 !important;
-    overflow-y: auto;
-    background: #faf8f3 !important;
-    border: 0 !important;
-    box-shadow: 8px 0 28px rgba(0,0,0,.08);
-    transform: translateX(-105%);
-    visibility: hidden;
-    transition: transform .25s ease, visibility .25s ease;
-    z-index: 1003;
-  }
-  header.site-header .main-nav.is-open {
-    transform: translateX(0);
-    visibility: visible;
-  }
-  header.site-header .main-nav a {
-    display: block;
-    padding: 15px 4px !important;
-    border-bottom: 1px solid #e8ddc8;
-    color: #333;
-    font-size: 15px !important;
-    line-height: 1.5;
-    white-space: normal;
-  }
-  header.site-header .main-nav a.active { color: #98743d; }
-  header.site-header .main-nav .desktop-cart { display: none !important; }
-  header.site-header .menu-close {
-    display: block !important;
-    align-self: flex-end;
-    margin: 0 0 12px;
-    padding: 0 5px;
-    border: 0;
-    background: transparent;
-    color: #785522;
-    font-size: 32px;
-    line-height: 1;
-    cursor: pointer;
-  }
-  .menu-overlay {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 1001;
-    background: rgba(0,0,0,.38);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .25s ease, visibility .25s ease;
-  }
-  .menu-overlay.is-open { opacity: 1; visibility: visible; }
-  body.menu-open { overflow: hidden; }
-}
-@media (prefers-reduced-motion: reduce) {
-  header.site-header .main-nav, .menu-overlay { transition: none; }
+  .menu-overlay { display:none !important; }
 }
 </style>
 
+<script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -625,42 +513,36 @@ header.site-header .mobile-cart-count {
   </footer>
 
   
-<script id="about-shared-header-script">
+
+<script id="about-header-menu-sync">
 document.addEventListener("DOMContentLoaded", function () {
-  const menuButton = document.querySelector(".menu-toggle");
-  const menu = document.getElementById("mainMenu");
-  const closeButton = document.querySelector(".menu-close");
+  const button = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("mainMenu");
+  const close = document.querySelector(".menu-close");
   const overlay = document.querySelector(".menu-overlay");
 
-  if (menuButton && menu && closeButton && overlay) {
-    const setMenuOpen = (open) => {
-      menu.classList.toggle("is-open", open);
+  if (button && nav && close && overlay) {
+    const setOpen = (open) => {
+      nav.classList.toggle("is-open", open);
       overlay.classList.toggle("is-open", open);
       document.body.classList.toggle("menu-open", open);
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      button.setAttribute("aria-expanded", String(open));
     };
-    menuButton.addEventListener("click", () => setMenuOpen(!menu.classList.contains("is-open")));
-    closeButton.addEventListener("click", () => setMenuOpen(false));
-    overlay.addEventListener("click", () => setMenuOpen(false));
-    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") setMenuOpen(false);
-    });
+    button.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+    close.addEventListener("click", () => setOpen(false));
+    overlay.addEventListener("click", () => setOpen(false));
+    nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
   }
 
-  const desktopCount = document.getElementById("cart-count");
-  const mobileCount = document.getElementById("mobile-cart-count");
-  if (desktopCount && mobileCount) {
-    const syncCount = () => {
-      mobileCount.textContent = (desktopCount.textContent || "0").trim() || "0";
-    };
-    syncCount();
-    if ("MutationObserver" in window) {
-      new MutationObserver(syncCount).observe(desktopCount, {
-        childList: true, subtree: true, characterData: true
-      });
-    }
+  const desktop = document.getElementById("cart-count");
+  const mobile = document.getElementById("mobile-cart-count");
+  const sync = () => {
+    if (desktop && mobile) mobile.textContent = (desktop.textContent || "0").trim() || "0";
+  };
+  sync();
+  if (desktop && mobile && "MutationObserver" in window) {
+    new MutationObserver(sync).observe(desktop, { childList:true, subtree:true, characterData:true });
   }
 });
 </script>
