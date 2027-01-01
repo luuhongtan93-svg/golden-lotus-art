@@ -610,6 +610,56 @@ header.site-header .brand-logo span {
     .menu-overlay.is-open { display: block; }
     body.menu-open { overflow: hidden; }
 }
+
+/* Shopping cart icon in desktop navigation */
+.main-nav a.nav-cart-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    min-height: 34px;
+    color: #27241f;
+    text-decoration: none;
+}
+.main-nav a.nav-cart-link:hover,
+.main-nav a.nav-cart-link.active {
+    color: #98743d;
+}
+.nav-cart-icon {
+    display: block;
+    flex: 0 0 auto;
+}
+.nav-cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    margin-left: -3px;
+    margin-top: -13px;
+    border-radius: 999px;
+    background: #98743d;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+}
+@media (max-width: 768px) {
+    header.site-header .main-nav a.nav-cart-link {
+        justify-content: flex-start;
+        gap: 9px;
+        min-height: 48px;
+        padding: 12px 4px !important;
+        color: #333;
+    }
+    header.site-header .main-nav a.nav-cart-link .nav-cart-count {
+        margin: 0 0 0 -5px;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -640,7 +690,16 @@ header.site-header .brand-logo span {
     <a href="index.html#about">About Us</a>
     <a href="tracking.html">Track Order</a>
     <a href="index.html#contact">Contact</a>
-    <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+    <a class="nav-cart-link" href="cart.html" aria-label="Shopping cart">
+        <svg class="nav-cart-icon" width="23" height="23" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor" stroke-width="1.65"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.5L21 8H6"/>
+            <circle cx="10" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+        </svg>
+        <span class="nav-cart-count" id="cart-count">0</span>
+    </a>
 </nav>
 </header>
 <div class="menu-overlay" aria-hidden="true"></div>
