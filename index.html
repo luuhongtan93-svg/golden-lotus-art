@@ -284,9 +284,22 @@
         }
 
         main .trust-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: #98743d;
-            font-size: 32px;
-            margin-bottom: 15px;
+            margin: 0 auto 15px;
+        }
+
+        main .trust-icon svg {
+            display: block;
+            width: 30px;
+            height: 30px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.45;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         main .trust-item h3 {
@@ -571,7 +584,7 @@
                     rgba(250,248,243,.94) 36%,
                     rgba(250,248,243,.65) 55%,
                     rgba(250,248,243,0) 80%),
-                    url("images/lacquer statue collection.png");
+                    url("images/lacquer-statues-collection.webp");
             }
             main .hero h1 { font-size: 34px; }
             main .hero-description { font-size: 15px; }
@@ -900,7 +913,8 @@ header.site-header .desktop-cart-count {
         background: var(--lotus-paper);
       }
       main .trust-item { padding: 16px 12px; }
-      main .trust-icon { font-size: 27px; margin-bottom: 12px; }
+      main .trust-icon { margin-bottom: 12px; }
+      main .trust-icon svg { width: 28px; height: 28px; }
       main .trust-item h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
       main .trust-item p { max-width: 230px; margin: 0 auto; font-size: 13px; line-height: 1.7; }
 
@@ -1208,7 +1222,12 @@ header.site-header .desktop-cart-count {
 
             <div class="trust-item">
 
-                <div class="trust-icon">🌍</div>
+                <div class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9.2"/>
+                        <path d="M2.8 12h18.4M12 2.8c2.5 2.5 3.7 5.6 3.7 9.2s-1.2 6.7-3.7 9.2c-2.5-2.5-3.7-5.6-3.7-9.2S9.5 5.3 12 2.8Z"/>
+                    </svg>
+                </div>
 
                 <h3>Worldwide Shipping</h3>
 
@@ -1222,7 +1241,12 @@ header.site-header .desktop-cart-count {
 
             <div class="trust-item">
 
-                <div class="trust-icon">✦</div>
+                <div class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2.5 14.1 9.9 21.5 12l-7.4 2.1L12 21.5l-2.1-7.4L2.5 12l7.4-2.1L12 2.5Z"/>
+                        <path d="m19 2 .6 2.4L22 5l-2.4.6L19 8l-.6-2.4L16 5l2.4-.6L19 2Z"/>
+                    </svg>
+                </div>
 
                 <h3>Handcrafted in Vietnam</h3>
 
@@ -1236,7 +1260,12 @@ header.site-header .desktop-cart-count {
 
             <div class="trust-item">
 
-                <div class="trust-icon">📦</div>
+                <div class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="m3 7.5 9-4.5 9 4.5v9L12 21l-9-4.5v-9Z"/>
+                        <path d="m3.4 7.7 8.6 4.4 8.6-4.4M12 12.1V21M7.5 5.2l9 4.6"/>
+                    </svg>
+                </div>
 
                 <h3>Carefully Packed</h3>
 
@@ -1250,7 +1279,11 @@ header.site-header .desktop-cart-count {
 
             <div class="trust-item">
 
-                <div class="trust-icon">♡</div>
+                <div class="trust-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/>
+                    </svg>
+                </div>
 
                 <h3>Made with Passion</h3>
 
