@@ -692,6 +692,55 @@
  body.menu-open{overflow:hidden;}
 }
 </style>
+
+<style>
+/* ===== DESKTOP CART ICON ===== */
+header.site-header .main-nav a.desktop-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    position: relative;
+    color: #785522;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+header.site-header .main-nav a.desktop-cart svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+header.site-header .main-nav a.desktop-cart:hover svg {
+    transform: translateY(-2px);
+}
+
+header.site-header .desktop-cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 50%;
+    background: #98743d;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+/* Mobile uses the separate cart icon in the header */
+@media (max-width: 768px) {
+    header.site-header .main-nav a.desktop-cart {
+        display: none !important;
+    }
+}
+</style>
+
 </head>
 
 <body>
@@ -726,9 +775,22 @@
 <a href="#contact">
                 Contact
             </a>
-<a href="cart.html">
-                Cart (<span id="cart-count">0</span>)
-            </a>
+<a href="cart.html"
+   class="desktop-cart"
+   aria-label="Shopping cart">
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+        <circle cx="9" cy="21" r="1"/>
+        <circle cx="20" cy="21" r="1"/>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+    <span class="desktop-cart-count" id="cart-count">0</span>
+</a>
 </nav>
 </header>
 <div class="menu-overlay" aria-hidden="true"></div>
