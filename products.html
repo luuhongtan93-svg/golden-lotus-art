@@ -1564,6 +1564,81 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
 }
 </style>
 
+
+<style id="golden-lotus-equal-product-cards">
+/* Equal image frames and equal-height product cards */
+.collection .product-grid {
+    align-items: stretch !important;
+}
+
+.collection .product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+
+.collection .product-image-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 340px !important;
+    aspect-ratio: auto !important;
+    overflow: hidden !important;
+    background: #fff !important;
+}
+
+.collection .product-card img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    padding: 18px !important;
+    box-sizing: border-box !important;
+}
+
+.collection .product-info {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    flex-direction: column !important;
+}
+
+.collection .product-info h2 {
+    min-height: 2.8em !important;
+}
+
+.collection .product-info .price {
+    margin-top: auto !important;
+}
+
+@media (max-width: 900px) {
+    .collection .product-image-link {
+        height: 290px !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .collection .product-image-link {
+        height: 210px !important;
+    }
+    .collection .product-card img {
+        padding: 10px !important;
+    }
+    .collection .product-info h2 {
+        min-height: 2.7em !important;
+    }
+}
+
+@media (max-width: 360px) {
+    .collection .product-image-link {
+        height: 250px !important;
+    }
+}
+</style>
+
 </head>
 <body>
 <!-- ===== HEADER ===== -->
