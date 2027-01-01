@@ -1656,6 +1656,41 @@ html body header.site-header .mobile-cart-count {
 }
 </style>
 
+
+<style id="gla-menu-overlay-inside-header-fix">
+@media (max-width: 768px) {
+  html body header.site-header {
+    position: sticky !important;
+    z-index: 5000 !important;
+    isolation: isolate !important;
+    overflow: visible !important;
+  }
+  html body header.site-header > nav.main-nav {
+    z-index: 5003 !important;
+  }
+  html body header.site-header > .menu-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 5002 !important;
+    display: block !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    background: rgba(0,0,0,.38) !important;
+  }
+  html body header.site-header > .menu-overlay.is-open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  html body header.site-header > nav.main-nav.is-open {
+    z-index: 5003 !important;
+    pointer-events: auto !important;
+    visibility: visible !important;
+  }
+}
+</style>
+
 </head>
 <body>
     <!-- HEADER -->
@@ -1825,80 +1860,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
-<script id="gla-mobile-menu-working-script">
-(function () {
-  function initGoldenMobileMenu() {
-    var header = document.querySelector("header.site-header");
-    if (!header || header.dataset.mobileMenuReady === "true") return;
-
-    var button = header.querySelector(".menu-toggle");
-    var nav = header.querySelector("#mainMenu");
-    var closeButton = header.querySelector(".menu-close");
-    var overlay = document.querySelector(".menu-overlay");
-
-    if (!button || !nav) return;
-
-    if (!overlay) {
-      overlay = document.createElement("div");
-      overlay.className = "menu-overlay";
-      overlay.setAttribute("aria-hidden", "true");
-      header.insertAdjacentElement("afterend", overlay);
-    }
-
-    header.dataset.mobileMenuReady = "true";
-
-    function setMenuOpen(open) {
-      nav.classList.toggle("is-open", open);
-      overlay.classList.toggle("is-open", open);
-      document.body.classList.toggle("menu-open", open);
-      button.setAttribute("aria-expanded", open ? "true" : "false");
-      button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      overlay.setAttribute("aria-hidden", open ? "false" : "true");
-    }
-
-    button.addEventListener("click", function (event) {
-      event.preventDefault();
-      event.stopPropagation();
-      setMenuOpen(!nav.classList.contains("is-open"));
-    });
-
-    if (closeButton) {
-      closeButton.addEventListener("click", function (event) {
-        event.preventDefault();
-        setMenuOpen(false);
-      });
-    }
-
-    overlay.addEventListener("click", function () {
-      setMenuOpen(false);
-    });
-
-    nav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        setMenuOpen(false);
-      });
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") setMenuOpen(false);
-    });
-
-    window.addEventListener("resize", function () {
-      if (window.innerWidth > 768) setMenuOpen(false);
-    });
-
-    setMenuOpen(false);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initGoldenMobileMenu);
-  } else {
-    initGoldenMobileMenu();
-  }
-})();
-</script>
-
-
 <script id="gla-cart-badge-sync">
 (function () {
   function syncCartBadge() {
@@ -1922,6 +1883,78 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("DOMContentLoaded", syncCartBadge);
   } else {
     syncCartBadge();
+  }
+})();
+</script>
+
+
+<script id="gla-menu-overlay-inside-header-script">
+(function () {
+  function initMenu() {
+    var header = document.querySelector("header.site-header");
+    if (!header || header.dataset.glaMenuFixed === "yes") return;
+
+    var button = header.querySelector(".menu-toggle");
+    var nav = header.querySelector("#mainMenu");
+    var close = header.querySelector(".menu-close");
+    var overlay = document.querySelector(".menu-overlay");
+
+    if (!button || !nav) return;
+
+    if (!overlay) {
+      overlay = document.createElement("div");
+      overlay.className = "menu-overlay";
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    // Keep overlay and navigation inside the same stacking context on every page.
+    if (overlay.parentElement !== header) header.appendChild(overlay);
+
+    header.dataset.glaMenuFixed = "yes";
+
+    function closeMenu() {
+      nav.classList.remove("is-open");
+      overlay.classList.remove("is-open");
+      document.body.classList.remove("menu-open");
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-label", "Open menu");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+    function openMenu() {
+      nav.classList.add("is-open");
+      overlay.classList.add("is-open");
+      document.body.classList.add("menu-open");
+      button.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-label", "Close menu");
+      overlay.setAttribute("aria-hidden", "false");
+    }
+
+    button.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (nav.classList.contains("is-open")) closeMenu();
+      else openMenu();
+    });
+    if (close) close.addEventListener("click", function (e) {
+      e.preventDefault();
+      closeMenu();
+    });
+    overlay.addEventListener("click", closeMenu);
+    nav.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 768) closeMenu();
+    });
+    closeMenu();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMenu);
+  } else {
+    initMenu();
   }
 })();
 </script>
