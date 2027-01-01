@@ -941,6 +941,40 @@ header.site-header .desktop-cart-count {
       }
     </style>
 
+
+    <!-- ===== COLLECTION IMAGE FIT: SHOW THE COMPLETE ARTWORK ===== -->
+    <style>
+      main .categories .category-card img {
+        display: block;
+        width: 100%;
+        height: auto !important;
+        aspect-ratio: 4 / 5;
+        object-fit: contain !important;
+        object-position: center center;
+        padding: 10px;
+        background: #f8f6f1;
+      }
+
+      /* Keep collection cards visually consistent on tablet and mobile */
+      @media (max-width: 900px) {
+        main .categories .category-card img {
+          height: auto !important;
+          aspect-ratio: 4 / 5;
+          object-fit: contain !important;
+          padding: 8px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        main .categories .category-card img {
+          height: auto !important;
+          aspect-ratio: 4 / 5;
+          object-fit: contain !important;
+          padding: 8px;
+        }
+      }
+    </style>
+
 </head>
 
 <body>
