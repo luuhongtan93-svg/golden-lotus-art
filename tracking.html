@@ -475,6 +475,78 @@ header.site-header .desktop-cart svg { width:20px; height:20px; }
 }
 </style>
 
+
+<style id="golden-lotus-unified-cart">
+/* Unified Golden Lotus Art cart icon */
+header.site-header .cart-icon-svg {
+    display: block;
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    color: #785522;
+}
+header.site-header .desktop-cart,
+header.site-header .nav-cart-link,
+header.site-header .mobile-cart {
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #785522;
+    text-decoration: none;
+    line-height: 1;
+}
+header.site-header .desktop-cart,
+header.site-header .nav-cart-link {
+    display: inline-flex;
+}
+header.site-header .desktop-cart #cart-count,
+header.site-header .nav-cart-link #cart-count,
+header.site-header .mobile-cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #98743d;
+    color: #fff;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+}
+header.site-header .mobile-cart-count {
+    position: absolute;
+    top: 0;
+    right: -2px;
+}
+@media (min-width: 851px) {
+    header.site-header .menu-toggle,
+    header.site-header .mobile-cart,
+    header.site-header .menu-close,
+    .menu-overlay { display: none !important; }
+}
+@media (max-width: 850px) {
+    header.site-header .mobile-cart {
+        display: inline-flex !important;
+        width: 44px;
+        height: 44px;
+    }
+    header.site-header .mobile-cart .cart-icon-svg {
+        width: 24px;
+        height: 24px;
+    }
+    header.site-header .main-nav .desktop-cart,
+    header.site-header .main-nav .nav-cart-link {
+        display: none !important;
+    }
+}
+</style>
+
 </head>
 
 
@@ -491,12 +563,15 @@ header.site-header .desktop-cart svg { width:20px; height:20px; }
             </svg>
         </button>
         <a class="mobile-cart" href="cart.html" aria-label="Shopping cart">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                 stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <path d="M4 8h16l1 13H3L4 8Z M8 9V6a4 4 0 0 1 8 0v3"/>
-            </svg>
-            <span class="mobile-cart-count" id="mobile-cart-count">0</span>
-        </a>
+        <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+     stroke-linejoin="round" aria-hidden="true">
+    <circle cx="9" cy="21" r="1"/>
+    <circle cx="20" cy="21" r="1"/>
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+</svg>
+        <span class="mobile-cart-count" id="mobile-cart-count">0</span>
+    </a>
         <div class="brand-logo">
             <a href="index.html">Golden Lotus Art</a>
             <span>Handcrafted in Vietnam</span>
@@ -509,15 +584,15 @@ header.site-header .desktop-cart svg { width:20px; height:20px; }
             <a aria-current="page" class="active" href="tracking.html">Track Order</a>
             <a href="index.html#contact">Contact</a>
             <a class="desktop-cart" href="cart.html" aria-label="Shopping cart">
-                <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
-                     stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="9" cy="21" r="1"/>
-                    <circle cx="20" cy="21" r="1"/>
-                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
-                </svg>
-                <span id="cart-count">0</span>
-            </a>
+        <svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+     stroke-linejoin="round" aria-hidden="true">
+    <circle cx="9" cy="21" r="1"/>
+    <circle cx="20" cy="21" r="1"/>
+    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+</svg>
+        <span class="cart-count" id="cart-count">0</span>
+    </a>
         </nav>
     </header>
     <div class="menu-overlay" aria-hidden="true"></div>
@@ -734,6 +809,26 @@ document.addEventListener("DOMContentLoaded", () => {
     updateBadge();
     if (desktopCount && mobileCount && "MutationObserver" in window) {
         new MutationObserver(updateBadge).observe(desktopCount, {
+            childList: true, subtree: true, characterData: true
+        });
+    }
+});
+</script>
+
+
+<script id="golden-lotus-cart-count-sync">
+document.addEventListener("DOMContentLoaded", function () {
+    const desktopCount = document.getElementById("cart-count");
+    const mobileCount = document.getElementById("mobile-cart-count");
+    if (!desktopCount || !mobileCount) return;
+
+    const syncCartCount = () => {
+        mobileCount.textContent = (desktopCount.textContent || "0").trim() || "0";
+    };
+    syncCartCount();
+
+    if ("MutationObserver" in window) {
+        new MutationObserver(syncCartCount).observe(desktopCount, {
             childList: true, subtree: true, characterData: true
         });
     }
