@@ -546,7 +546,7 @@
                 rgba(250,248,243,.48) 50%,
                 rgba(250,248,243,.08) 66%,
                 rgba(250,248,243,0) 78%),
-                url("images/lacquer-statues-collection.webp");
+                url("images/vietnamese-lacquer-ao-dai-statues-luxury-hero.webp");
             background-position: center;
         }
         main .hero-content { max-width: 520px; }
@@ -584,7 +584,7 @@
                     rgba(250,248,243,.94) 36%,
                     rgba(250,248,243,.65) 55%,
                     rgba(250,248,243,0) 80%),
-                    url("images/lacquer-statues-collection.webp");
+                    url("images/vietnamese-lacquer-ao-dai-statues-luxury-hero.webp");
             }
             main .hero h1 { font-size: 34px; }
             main .hero-description { font-size: 15px; }
@@ -639,7 +639,7 @@
       rgba(250,248,243,.90) 37%,
       rgba(250,248,243,.45) 52%,
       rgba(250,248,243,0) 70%),
-      url("images/lacquer-statues-collection.webp") !important;
+      url("images/vietnamese-lacquer-ao-dai-statues-luxury-hero.webp") !important;
     background-size: cover !important;
     background-position: center bottom !important;
     background-repeat: no-repeat !important;
@@ -1810,6 +1810,119 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
 @media(max-width:900px){footer.gla-unified-footer .footer-container{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}footer.gla-unified-footer .footer-brand{grid-column:1/-1!important}}
 @media(max-width:560px){footer.gla-unified-footer{margin-top:42px!important;padding:42px 22px 18px!important}footer.gla-unified-footer .footer-container{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:25px 16px!important}footer.gla-unified-footer .footer-brand h2{font-size:38px!important}footer.gla-unified-footer .footer-column h3{margin-bottom:14px!important;font-size:15px!important}footer.gla-unified-footer .footer-column a,footer.gla-unified-footer .footer-column p,footer.gla-unified-footer .footer-brand p{font-size:12px!important;overflow-wrap:anywhere}footer.gla-unified-footer .footer-bottom{margin-top:26px!important;padding-top:16px!important}footer.gla-unified-footer .footer-bottom p{font-size:11px!important}}
 </style>
+
+<style id="gla-hero-clear-minimal-final">
+/* Clear, minimal homepage hero — no blur and no white gradient overlay */
+html body main .hero {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: clamp(500px, 43vw, 610px) !important;
+  padding: clamp(48px, 7vw, 86px) clamp(24px, 7.5vw, 112px) !important;
+  background-color: #f5efe3 !important;
+  background-image: url("images/vietnamese-lacquer-ao-dai-statues-luxury-hero.webp") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  filter: none !important;
+}
+html body main .hero::before,
+html body main .hero::after {
+  content: none !important;
+  display: none !important;
+}
+html body main .hero-content {
+  position: relative !important;
+  z-index: 1 !important;
+  width: min(42%, 470px) !important;
+  max-width: 470px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  filter: none !important;
+}
+html body main .hero-label {
+  margin: 0 0 16px !important;
+  color: #79531f !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2.4px !important;
+  line-height: 1.5 !important;
+}
+html body main .hero h1 {
+  max-width: 430px !important;
+  margin: 0 0 14px !important;
+  color: #29251f !important;
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-size: clamp(40px, 4.1vw, 56px) !important;
+  font-weight: 500 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.5px !important;
+}
+html body main .hero-description {
+  max-width: 360px !important;
+  margin: 0 0 24px !important;
+  color: #403a31 !important;
+  font-size: 16px !important;
+  line-height: 1.6 !important;
+}
+html body main .hero-button {
+  min-height: 48px !important;
+  padding: 14px 22px !important;
+  gap: 16px !important;
+  background: #79531f !important;
+  border-radius: 2px !important;
+  color: #fff !important;
+  font-size: 14px !important;
+}
+@media (max-width: 900px) and (min-width: 769px) {
+  html body main .hero {
+    background-position: 58% center !important;
+  }
+  html body main .hero-content {
+    width: 45% !important;
+  }
+}
+@media (max-width: 768px) {
+  html body main .hero {
+    min-height: 520px !important;
+    align-items: flex-start !important;
+    padding: 42px 24px 250px !important;
+    background-position: 58% bottom !important;
+    background-size: auto 100% !important;
+  }
+  html body main .hero-content {
+    width: 100% !important;
+    max-width: 340px !important;
+  }
+  html body main .hero-label {
+    margin-bottom: 12px !important;
+    font-size: 10px !important;
+    letter-spacing: 1.8px !important;
+  }
+  html body main .hero h1 {
+    max-width: 310px !important;
+    margin-bottom: 10px !important;
+    font-size: clamp(34px, 9vw, 42px) !important;
+    line-height: 1.1 !important;
+  }
+  html body main .hero-description {
+    margin-bottom: 18px !important;
+    font-size: 14px !important;
+  }
+  html body main .hero-button {
+    min-height: 44px !important;
+    padding: 12px 17px !important;
+    font-size: 13px !important;
+  }
+}
+@media (max-width: 390px) {
+  html body main .hero {
+    min-height: 490px !important;
+    padding: 34px 18px 225px !important;
+  }
+}
+</style>
+
 </head>
 
 <body>
@@ -1868,21 +1981,15 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
 
             <div class="hero-content">
 
-                <p class="hero-label">
-                    VIETNAMESE HERITAGE • HANDMADE ART
-                </p>
+                <p class="hero-label">VIETNAMESE LACQUER ART</p>
 
-                <h1>
-                    The Beauty of Vietnamese Lacquer Art
-                </h1>
+                <h1>Timeless Beauty.</h1>
 
-                <p class="hero-description">
-                    Timeless craftsmanship, authentic Vietnamese heritage, and unique handmade pieces for your home.
-                </p>
+                <p class="hero-description">Handcrafted in Vietnam.</p>
 
                 <a href="products.html" class="hero-button">
-                    Explore Our Collection
-                    <span>→</span>
+                    Explore Collection
+                    <span aria-hidden="true">→</span>
                 </a>
 
             </div>
