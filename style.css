@@ -121,14 +121,8 @@ header nav a:hover {
     align-items: center;
     padding: 80px 10%;
 
-    background:
-        linear-gradient(
-            to right,
-            rgba(250, 248, 243, 0.98) 0%,
-            rgba(250, 248, 243, 0.90) 35%,
-            rgba(250, 248, 243, 0.05) 100%
-        ),
-        url("images/lacquer-statues-collection.webp");
+    background-image: url("images/vietnamese-lacquer-ao-dai-statues-luxury-hero.webp");
+    background-color: #faf8f3;
 
     background-size: cover;
     background-position: center;
@@ -841,4 +835,54 @@ footer.footer .footer-bottom p {
         margin-top: 30px;
     }
 
+}
+
+/* ===== GOLDEN LOTUS ART - HERO IMAGE CLEAR / NO FADE ===== */
+.hero {
+    background-image: url("images/vietnamese-lacquer-ao-dai-statues-luxury-hero.webp") !important;
+    background-color: #faf8f3;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center center;
+}
+
+.hero::before,
+.hero::after {
+    background: transparent !important;
+    opacity: 0 !important;
+}
+
+.hero-content {
+    max-width: 560px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 4.5vw, 64px);
+    line-height: 1.12;
+    margin: 16px 0;
+}
+
+.hero p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        min-height: 520px;
+        padding: 40px 7%;
+        background-position: 62% center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 44px);
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
 }
