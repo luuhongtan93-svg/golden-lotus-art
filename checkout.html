@@ -6,13 +6,25 @@
 :root{--gold:#98743d;--dark:#27241f;--line:#e8ddc8;--cream:#faf8f3;--muted:#625b50}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--dark);font-family:Arial,sans-serif}
 header{padding:22px 6%;background:#f5efe3;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
-.brand{font-family:Allura,cursive;font-size:48px;color:#785522;text-decoration:none;line-height:1.2}.header-secure{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+.brand{display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Allura,cursive;font-size:48px;color:#785522;text-decoration:none;line-height:1.05;white-space:nowrap}.header-secure{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
 main{max-width:1220px;margin:40px auto 70px;padding:0 24px}h1{font:48px Georgia,serif;text-align:center;margin:30px 0 10px}h2{font:28px Georgia,serif;margin:0 0 22px}
 .back{color:#785522;text-decoration:none;font-size:14px}.back:hover{text-decoration:underline}.intro{text-align:center;color:var(--muted);font-size:14px;margin-bottom:28px}
 .steps{display:flex;justify-content:center;align-items:center;gap:12px;margin:25px auto 35px;font-size:13px;color:var(--muted)}.steps a{color:inherit;text-decoration:none}.steps .active{color:#785522;font-weight:bold}.step-line{width:34px;height:1px;background:#cfc5b5}
 .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:28px;align-items:start}.panel{background:white;border:1px solid var(--line);padding:32px;border-radius:10px;box-shadow:0 8px 24px rgba(65,48,23,.04)}aside.panel{position:sticky;top:24px}
 label{display:block;font-size:14px;margin:0 0 8px}input,select,textarea{width:100%;padding:14px;border:1px solid #cfc5b5;border-radius:5px;background:white;font:16px Arial;margin-bottom:18px;color:var(--dark)}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.full{grid-column:1/-1}.section-heading{display:flex;align-items:center;gap:10px}.section-heading span{display:grid;place-items:center;width:29px;height:29px;border:1px solid var(--line);border-radius:50%;color:var(--gold);font:15px Arial}.section-heading h2{margin:0;font-size:25px}.section{margin-bottom:28px}.section .fields{margin-top:22px}.item{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #eee9df}.thumb{position:relative;flex:0 0 70px;height:70px;border:1px solid var(--line);border-radius:7px;background:#f5efe3}.thumb img{width:100%;height:100%;object-fit:cover;border-radius:7px}.qty{position:absolute;top:-8px;right:-8px;background:var(--gold);color:white;border-radius:20px;min-width:23px;height:23px;display:grid;place-items:center;font-size:12px}.item-info{flex:1;min-width:0;font-size:14px;line-height:1.5}.item-info small{display:block;color:var(--muted)}.item-price{font-size:14px;font-weight:bold;white-space:nowrap}.summary-row,.total{display:flex;justify-content:space-between;gap:12px;padding:12px 0}.total{font-weight:bold;font-size:21px;border-top:1px solid var(--line);margin-top:8px;padding-top:20px}.total span:last-child{color:#785522}.note{color:var(--muted);font-size:13px;line-height:1.6}.submit{width:100%;padding:16px;background:var(--gold);color:white;border:0;border-radius:5px;cursor:pointer;font-size:16px;font-weight:bold;transition:background .2s}.submit:hover:not(:disabled){background:#785522}.submit:disabled{opacity:.6;cursor:not-allowed}.trust{text-align:center;margin-top:24px;border-top:1px solid #eee9df;padding-top:16px}.trust strong{color:#785522;font-size:14px}.empty{padding:20px 0;color:var(--muted)}footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
 @media(max-width:760px){header{padding:16px 5%}.brand{font-size:38px}.header-secure{font-size:10px}main{margin:25px auto 45px;padding:0 16px}h1{font-size:36px}.layout{grid-template-columns:1fr}.panel{padding:20px}aside.panel{position:static}.steps{gap:8px}.step-line{width:20px}}@media(max-width:420px){.fields{grid-template-columns:1fr}.brand{font-size:32px}.header-secure{display:none}}
+
+.brand .brand-name{font-family:Allura,cursive;font-size:48px;font-weight:400;line-height:1.05;color:#785522}
+.brand .brand-tagline{font-family:Arial,sans-serif;font-size:9px;font-weight:600;letter-spacing:3.5px;line-height:1.5;color:#79531f;text-transform:uppercase}
+@media(max-width:760px){
+  .brand .brand-name{font-size:38px}
+  .brand .brand-tagline{font-size:8px;letter-spacing:2.8px}
+}
+@media(max-width:420px){
+  .brand .brand-name{font-size:32px}
+  .brand .brand-tagline{font-size:7px;letter-spacing:2.2px}
+}
+
 </style>
 <style id="checkout-order-list-fix">
 /* Order summary: show the complete list, not a clipped single row */
@@ -124,7 +136,13 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
 @media(max-width:900px){footer.gla-unified-footer .footer-container{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}footer.gla-unified-footer .footer-brand{grid-column:1/-1!important}}
 @media(max-width:560px){footer.gla-unified-footer{margin-top:42px!important;padding:42px 22px 18px!important}footer.gla-unified-footer .footer-container{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:25px 16px!important}footer.gla-unified-footer .footer-brand h2{font-size:38px!important}footer.gla-unified-footer .footer-column h3{margin-bottom:14px!important;font-size:15px!important}footer.gla-unified-footer .footer-column a,footer.gla-unified-footer .footer-column p,footer.gla-unified-footer .footer-brand p{font-size:12px!important;overflow-wrap:anywhere}footer.gla-unified-footer .footer-bottom{margin-top:26px!important;padding-top:16px!important}footer.gla-unified-footer .footer-bottom p{font-size:11px!important}}
 </style>
-</head><body><header><a class="brand" href="index.html">Golden Lotus Art</a><span class="header-secure">Secure checkout</span></header>
+</head><body><header>
+  <a class="brand" href="index.html" aria-label="Golden Lotus Art – Handcrafted in Vietnam">
+    <span class="brand-name">Golden Lotus Art</span>
+    <span class="brand-tagline">HANDCRAFTED IN VIETNAM</span>
+  </a>
+  <span class="header-secure">Secure checkout</span>
+</header>
 <main><a class="back" href="cart.html">← Back to cart</a><h1>Checkout</h1><p class="intro">Your handmade treasures are almost yours.</p><nav class="steps" aria-label="Checkout progress"><a href="cart.html">Cart</a><span class="step-line"></span><span class="active" aria-current="step">Information</span><span class="step-line"></span><span>Payment</span></nav><div class="layout">
 <form class="panel" id="checkout-form"><div class="section"><div class="section-heading"><span>1</span><h2>Contact Information</h2></div><div class="fields">
 <div><label for="firstName">First name *</label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
