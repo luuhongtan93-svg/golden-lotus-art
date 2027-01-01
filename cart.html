@@ -491,40 +491,232 @@
 @media(max-width:600px){ #cart-items .cart-item { gap:12px; padding:12px; } #cart-items .cart-image { width:80px; height:80px; } }
 </style>
     <link rel="stylesheet" href="shared-layout.css">
+
+<style>
+/* Golden Lotus Art shared responsive header/footer */
+@media (max-width: 850px) {
+    header.site-header {
+        position: sticky !important;
+        top: 0;
+        z-index: 1002;
+        display: grid !important;
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        align-items: center;
+        gap: 6px !important;
+        min-height: 68px;
+        height: auto;
+        padding: 10px 14px !important;
+        background: #f5efe3;
+        border-bottom: 1px solid #e8ddc8;
+    }
+    header.site-header .brand-logo {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+        min-width: 0;
+        text-align: center;
+    }
+    header.site-header .brand-logo a {
+        font-family: 'Allura', cursive;
+        font-size: clamp(29px, 7.5vw, 39px) !important;
+        line-height: 1.05;
+        white-space: nowrap;
+    }
+    header.site-header .brand-logo span { display: none; }
+    .menu-toggle, .mobile-cart {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #785522;
+        cursor: pointer;
+    }
+    .menu-toggle { grid-column: 1; grid-row: 1; }
+    .mobile-cart {
+        grid-column: 3;
+        grid-row: 1;
+        position: relative;
+        text-decoration: none;
+    }
+    .mobile-cart-count {
+        position: absolute;
+        top: 1px;
+        right: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 3px;
+        border-radius: 50%;
+        background: #98743d;
+        color: #fff;
+        font-size: 10px;
+        line-height: 1;
+    }
+    header.site-header .main-nav {
+        display: flex !important;
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(82vw, 320px);
+        height: 100vh;
+        height: 100dvh;
+        margin: 0;
+        padding: 22px 24px 30px !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+        gap: 0 !important;
+        overflow-y: auto;
+        background: #faf8f3;
+        border: 0;
+        box-shadow: 8px 0 28px rgba(0,0,0,.08);
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform .25s ease, visibility .25s ease;
+        z-index: 1003;
+    }
+    header.site-header .main-nav.is-open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+    header.site-header .main-nav a {
+        display: block;
+        padding: 15px 4px !important;
+        border-bottom: 1px solid #e8ddc8;
+        color: #333;
+        font-size: 15px !important;
+        line-height: 1.5;
+        white-space: normal;
+    }
+    header.site-header .main-nav a.active { color: #98743d; }
+    header.site-header .main-nav a.desktop-cart { display: none !important; }
+    .menu-close {
+        display: block !important;
+        align-self: flex-end;
+        margin: 0 0 12px;
+        padding: 0 5px;
+        border: 0;
+        background: transparent;
+        color: #785522;
+        font-size: 32px;
+        line-height: 1;
+        cursor: pointer;
+    }
+    .menu-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 1001;
+        background: rgba(0,0,0,.38);
+    }
+    .menu-overlay.is-open { display: block; }
+    body.menu-open { overflow: hidden; }
+
+    .cart-page { padding: 38px 5%; }
+    .cart-page > h1 { font-size: clamp(29px, 7vw, 36px); }
+    .cart-subtitle { margin-bottom: 28px; font-size: 14px; }
+    .cart-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    #cart-items { gap: 14px; }
+    #cart-items .cart-item {
+        align-items: flex-start;
+        gap: 13px;
+        padding: 13px;
+        min-width: 0;
+    }
+    #cart-items .cart-image {
+        width: clamp(76px, 23vw, 105px);
+        height: clamp(76px, 23vw, 105px);
+        flex: 0 0 auto;
+        object-fit: contain;
+        background: #fff;
+    }
+    #cart-items .cart-details { min-width: 0; }
+    #cart-items .cart-details h3 { font-size: 15px; line-height: 1.4; }
+    #cart-items .cart-details p { font-size: 13px; overflow-wrap: anywhere; }
+    #cart-items .cart-controls { flex-wrap: wrap; gap: 8px; }
+    .order-summary { padding: 19px; }
+    .summary-row { align-items: flex-start; font-size: 14px; }
+    .checkout-btn { min-height: 48px; display: flex; align-items: center; justify-content: center; }
+    footer.footer { padding: 44px 6% 20px; }
+    footer .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 18px;
+    }
+    footer .footer-brand { grid-column: 1 / -1; }
+    footer h3 { font-size: 14px; }
+    footer p, footer a { font-size: 12px; overflow-wrap: anywhere; }
+}
+@media (max-width: 560px) {
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .cart-page { padding: 30px 4% 42px; }
+    .cart-page > h1 { font-size: 30px; }
+    #cart-items .cart-item { gap: 10px; padding: 10px; }
+    #cart-items .cart-image { width: 74px; height: 74px; }
+    #cart-items .cart-details h3 { font-size: 14px; }
+    .order-summary { padding: 16px; }
+    .summary-row { gap: 8px; }
+    footer .footer-container { gap: 22px 14px; }
+    footer .footer-brand h2 { font-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    header.site-header .main-nav { transition: none; }
+}
+</style>
+
 </head>
 <body>
     <!-- HEADER -->
 
     <header class="site-header">
-<div class="brand-logo">
-<a href="index.html">
-                Golden Lotus Art
+        <button class="menu-toggle" type="button" aria-label="Open menu"
+                aria-expanded="false" aria-controls="mainMenu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+        </button>
+
+        <a class="mobile-cart" href="cart.html" aria-label="Shopping cart">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M4 8h16l1 13H3L4 8Z M8 9V6a4 4 0 0 1 8 0v3"/>
+            </svg>
+            <span class="mobile-cart-count" id="mobile-cart-count">0</span>
+        </a>
+
+        <div class="brand-logo">
+            <a href="index.html">Golden Lotus Art</a>
+            <span>Handcrafted in Vietnam</span>
+        </div>
+
+        <nav id="mainMenu" aria-label="Main navigation" class="main-nav">
+            <button class="menu-close" type="button" aria-label="Close menu">&times;</button>
+            <a href="index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="about.html">About Us</a>
+            <a href="tracking.html">Track Order</a>
+            <a href="index.html#contact">Contact</a>
+            <a aria-current="page" class="active desktop-cart" href="cart.html" aria-label="Shopping cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span class="desktop-cart-count" id="cart-count">0</span>
             </a>
-<span>
-                Handcrafted in Vietnam
-            </span>
-</div>
-<nav aria-label="Main navigation" class="main-nav">
-<a href="index.html">
-                Home
-            </a>
-<a href="products.html">
-                Shop
-            </a>
-<a href="about.html">
-                About Us
-            </a>
-<a href="tracking.html">
-                Track Order
-            </a>
-<a href="index.html#contact">
-                Contact
-            </a>
-<a aria-current="page" class="active" href="cart.html">
-                Cart (<span id="cart-count">0</span>)
-            </a>
-</nav>
-</header>
+        </nav>
+    </header>
+    <div class="menu-overlay" aria-hidden="true"></div>
 
 
 <main class="cart-page">
@@ -563,6 +755,7 @@
 <h3>Quick Links</h3>
 <a href="index.html">Home</a>
 <a href="products.html">Shop</a>
+<a href="about.html">About Us</a>
 <a href="tracking.html">Track Your Order</a>
 <a href="cart.html">Shopping Cart</a>
 </div>
@@ -589,11 +782,56 @@
 </div>
 <div class="footer-bottom">
 <p>
-                © 2026 Golden Lotus Art.
+                © 2027 Golden Lotus Art.
                 All rights reserved.
             </p>
 </div>
 </footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const menuButton = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#mainMenu");
+    const overlay = document.querySelector(".menu-overlay");
+    const closeButton = document.querySelector(".menu-close");
+
+    if (menuButton && menu && overlay && closeButton) {
+        const setMenuOpen = (open) => {
+            menu.classList.toggle("is-open", open);
+            overlay.classList.toggle("is-open", open);
+            document.body.classList.toggle("menu-open", open);
+            menuButton.setAttribute("aria-expanded", String(open));
+            menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        };
+        menuButton.addEventListener("click", () =>
+            setMenuOpen(!menu.classList.contains("is-open"))
+        );
+        closeButton.addEventListener("click", () => setMenuOpen(false));
+        overlay.addEventListener("click", () => setMenuOpen(false));
+        menu.querySelectorAll("a").forEach(link =>
+            link.addEventListener("click", () => setMenuOpen(false))
+        );
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") setMenuOpen(false);
+        });
+    }
+
+    const desktopCount = document.getElementById("cart-count");
+    const mobileCount = document.getElementById("mobile-cart-count");
+    const updateBadge = () => {
+        if (desktopCount && mobileCount) {
+            mobileCount.textContent = desktopCount.textContent.trim() || "0";
+        }
+    };
+    updateBadge();
+    if (desktopCount && mobileCount) {
+        new MutationObserver(updateBadge).observe(desktopCount, {
+            childList: true, subtree: true, characterData: true
+        });
+    }
+});
+</script>
 
 </body>
 
