@@ -1637,6 +1637,46 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
         height: 250px !important;
     }
 }
+
+html { scroll-behavior:smooth; }
+[id] { scroll-margin-top:110px; }
+/* ===== SHOP COLLECTION DROPDOWN ===== */
+header.site-header .nav-dropdown { position:relative; display:inline-flex; align-items:center; }
+header.site-header .shop-dropdown {
+  display:none; position:absolute; top:100%; left:-18px; min-width:220px;
+  padding:10px 0; background:#fffdf8; border:1px solid #e8ddc8;
+  box-shadow:0 12px 28px rgba(45,35,20,.12); z-index:6000;
+}
+header.site-header .nav-dropdown:hover .shop-dropdown,
+header.site-header .nav-dropdown:focus-within .shop-dropdown { display:block; }
+header.site-header .shop-dropdown a {
+  display:block !important; padding:11px 18px !important; margin:0 !important;
+  color:#292520 !important; font-size:13px !important; line-height:1.4 !important;
+  white-space:nowrap !important; text-decoration:none !important;
+}
+header.site-header .shop-dropdown a:hover { background:#f5efe3; color:#98743d !important; }
+.collection-heading {
+  margin:0 0 30px; color:#27241f; font-family:'Playfair Display',Georgia,serif;
+  font-size:36px; font-weight:500; text-align:center;
+}
+.product-collection { scroll-margin-top:110px; min-height:0; padding-top:45px; padding-bottom:55px; }
+.product-collection + .product-collection { border-top:1px solid #eee7da; }
+@media(max-width:768px) {
+  header.site-header .nav-dropdown { display:block; width:100%; }
+  header.site-header .nav-dropdown > .nav-shop-link {
+    display:block !important; width:100%; padding:15px 4px !important;
+    border-bottom:1px solid #e8ddc8 !important;
+  }
+  header.site-header .shop-dropdown {
+    display:block; position:static; min-width:0; padding:2px 0 8px 14px;
+    border:0; box-shadow:none; background:transparent;
+  }
+  header.site-header .shop-dropdown a {
+    padding:10px 8px !important; border-bottom:0 !important;
+    color:#74664f !important; white-space:normal !important;
+  }
+  .collection-heading { font-size:28px; }
+}
 </style>
 
 </head>
@@ -1667,7 +1707,14 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
   <nav id="mainMenu" aria-label="Main navigation" class="main-nav">
     <button class="menu-close" type="button" aria-label="Close menu">&times;</button>
     <a href="index.html">Home</a>
-      <a href="products.html" class="active" aria-current="page">Shop</a>
+      <div class="nav-dropdown">
+        <a href="products.html" class="active nav-shop-link" aria-current="page">Shop</a>
+        <div class="shop-dropdown" aria-label="Shop collections">
+          <a href="products.html#lacquer-paintings">Lacquer Paintings</a>
+          <a href="products.html#lacquer-statues">Lacquer Statues</a>
+          <a href="products.html#traditional-artwork">Traditional Artwork</a>
+        </div>
+      </div>
       <a href="about.html">About Us</a>
       <a href="tracking.html">Track Order</a>
       <a href="contact.html">Contact</a>
@@ -1686,18 +1733,23 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
 <div class="menu-overlay" aria-hidden="true"></div>
 <!-- ===== PRODUCT COLLECTION ===== -->
 <main>
-<section class="collection">
-<h1>Our Handmade Collection</h1>
-<p>
-                Authentic Vietnamese craftsmanship
-            </p>
-<div class="product-grid" id="productGrid">
-</div>
-<p hidden="" id="emptyProducts">
-                No products are available at the moment.
-            </p>
-<p hidden="" id="catalogMessage" role="alert">
-</p>
+<section class="collection shop-intro">
+  <h1>Our Handmade Collection</h1>
+  <p>Authentic Vietnamese craftsmanship</p>
+  <p hidden id="emptyProducts">No products are available at the moment.</p>
+  <p hidden id="catalogMessage" role="alert"></p>
+</section>
+<section class="collection product-collection" id="lacquer-paintings">
+  <h2 class="collection-heading">Lacquer Paintings</h2>
+  <div class="product-grid" id="paintingsGrid"></div>
+</section>
+<section class="collection product-collection" id="lacquer-statues">
+  <h2 class="collection-heading">Lacquer Statues</h2>
+  <div class="product-grid" id="statuesGrid"></div>
+</section>
+<section class="collection product-collection" id="traditional-artwork">
+  <h2 class="collection-heading">Traditional Artwork</h2>
+  <div class="product-grid" id="traditionalGrid"></div>
 </section>
 </main>
 <!-- ===== FOOTER ===== -->
@@ -1742,7 +1794,11 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
 
             "use strict";
 
-            const grid = document.getElementById("productGrid");
+            const grids = {
+                paintings: document.getElementById("paintingsGrid"),
+                statues: document.getElementById("statuesGrid"),
+                traditional: document.getElementById("traditionalGrid")
+            };
 
             const empty = document.getElementById("emptyProducts");
 
@@ -1763,7 +1819,7 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
 
                 products = products || [];
 
-                grid.replaceChildren();
+                Object.values(grids).forEach(grid => grid.replaceChildren());
 
                 const visible = products.filter(
 
@@ -1779,6 +1835,13 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
                 empty.hidden = visible.length !== 0;
 
                 visible.forEach(product => {
+                    const category = String(product.category || "").toLowerCase();
+                    let targetGrid = grids.traditional;
+                    if (category.includes("painting") || category.includes("picture")) {
+                        targetGrid = grids.paintings;
+                    } else if (category.includes("statue") || category.includes("sculpture") || category.includes("figurine")) {
+                        targetGrid = grids.statues;
+                    }
 
                     const card = document.createElement("article");
 
@@ -2061,7 +2124,7 @@ footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!impo
 
                     card.append(info);
 
-                    grid.append(card);
+                    targetGrid.append(card);
 
                 });
 
