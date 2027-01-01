@@ -1437,6 +1437,19 @@ html body header.site-header .mobile-cart-count {
 }
 </style>
 
+<style id="gla-unified-footer-style">
+footer.gla-unified-footer{display:block!important;width:100%!important;margin:60px 0 0!important;padding:58px max(6%,calc((100% - 1400px)/2)) 22px!important;background:#27241f!important;color:#f4f0e8!important;text-align:left!important;box-sizing:border-box!important}
+footer.gla-unified-footer .footer-container{display:grid!important;grid-template-columns:1.45fr 1fr 1fr 1.15fr!important;gap:clamp(24px,4vw,54px)!important;width:100%!important;max-width:1400px!important;margin:0 auto!important;text-align:left!important;align-items:start!important}
+footer.gla-unified-footer .footer-brand h2{margin:0 0 20px!important;color:#d3ad6c!important;font-family:'Allura',cursive!important;font-size:44px!important;font-weight:400!important;line-height:1.1!important}
+footer.gla-unified-footer .footer-column h3{margin:2px 0 22px!important;color:#d3ad6c!important;font-size:17px!important;font-weight:600!important}
+footer.gla-unified-footer .footer-brand p,footer.gla-unified-footer .footer-column p{margin:0 0 11px!important;color:#e0ddd6!important;font-size:14px!important;line-height:1.75!important}
+footer.gla-unified-footer .footer-column a{display:block!important;width:fit-content;margin:0 0 10px!important;color:#e0ddd6!important;font-size:14px!important;line-height:1.65!important;text-decoration:none!important;transition:color .2s ease}
+footer.gla-unified-footer .footer-column a:hover{color:#d3ad6c!important}
+footer.gla-unified-footer .footer-bottom{width:100%!important;max-width:1400px!important;margin:34px auto 0!important;padding:20px 0 0!important;border-top:1px solid rgba(211,173,108,.42)!important;text-align:center!important}
+footer.gla-unified-footer .footer-bottom p{margin:0!important;color:#e0ddd6!important;font-size:13px!important;line-height:1.7!important}
+@media(max-width:900px){footer.gla-unified-footer .footer-container{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:28px 24px!important}footer.gla-unified-footer .footer-brand{grid-column:1/-1!important}}
+@media(max-width:560px){footer.gla-unified-footer{margin-top:42px!important;padding:42px 22px 18px!important}footer.gla-unified-footer .footer-container{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:25px 16px!important}footer.gla-unified-footer .footer-brand h2{font-size:38px!important}footer.gla-unified-footer .footer-column h3{margin-bottom:14px!important;font-size:15px!important}footer.gla-unified-footer .footer-column a,footer.gla-unified-footer .footer-column p,footer.gla-unified-footer .footer-brand p{font-size:12px!important;overflow-wrap:anywhere}footer.gla-unified-footer .footer-bottom{margin-top:26px!important;padding-top:16px!important}footer.gla-unified-footer .footer-bottom p{font-size:11px!important}}
+</style>
 </head>
 <body>
 <!-- ===== HEADER ===== -->
@@ -1499,40 +1512,39 @@ html body header.site-header .mobile-cart-count {
 </section>
 </main>
 <!-- ===== FOOTER ===== -->
-<footer class="footer">
-    <div class="footer-container">
-        <div class="footer-brand">
-            <h2>Golden Lotus Art</h2>
-            <p>Traditional Art. Timeless Beauty.</p>
-            <p>Handcrafted in Vietnam.</p>
-        </div>
-
-        <div class="footer-column">
-            <h3>Quick Links</h3>
-            <a href="index.html">Home</a>
-            <a href="products.html">Shop</a>
-            <a href="tracking.html">Track Your Order</a>
-            <a href="cart.html">Shopping Cart</a>
-        </div>
-
-        <div class="footer-column">
-            <h3>Our Art</h3>
-            <a href="products.html">Lacquer Paintings</a>
-            <a href="products.html">Lacquer Statues</a>
-            <a href="products.html">Traditional Artwork</a>
-        </div>
-
-        <div class="footer-column" id="contact">
-            <h3>Customer Care</h3>
-            <a href="tracking.html">Order Tracking</a>
-            <p>Worldwide Shipping</p>
-            <p>Handcrafted in Vietnam</p>
-        </div>
+<footer class="footer gla-unified-footer">
+  <div class="footer-container">
+    <div class="footer-brand">
+      <h2>Golden Lotus Art</h2>
+      <p>Traditional Art. Timeless Beauty.</p>
+      <p>Handcrafted in Vietnam.</p>
     </div>
-
-    <div class="footer-bottom">
-        <p>© 2027 Golden Lotus Art. All rights reserved.</p>
+    <div class="footer-column">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="about.html">About Us</a>
+      <a href="tracking.html">Track Your Order</a>
+      <a href="cart.html">Shopping Cart</a>
+      <a href="contact.html">Contact Us</a>
     </div>
+    <div class="footer-column">
+      <h3>Our Art</h3>
+      <a href="products.html">Lacquer Paintings</a>
+      <a href="products.html">Lacquer Statues</a>
+      <a href="products.html">Traditional Artwork</a>
+    </div>
+    <div class="footer-column">
+      <h3>Customer Care</h3>
+      <a href="tracking.html">Order Tracking</a>
+      <a href="contact.html">Contact Support</a>
+      <p>Worldwide Shipping</p>
+      <p>Handcrafted in Vietnam</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2027 Golden Lotus Art. All Rights Reserved. <span aria-hidden="true">|</span> Handmade in Vietnam.</p>
+  </div>
 </footer>
 <!-- ===== PRODUCT SCRIPT ===== -->
 <script>
