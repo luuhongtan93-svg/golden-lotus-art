@@ -116,7 +116,7 @@ header nav a:hover {
 /* ===== TRANG CHỦ ===== */
 
 .hero {
-    min-height: 650px;
+    min-height: 520px;
     display: flex;
     align-items: center;
     padding: 80px 10%;
