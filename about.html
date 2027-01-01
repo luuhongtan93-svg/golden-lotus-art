@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover Golden Lotus Art, a curated collection of Vietnamese lacquer paintings and handmade decorative art inspired by traditional craftsmanship.">
+  <meta name="keywords" content="Vietnamese lacquer art, handmade Vietnamese art, lacquer paintings, lacquer statues, Vietnamese home decor">
+  <meta name="theme-color" content="#f5efe3">
+  <title>About Us | Golden Lotus Art – Vietnamese Handmade Art</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f1e8;
+      --paper: #fbfaf6;
+      --ink: #29251f;
+      --muted: #77736b;
+      --gold: #98743d;
+      --gold-dark: #795b2d;
+      --line: #e8e0d2;
+      --footer: #24221d;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .site-header {
+      height: 86px;
+      padding: 0 max(5.5%, calc((100% - var(--max))/2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      z-index: 5;
+    }
+    .brand { display: inline-flex; flex-direction: column; line-height: 1; min-width: 210px; }
+    .brand-name {
+      color: var(--gold-dark);
+      font-family: "Allura", cursive;
+      font-size: 37px;
+      white-space: nowrap;
+    }
+    .brand-tag {
+      margin: 4px 0 0 20px;
+      color: var(--gold-dark);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .main-nav { display: flex; align-items: center; gap: 31px; }
+    .main-nav a {
+      font-size: 13px;
+      color: #34312c;
+      transition: color .2s ease;
+      white-space: nowrap;
+    }
+    .main-nav a:hover, .main-nav a.active { color: var(--gold-dark); }
+    .main-nav a.active { font-weight: 700; }
+    .cart-link { display: inline-flex; align-items: center; gap: 7px; }
+    .cart-link svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+    .cart-count { font-size: 11px; color: var(--gold-dark); }
+    .menu-toggle {
+      display: none; border: 0; background: transparent; color: var(--ink);
+      font-size: 25px; cursor: pointer; padding: 5px;
+    }
+    .container { width: min(var(--max), 89%); margin: 0 auto; }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+    h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 400; line-height: 1.18; }
+    h1 { font-size: clamp(40px, 5.2vw, 67px); margin: 0 0 19px; max-width: 700px; }
+    h2 { font-size: clamp(31px, 3.5vw, 43px); margin: 0 0 17px; }
+    h3 { font-size: 24px; margin: 0 0 12px; }
+    p { color: var(--muted); margin: 0 0 15px; font-size: 15px; }
+    .hero { padding: 68px 0 74px; background: var(--cream); }
+    .hero-copy { text-align: center; max-width: 790px; margin: 0 auto 38px; }
+    .hero-copy h1 { margin-left: auto; margin-right: auto; }
+    .hero-copy p { max-width: 650px; margin: 0 auto; font-size: 16px; }
+    .hero-image {
+      width: 100%; height: clamp(300px, 48vw, 570px);
+      object-fit: cover; object-position: center 52%;
+      border: 1px solid rgba(152,116,61,.16);
+    }
+    .section { padding: 96px 0; }
+    .story-grid, .craft-grid, .shipping-grid {
+      display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(38px, 7vw, 90px);
+    }
+    .story-image, .craft-image, .shipping-image {
+      width: 100%; height: 520px; object-fit: cover;
+    }
+    .story-image { object-position: center; }
+    .story-copy { max-width: 500px; }
+    .text-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--gold-dark); font-size: 13px; font-weight: 700;
+      border-bottom: 1px solid var(--gold); padding: 5px 0;
+      margin-top: 8px;
+    }
+    .craft-section { background: #f0ece2; }
+    .craft-image { height: 560px; object-position: center; }
+    .craft-copy { max-width: 500px; }
+    .collection-section { padding-top: 90px; }
+    .section-heading { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .collection-feature {
+      display: grid; grid-template-columns: 1.08fr .92fr; gap: 28px;
+      align-items: stretch;
+    }
+    .collection-main {
+      width: 100%; height: 510px; object-fit: cover; object-position: center;
+    }
+    .collection-side { display: grid; grid-template-rows: 1fr 1fr; gap: 28px; }
+    .collection-side img { width: 100%; height: 241px; object-fit: cover; }
+    .collection-caption { padding-top: 15px; }
+    .collection-caption h3 { font-size: 22px; margin-bottom: 6px; }
+    .collection-caption p { font-size: 13px; margin: 0; }
+    .shipping-section { background: var(--cream); }
+    .shipping-image { height: 440px; object-position: center; }
+    .shipping-copy { max-width: 510px; }
+    .promise-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+      padding: 55px 0 68px;
+    }
+    .promise { text-align: center; padding: 0 15px; }
+    .promise svg {
+      width: 28px; height: 28px; margin: 0 auto 15px;
+      color: var(--gold); fill: none; stroke: currentColor; stroke-width: 1.35;
+    }
+    .promise h3 { font-size: 19px; margin-bottom: 7px; }
+    .promise p { font-size: 13px; max-width: 280px; margin: 0 auto; }
+    .closing {
+      text-align: center; padding: 80px 20px 92px;
+      background: #eee8dc;
+    }
+    .closing h2 { max-width: 720px; margin: 0 auto 15px; }
+    .closing p { max-width: 620px; margin: 0 auto 22px; }
+    .gold-button {
+      display: inline-block; padding: 13px 27px; color: #fff;
+      background: var(--gold); font-size: 12px; font-weight: 600;
+      letter-spacing: .3px; transition: background .2s ease;
+    }
+    .gold-button:hover { background: var(--gold-dark); }
+    .site-footer { background: var(--footer); color: #f4eee3; padding: 55px 0 20px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 45px;
+      padding-bottom: 40px;
+    }
+    .footer-brand .brand-name { font-size: 34px; color: #c6a66c; }
+    .footer-brand .brand-tag { color: #c6a66c; }
+    .footer-brand p { color: #c8c1b5; font-size: 12px; max-width: 230px; margin-top: 18px; }
+    .footer-col h4 {
+      color: #c6a66c; font-size: 13px; font-weight: 600; margin: 4px 0 16px;
+    }
+    .footer-col a { display: block; color: #d8d1c6; font-size: 12px; margin: 9px 0; }
+    .footer-col a:hover { color: #c6a66c; }
+    .copyright {
+      border-top: 1px solid rgba(255,255,255,.09); padding-top: 17px;
+      text-align: center; color: #bdb6aa; font-size: 11px;
+    }
+    @media (max-width: 850px) {
+      .site-header { height: 76px; padding: 0 5%; }
+      .brand { min-width: auto; }
+      .brand-name { font-size: 32px; }
+      .menu-toggle { display: block; }
+      .main-nav {
+        display: none; position: absolute; top: 75px; left: 0; right: 0;
+        background: var(--cream); border-bottom: 1px solid var(--line);
+        padding: 18px 6% 24px; flex-direction: column; align-items: flex-start; gap: 17px;
+      }
+      .main-nav.open { display: flex; }
+      .story-grid, .craft-grid, .shipping-grid { grid-template-columns: 1fr; gap: 32px; }
+      .story-image, .craft-image, .shipping-image { height: auto; max-height: 540px; }
+      .craft-grid .craft-image { order: 2; }
+      .craft-grid .craft-copy { order: 1; }
+      .collection-feature { grid-template-columns: 1fr; }
+      .collection-main { height: auto; max-height: 520px; }
+      .collection-side { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .collection-side img { height: 220px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 52px 0 55px; }
+      .hero-copy { margin-bottom: 27px; }
+      .hero-copy p { font-size: 14px; }
+      .hero-image { height: 300px; }
+      .section { padding: 65px 0; }
+      .story-image, .craft-image, .shipping-image { height: 360px; }
+      .collection-side { grid-template-columns: 1fr; gap: 22px; }
+      .collection-side img { height: 300px; }
+      .promise-row { grid-template-columns: 1fr; gap: 32px; padding: 40px 0 50px; }
+      .closing { padding: 65px 20px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 25px 18px; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Golden Lotus Art home">
+      <span class="brand-name">Golden Lotus Art</span>
+      <span class="brand-tag">Handcrafted in Vietnam</span>
+    </a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a class="active" href="about.html">About Us</a>
+      <a href="tracking.html">Track Order</a>
+      <a href="contact.html">Contact</a>
+      <a class="cart-link" href="cart.html" aria-label="Shopping cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="17.5" cy="19" r="1.2"/></svg>
+        <span class="cart-count" id="cartCount">(0)</span>
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">Our Story · Vietnamese Heritage</p>
+          <h1>The Art of Vietnam, Made to Be Treasured.</h1>
+          <p>At Golden Lotus Art, we share the beauty of Vietnamese lacquer craftsmanship through distinctive handmade artworks inspired by culture, tradition and everyday life.</p>
+        </div>
+        <img class="hero-image" src="images/lacquer-collection-display.webp" alt="Vietnamese lacquer Buddha artwork and colorful Ao Dai lady statues displayed together">
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container story-grid">
+        <img class="story-image" src="images/ao-dai-lacquer-statues.webp" alt="Three Vietnamese lacquer Ao Dai lady statues in blue, brown and green">
+        <div class="story-copy">
+          <p class="eyebrow">Who We Are</p>
+          <h2>Sharing Vietnamese Art with the World.</h2>
+          <p>Golden Lotus Art celebrates the character and beauty of Vietnamese handmade art. Our collection brings together lacquer paintings, decorative statues and meaningful pieces inspired by the country’s artistic heritage.</p>
+          <p>We believe art can do more than decorate a room. It can tell a story, preserve a memory and create a connection with the culture behind every piece.</p>
+          <a class="text-link" href="products.html">Explore Our Collection <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section craft-section">
+      <div class="container craft-grid">
+        <div class="craft-copy">
+          <p class="eyebrow">The Beauty of Craft</p>
+          <h2>Every Detail Tells a Story.</h2>
+          <p>Vietnamese lacquer art is valued for its layered surfaces, rich finishes and careful decorative work. Techniques such as eggshell inlay ask for a steady hand and close attention to detail.</p>
+          <p>The photograph captures an artisan carefully placing small pieces of eggshell onto a lacquer artwork — a patient process that gives each design its distinctive texture and character.</p>
+        </div>
+        <img class="craft-image" src="images/lacquer-artisan-eggshell-inlay.webp" alt="Artisan carefully applying eggshell pieces to a black lacquer artwork">
+      </div>
+    </section>
+
+    <section class="section collection-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Our Collection</p>
+          <h2>Traditional Art for Contemporary Living.</h2>
+          <p>From expressive lacquer statues to decorative paintings, discover artworks that bring warmth, color and Vietnamese character into your space.</p>
+        </div>
+        <div class="collection-feature">
+          <div>
+            <img class="collection-main" src="images/ao-dai-lacquer-statues.webp" alt="Handmade Vietnamese lacquer Ao Dai statues with mosaic details">
+            <div class="collection-caption">
+              <h3>Lacquer Statues</h3>
+              <p>Colorful decorative figures inspired by the elegance of Vietnamese traditional dress.</p>
+            </div>
+          </div>
+          <div class="collection-side">
+            <div>
+              <img src="images/vietnamese-lacquer-blossom-painting.webp" alt="Vietnamese lacquer painting of flowering branches on a gold background">
+              <div class="collection-caption">
+                <h3>Lacquer Paintings</h3>
+                <p>Decorative compositions with rich color and intricate detail.</p>
+              </div>
+            </div>
+            <div>
+              <img src="images/vietnamese-lacquer-sunset-painting.webp" alt="Vietnamese lacquer sunset painting with a traditional river scene">
+              <div class="collection-caption">
+                <h3>Art for Your Home</h3>
+                <p>Distinctive pieces selected to complement meaningful living spaces.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shipping-section">
+      <div class="container shipping-grid">
+        <img class="shipping-image" src="images/carefully-packed-international-order.webp" alt="Carefully packed parcels prepared for international shipping">
+        <div class="shipping-copy">
+          <p class="eyebrow">Carefully Packed · Worldwide Shipping</p>
+          <h2>From Vietnam to Your Door.</h2>
+          <p>Every artwork deserves careful handling on its journey. We prepare orders with attention to packaging and protection, helping each piece travel safely from Vietnam to its new home.</p>
+          <p>We are pleased to share Vietnamese art with customers around the world and to make every order a thoughtful experience from selection to delivery.</p>
+          <a class="text-link" href="tracking.html">Track Your Order <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container promise-row" aria-label="Our values">
+      <div class="promise">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 7v5.5c0 5 3.6 7.7 8.5 9 4.9-1.3 8.5-4 8.5-9V7L12 3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+        <h3>Thoughtful Selection</h3>
+        <p>Artworks chosen for their character, detail and connection to Vietnamese culture.</p>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M3.5 7.7 12 12l8.5-4.3M12 12v9"/></svg>
+        <h3>Careful Packaging</h3>
+        <p>Orders are prepared with care for their journey to customers worldwide.</p>
+      </div>
+      <div class="promise">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.4 2.5 3.5 5.5 3.5 9S14.4 18.5 12 21M12 3C9.6 5.5 8.5 8.5 8.5 12S9.6 18.5 12 21"/></svg>
+        <h3>Worldwide Reach</h3>
+        <p>Bringing the beauty of Vietnamese handmade art to homes around the world.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">Golden Lotus Art</p>
+      <h2>Bring the Beauty of Vietnam into Your Home.</h2>
+      <p>Discover meaningful handmade artworks and find a piece that speaks to your style and story.</p>
+      <a class="gold-button" href="products.html">Discover Our Collection</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-name">Golden Lotus Art</span>
+            <span class="brand-tag">Handcrafted in Vietnam</span>
+          </a>
+          <p>Traditional Art. Timeless Beauty.<br>Handcrafted in Vietnam.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <a href="index.html">Home</a>
+          <a href="products.html">Shop</a>
+          <a href="tracking.html">Track Your Order</a>
+          <a href="cart.html">Shopping Cart</a>
+        </div>
+        <div class="footer-col">
+          <h4>Our Art</h4>
+          <a href="products.html">Lacquer Paintings</a>
+          <a href="products.html">Lacquer Statues</a>
+          <a href="products.html">Traditional Artwork</a>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <a href="tracking.html">Order Tracking</a>
+          <a href="about.html">Worldwide Shipping</a>
+          <a href="contact.html">Contact Us</a>
+        </div>
+      </div>
+      <div class="copyright">© <span id="year"></span> Golden Lotus Art. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".main-nav");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Reads common cart storage shapes without changing the cart data.
+    function getCartCount() {
+      const keys = ["cart", "goldenLotusCart"];
+      for (const key of keys) {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || "null");
+          if (Array.isArray(value)) return value.reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+          if (value && Array.isArray(value.items)) return value.items.reduce((sum, item) => sum + Number(item.quantity || 1), 0);
+        } catch (e) {}
+      }
+      return 0;
+    }
+    document.getElementById("cartCount").textContent = "(" + getCartCount() + ")";
+  </script>
+</body>
+</html>
